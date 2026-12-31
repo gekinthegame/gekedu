@@ -1,0 +1,1741 @@
+{
+  "format": 2,
+  "lessonId": "grade-2/math/m3-l05",
+  "version": 3,
+  "grade": 2,
+  "subject": "math",
+  "map": 3,
+  "position": 5,
+  "title": "Space Canteen Register: Counting Coins (¢) & Dollar Bills ($) in Word Problems",
+  "skillId": "g2.math.m.money_word_problems",
+  "standard": "math/MA.2.M.2.2",
+  "prerequisites": [
+    "math/MA.2.AR.1.1"
+  ],
+  "habits": [
+    "math/MA.K12.MTR.4.1",
+    "math/MA.K12.MTR.6.1"
+  ],
+  "theme": {
+    "themeId": "space-adventures",
+    "version": 1,
+    "manifestSha256": "61db44e1380c7df315ed40cbe9bb86de9d333a00091efc0d7b046d154c9fe356"
+  },
+  "game": {
+    "bundleId": "hexa-column-stacker",
+    "version": 1,
+    "manifestSha256": "2428a569891245d3a9d7777a4b862b8bf2e88d2cfb91455db7ca911ec9954f1e",
+    "itemTypes": [
+      "choose-one",
+      "number-entry"
+    ],
+    "roles": [
+      "tutorial",
+      "main",
+      "bonus",
+      "boss"
+    ]
+  },
+  "teaching": {
+    "goal": [
+      {
+        "id": "goal",
+        "kind": "text",
+        "text": "I can count coins and bills and solve money problems."
+      }
+    ],
+    "teach": [
+      {
+        "id": "values",
+        "kind": "list",
+        "items": [
+          "penny 1¢, nickel 5¢, dime 10¢, quarter 25¢",
+          "bills: $1, $5, $10, $20, $50"
+        ],
+        "covers": [
+          "coins",
+          "bills",
+          "gp1",
+          "gp2",
+          "ip1"
+        ]
+      },
+      {
+        "id": "signs",
+        "kind": "text",
+        "text": "The ¢ sign goes after the number. The $ sign goes before it. Never use both on the same amount.",
+        "covers": [
+          "ip6",
+          "ext1",
+          "ae1"
+        ]
+      },
+      {
+        "id": "count",
+        "kind": "text",
+        "text": "Start with the coin or bill worth the most, then count on. Count what they are worth, not how many there are.",
+        "covers": [
+          "coins",
+          "bills",
+          "pay-coins",
+          "pay-bills",
+          "gp1",
+          "gp2",
+          "ip1",
+          "ip4",
+          "ip7",
+          "ip8"
+        ]
+      },
+      {
+        "id": "choose",
+        "kind": "text",
+        "text": "Buying two things: add the prices. Paying: subtract. How much more: find the difference. The word \"more\" does not always mean add.",
+        "covers": [
+          "add",
+          "need",
+          "compare",
+          "equation",
+          "pay-coins",
+          "pay-bills",
+          "gp3",
+          "gp4",
+          "ip2",
+          "ip3",
+          "ip4",
+          "ip5",
+          "ip7",
+          "ae1",
+          "ext1"
+        ]
+      }
+    ],
+    "worked": [
+      {
+        "id": "w-coins",
+        "kind": "step",
+        "text": "1 quarter, 1 dime and 2 nickels: 25¢, 35¢, 40¢, 45¢.",
+        "examples": [
+          [
+            1,
+            1,
+            2,
+            45
+          ]
+        ],
+        "covers": [
+          "coins",
+          "gp1",
+          "ip1",
+          "ip8"
+        ]
+      },
+      {
+        "id": "w-bills",
+        "kind": "step",
+        "text": "1 $20 bill, 1 $10 bill and 2 $5 bills: $20, $30, $35, $40.",
+        "examples": [
+          [
+            1,
+            20,
+            1,
+            10,
+            2,
+            5,
+            40
+          ]
+        ],
+        "covers": [
+          "bills",
+          "gp2"
+        ]
+      },
+      {
+        "id": "w-add",
+        "kind": "step",
+        "text": "A $28 cap and a $43 bag cost $28 + $43 = $71 together.",
+        "examples": [
+          [
+            28,
+            43,
+            71
+          ]
+        ],
+        "covers": [
+          "add",
+          "gp3",
+          "ip5",
+          "ae1",
+          "ext1"
+        ]
+      },
+      {
+        "id": "w-more",
+        "kind": "step",
+        "text": "A game costs $72. You have $45. You need $72 - $45 = $27 more.",
+        "examples": [
+          [
+            72,
+            45,
+            27
+          ]
+        ],
+        "covers": [
+          "need",
+          "compare",
+          "equation",
+          "ip2",
+          "ip3",
+          "gp4"
+        ]
+      },
+      {
+        "id": "w-pay",
+        "kind": "step",
+        "text": "You have 3 quarters and spend 40¢. First count: 75¢. Then pay: 75¢ - 40¢ = 35¢ left. Quarters cannot make 40¢, so the shop gives change.",
+        "examples": [
+          [
+            75,
+            40,
+            35
+          ]
+        ],
+        "covers": [
+          "pay-coins",
+          "equation",
+          "gp4",
+          "ip4"
+        ]
+      },
+      {
+        "id": "w-pay-bills",
+        "kind": "step",
+        "text": "You have 1 $50 bill, 1 $10 bill and 1 $5 bill, and spend $40. First count: $50, $60, $65. Then pay: $65 - $40 = $25 left.",
+        "examples": [
+          [
+            65,
+            40,
+            25
+          ]
+        ],
+        "covers": [
+          "pay-bills",
+          "equation",
+          "ip7"
+        ]
+      },
+      {
+        "id": "w-two-things",
+        "kind": "step",
+        "text": "You have $90. You buy a $28 cap and a $43 bag. First add the prices: $28 + $43 = $71. Then pay: $90 - $71 = $19 left.",
+        "examples": [
+          [
+            28,
+            43,
+            71
+          ],
+          [
+            90,
+            71,
+            19
+          ]
+        ],
+        "covers": [
+          "ip7",
+          "ae1"
+        ]
+      }
+    ]
+  },
+  "stories": [
+    {
+      "id": "count-coins",
+      "title": "The Snack Slot",
+      "skill": "Count a mix of coins, starting with the coin worth the most",
+      "namedIdea": "count what the coins are worth",
+      "grownupTip": "Use real coins. Put them in order from the most to the least, and touch each one as you count.",
+      "calmLine": {
+        "speaker": "guide",
+        "clip": "count-coins.calm",
+        "text": "Take all the time you need. Now you can move things in the picture."
+      },
+      "scenes": [
+        {
+          "art": {
+            "backdrop": "backdrop",
+            "layers": [
+              "guideIdle"
+            ],
+            "description": "Cosmo floats by a snack machine with a closed slot. His closed hand holds some coins."
+          },
+          "narration": {
+            "speaker": "guide",
+            "clip": "count-coins.scene-1",
+            "text": "I am hungry! The snack slot opens only when I tell it how much money is in my hand. Can you open my hand?"
+          },
+          "action": {
+            "kind": "tap",
+            "label": "Open the hand"
+          },
+          "id": "scene-1"
+        },
+        {
+          "art": {
+            "backdrop": "backdrop",
+            "layers": [
+              "guideIdle"
+            ],
+            "description": "Cosmo's open hand holds 1 quarter, 1 dime and 3 pennies, mixed up. Each coin is drawn in its real size and color. No values and no total are shown."
+          },
+          "narration": {
+            "speaker": "guide",
+            "clip": "count-coins.scene-2",
+            "text": "Cosmo has 1 quarter, 1 dime and 3 pennies. How many cents is that?"
+          },
+          "action": {
+            "kind": "question",
+            "questionId": "story-coins-1"
+          },
+          "miss": {
+            "art": {
+              "backdrop": "backdrop",
+              "layers": [
+                "guideEncourage"
+              ],
+              "description": "The coins line up: the quarter, the dime, then the pennies"
+            },
+            "narration": {
+              "speaker": "guide",
+              "clip": "count-coins.scene-2-hint",
+              "text": "Start with the coin worth the most. Then go on to the next coin. Count what it is worth, not how many coins."
+            },
+            "pictureAfterMiss": "The coins line up: the quarter, the dime, then the pennies",
+            "pictureThatStays": "A tag with its value hangs from each coin. No total is shown.",
+            "labels": [
+              "25¢",
+              "10¢",
+              "1¢"
+            ],
+            "childCanMove": "Coins, into the counting line"
+          },
+          "id": "scene-2"
+        },
+        {
+          "art": {
+            "backdrop": "backdrop",
+            "layers": [
+              "guideCelebrate"
+            ],
+            "description": "The snack slot is open and Cosmo holds a snack. The coins stand in a line: 1 quarter, 1 dime, then 3 pennies, with 38¢ above them.",
+            "motion": "gentle-hop"
+          },
+          "narration": {
+            "speaker": "guide",
+            "clip": "count-coins.scene-3",
+            "text": "38 cents! The slot opens. A quarter, a dime and 3 pennies are 5 coins, but they are worth 38 cents. Always count what the coins are worth."
+          },
+          "action": {
+            "kind": "continue",
+            "label": "Keep going"
+          },
+          "id": "scene-3"
+        }
+      ]
+    },
+    {
+      "id": "how-much-more",
+      "title": "The Hat",
+      "skill": "Find how much more money is needed",
+      "namedIdea": "how much more is needed",
+      "grownupTip": "Count up from the money you have to the price. Use play bills if you have them.",
+      "calmLine": {
+        "speaker": "guide",
+        "clip": "how-much-more.calm",
+        "text": "Take all the time you need. Now you can move things in the picture."
+      },
+      "scenes": [
+        {
+          "art": {
+            "backdrop": "backdrop",
+            "layers": [
+              "guideIdle"
+            ],
+            "description": "Cosmo looks at a shiny space hat on a shelf in the canteen shop. A price tag hangs from it, turned away."
+          },
+          "narration": {
+            "speaker": "guide",
+            "clip": "how-much-more.scene-1",
+            "text": "Look at that space hat! I want to buy it, but I do not have enough money yet. Can you look at the price tag?"
+          },
+          "action": {
+            "kind": "tap",
+            "label": "Look at the tag"
+          },
+          "id": "scene-1"
+        },
+        {
+          "art": {
+            "backdrop": "backdrop",
+            "layers": [
+              "guideIdle"
+            ],
+            "description": "The price tag shows $54. Cosmo holds three $10 bills, $30 in all. An empty space waits beside his bills. No difference is shown."
+          },
+          "narration": {
+            "speaker": "guide",
+            "clip": "how-much-more.scene-2",
+            "text": "The hat costs $54. Cosmo has $30. How much more money does he need?",
+            "spoken": "The hat costs fifty-four dollars. Cosmo has thirty dollars. How much more money does he need?"
+          },
+          "action": {
+            "kind": "question",
+            "questionId": "story-more-money-1"
+          },
+          "miss": {
+            "art": {
+              "backdrop": "backdrop",
+              "layers": [
+                "guideEncourage"
+              ],
+              "description": "A long bar shows the price. Cosmo's money fills part of it."
+            },
+            "narration": {
+              "speaker": "guide",
+              "clip": "how-much-more.scene-2-hint",
+              "text": "Cosmo already has part of the price. Start at the money he has. Count up until you reach the price."
+            },
+            "pictureAfterMiss": "A long bar shows the price. Cosmo's money fills part of it.",
+            "pictureThatStays": "The empty part of the bar splits into tens and ones, drawn as outlines",
+            "labels": [
+              "2 tens",
+              "4 ones"
+            ],
+            "childCanMove": "Outlines, into the empty part of the bar"
+          },
+          "id": "scene-2"
+        },
+        {
+          "art": {
+            "backdrop": "backdrop",
+            "layers": [
+              "guideCelebrate"
+            ],
+            "description": "Cosmo wears the space hat. A bar shows his $30 and then $24 more, reaching the $54 on the price tag.",
+            "motion": "gentle-hop"
+          },
+          "narration": {
+            "speaker": "guide",
+            "clip": "how-much-more.scene-3",
+            "text": "$24 more! Count up from $30 to $54. Add $20, then $4. That tells how much more is needed.",
+            "spoken": "Twenty-four dollars more! Count up from thirty dollars to fifty-four dollars. Add twenty dollars, then four dollars. That tells how much more is needed."
+          },
+          "action": {
+            "kind": "continue",
+            "label": "Keep going"
+          },
+          "id": "scene-3"
+        }
+      ]
+    },
+    {
+      "id": "count-then-pay",
+      "title": "Luna's Purse",
+      "skill": "Solve a two-step money problem: count the coins, then pay",
+      "namedIdea": "two-step problem",
+      "grownupTip": "Count the coins first. Then really pay with some of them, and count what stays.",
+      "calmLine": {
+        "speaker": "guide",
+        "clip": "count-then-pay.calm",
+        "text": "Take all the time you need. Now you can move things in the picture."
+      },
+      "scenes": [
+        {
+          "art": {
+            "backdrop": "backdrop",
+            "layers": [
+              "guideIdle"
+            ],
+            "description": "Luna, a small astronaut, holds a closed coin purse at the shop counter. A pencil lies on the counter."
+          },
+          "narration": {
+            "speaker": "guide",
+            "clip": "count-then-pay.scene-1",
+            "text": "My friend Luna wants a pencil from the canteen shop. First she must know how much is in her purse. Can you open the purse?"
+          },
+          "action": {
+            "kind": "tap",
+            "label": "Open the purse"
+          },
+          "id": "scene-1"
+        },
+        {
+          "art": {
+            "backdrop": "backdrop",
+            "layers": [
+              "guideIdle"
+            ],
+            "description": "The open purse shows 3 dimes and 4 nickels, mixed up. Each coin is drawn in its real size and color. No values and no total are shown."
+          },
+          "narration": {
+            "speaker": "guide",
+            "clip": "count-then-pay.scene-2",
+            "text": "Luna has 3 dimes and 4 nickels. How many cents is that?"
+          },
+          "action": {
+            "kind": "question",
+            "questionId": "story-purse-1"
+          },
+          "miss": {
+            "art": {
+              "backdrop": "backdrop",
+              "layers": [
+                "guideEncourage"
+              ],
+              "description": "The dimes line up first. The nickels line up after them."
+            },
+            "narration": {
+              "speaker": "guide",
+              "clip": "count-then-pay.scene-2-hint",
+              "text": "Count the dimes by tens. Then keep going by fives for the nickels."
+            },
+            "pictureAfterMiss": "The dimes line up first. The nickels line up after them.",
+            "pictureThatStays": "A tag with its value hangs from each coin. No total is shown.",
+            "labels": [
+              "10¢",
+              "5¢"
+            ],
+            "childCanMove": "Coins, into the counting line"
+          },
+          "id": "scene-2"
+        },
+        {
+          "art": {
+            "backdrop": "backdrop",
+            "layers": [
+              "guideIdle"
+            ],
+            "description": "The pencil has a tag that shows 35¢. 3 dimes and 1 nickel move from the purse to the counter. 3 nickels stay in the purse. No total is shown."
+          },
+          "narration": {
+            "speaker": "guide",
+            "clip": "count-then-pay.scene-3",
+            "text": "The pencil costs 35¢. Luna pays for it with 3 dimes and 1 nickel. How many cents are left in her purse?",
+            "spoken": "The pencil costs thirty-five cents. Luna pays for it with three dimes and one nickel. How many cents are left in her purse?"
+          },
+          "action": {
+            "kind": "question",
+            "questionId": "story-purse-2"
+          },
+          "miss": {
+            "art": {
+              "backdrop": "backdrop",
+              "layers": [
+                "guideEncourage"
+              ],
+              "description": "The purse starts again with 3 dimes and 4 nickels. Then 3 dimes and 1 nickel leave it and sit on the counter by the pencil, tagged 35¢. The other nickels stay in the purse."
+            },
+            "narration": {
+              "speaker": "guide",
+              "clip": "count-then-pay.scene-3-hint",
+              "text": "Look at the coins that left the purse. Now count the coins that stayed."
+            },
+            "pictureAfterMiss": "The coins for the pencil leave the purse again",
+            "pictureThatStays": "The coins that stayed line up. A tag hangs from each.",
+            "labels": [
+              "5¢"
+            ],
+            "childCanMove": "Coins, in and out of the purse"
+          },
+          "id": "scene-3"
+        },
+        {
+          "art": {
+            "backdrop": "backdrop",
+            "layers": [
+              "guideCelebrate"
+            ],
+            "description": "Luna holds her pencil. Two cards appear: 3 dimes and 4 nickels make 50¢, then 50¢ take away 35¢ leaves 15¢.",
+            "motion": "gentle-hop"
+          },
+          "narration": {
+            "speaker": "guide",
+            "clip": "count-then-pay.scene-4",
+            "text": "15 cents are left! First you counted 50 cents. Then you used the 50 cents to find what stayed. That's a two-step problem!"
+          },
+          "action": {
+            "kind": "continue",
+            "label": "Keep going"
+          },
+          "id": "scene-4"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "number-entry",
+      "prompt": "Cosmo's coin purse holds only these coins: 1 quarter, 1 dime and 2 pennies. How many cents is that in all?",
+      "data": {
+        "maxDigits": 3,
+        "unit": "cents"
+      },
+      "hint": "Start with the quarter: 25, then count on by tens and ones."
+    },
+    {
+      "id": "gp2",
+      "type": "number-entry",
+      "prompt": "Luna's wallet holds only these bills: 2 $10 bills and 1 $5 bill. How many dollars is that in all?",
+      "data": {
+        "maxDigits": 3,
+        "unit": "dollars"
+      },
+      "hint": "Start with the ten-dollar bills."
+    },
+    {
+      "id": "gp3",
+      "type": "number-entry",
+      "prompt": "At the canteen, a banana costs 24¢ and a cookie costs 31¢. Cosmo buys both. How much do they cost together?",
+      "data": {
+        "maxDigits": 3,
+        "unit": "cents"
+      },
+      "hint": "Buying both: add."
+    },
+    {
+      "id": "gp4",
+      "type": "multi-field",
+      "prompt": "Cosmo has $65 and spends $23 on a cap. Type a subtraction equation that uses the two amounts and the answer, with numbers only. Then type how many dollars are left.",
+      "data": {
+        "fields": [
+          {
+            "id": "eq",
+            "label": "A subtraction equation with the two amounts and the answer",
+            "kind": "equation"
+          },
+          {
+            "id": "left",
+            "label": "How many dollars are left",
+            "kind": "number",
+            "maxDigits": 3,
+            "unit": "dollars"
+          }
+        ]
+      },
+      "hint": "Start with $65."
+    },
+    {
+      "id": "ip1",
+      "type": "number-entry",
+      "prompt": "Cosmo's coin purse holds only these coins: 2 quarters, 1 dime and 2 nickels. How many cents is that in all?",
+      "data": {
+        "maxDigits": 3,
+        "unit": "cents"
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "number-entry",
+      "prompt": "Cosmo has 32¢. A granola bar costs 50¢. How much more money does Cosmo need to buy the granola bar?",
+      "data": {
+        "maxDigits": 3,
+        "unit": "cents"
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "number-entry",
+      "prompt": "Luna has $55. Cosmo has $81. How much more money does Cosmo have than Luna?",
+      "data": {
+        "maxDigits": 3,
+        "unit": "dollars"
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "multi-field",
+      "prompt": "Cosmo has only these coins: 2 quarters, 2 dimes and 4 pennies. Cosmo buys a paint brush for 36¢. How much money does Cosmo have at first? How much is left after paying?",
+      "data": {
+        "fields": [
+          {
+            "id": "first",
+            "label": "How much money Cosmo has at first",
+            "kind": "number",
+            "maxDigits": 3,
+            "unit": "cents"
+          },
+          {
+            "id": "last",
+            "label": "How much money is left",
+            "kind": "number",
+            "maxDigits": 3,
+            "unit": "cents"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "number-entry",
+      "prompt": "At the canteen, a blanket costs $42 and a pillow costs $33. Cosmo buys both. How much do they cost together?",
+      "data": {
+        "maxDigits": 3,
+        "unit": "dollars"
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "Cosmo has 45 cents. Which shows 45 cents written the right way?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "$45"
+          },
+          {
+            "id": "o2",
+            "label": "45¢"
+          },
+          {
+            "id": "o3",
+            "label": "¢45"
+          },
+          {
+            "id": "o4",
+            "label": "45$"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "multi-field",
+      "prompt": "Cosmo has only these bills: 2 $20 bills and 3 $5 bills. Cosmo buys a flashlight for $21. How much money does Cosmo have at first? How much is left after paying?",
+      "data": {
+        "fields": [
+          {
+            "id": "first",
+            "label": "How much money Cosmo has at first",
+            "kind": "number",
+            "maxDigits": 3,
+            "unit": "dollars"
+          },
+          {
+            "id": "last",
+            "label": "How much money is left",
+            "kind": "number",
+            "maxDigits": 3,
+            "unit": "dollars"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "Pip has 1 quarter, 2 dimes, 1 nickel and 2 pennies. Pip counts 6 coins and says Pip has 6¢. Choose the sentence that is right.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Pip is right: there are 6 coins, so it is 6¢."
+          },
+          {
+            "id": "o2",
+            "label": "Pip is not right: the coins make 66¢."
+          },
+          {
+            "id": "o3",
+            "label": "Pip is right: 6 coins make 60¢."
+          },
+          {
+            "id": "o4",
+            "label": "Pip is not right: the coins make 52¢."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "value-and-written",
+      "prompt": "Luna has $80. Luna buys a game for $35 and a book for $12. How many dollars does Luna have left? Then explain: write the two steps you used, with an equation for each step and the $ sign on every amount.",
+      "data": {
+        "maxDigits": 3,
+        "unit": "dollars",
+        "valueLabel": "How many dollars Luna has left",
+        "writtenLabel": "Your two steps, each with an equation. On a screen, type them here."
+      }
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Optional challenge: Make a price list for a space canteen with three snacks, each under 50 cents, using the cent sign. Then write a story about buying two of them and answer it with an equation. On a screen, type it in the box. On the printed page, write it on the lines.",
+      "data": {}
+    },
+    {
+      "id": "canteen-tut",
+      "type": "number-entry",
+      "prompt": "Cosmo's coin purse holds only 2 dimes and 3 pennies. How many cents is that in all?",
+      "hint": "Count the dimes by tens, then the pennies by ones.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "coins-41",
+      "type": "number-entry",
+      "prompt": "Cosmo's coin purse holds only 1 quarter, 1 dime, 1 nickel and 1 penny. How many cents is that in all?",
+      "hint": "Start with the coin worth the most, then count on.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "bills-29",
+      "type": "number-entry",
+      "prompt": "Luna's wallet holds only 1 $20 bill, 1 $5 bill and 4 $1 bills. How many dollars is that in all?",
+      "hint": "Start with the bill worth the most. Count on with the smaller bills.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "cent-sign",
+      "type": "choose-one",
+      "prompt": "Where does the cent sign ¢ go?",
+      "hint": "Think of how the price of a juice box is written.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Before the number"
+          },
+          {
+            "id": "o2",
+            "label": "After the number"
+          },
+          {
+            "id": "o3",
+            "label": "On both sides"
+          }
+        ]
+      }
+    },
+    {
+      "id": "written-right",
+      "type": "choose-one",
+      "prompt": "Which amount is written the right way?",
+      "hint": "An amount uses only one sign. Where does the dollar sign go?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "$72¢"
+          },
+          {
+            "id": "o2",
+            "label": "72$"
+          },
+          {
+            "id": "o3",
+            "label": "$72"
+          }
+        ]
+      }
+    },
+    {
+      "id": "boss-together",
+      "type": "number-entry",
+      "prompt": "At the canteen, a rocket toy costs 52¢ and a sticker costs 19¢. Cosmo buys both. How many cents do they cost together?",
+      "hint": "Buying both means add the two prices.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "boss-left",
+      "type": "number-entry",
+      "prompt": "Cosmo has 90¢ and buys a kite for 64¢. How many cents does he have left?",
+      "hint": "Take the price away from what Cosmo has.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "coins-77",
+      "type": "number-entry",
+      "prompt": "Cosmo's coin purse holds only 3 quarters and 2 pennies. How many cents is that in all?",
+      "hint": "Count the quarters by 25s, then the pennies.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "more-dollars",
+      "type": "number-entry",
+      "prompt": "Luna has $58. Cosmo has $33. How many more dollars does Luna have than Cosmo?",
+      "hint": "How much more? Take the smaller amount from the bigger one.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "dime-value",
+      "type": "choose-one",
+      "prompt": "Which coin is worth 10¢?",
+      "hint": "It is the coin you count by tens.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A nickel"
+          },
+          {
+            "id": "o2",
+            "label": "A dime"
+          },
+          {
+            "id": "o3",
+            "label": "A penny"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bills-62",
+      "type": "number-entry",
+      "prompt": "Luna's wallet holds only 1 $50 bill, 1 $10 bill and 2 $1 bills. How many dollars is that in all?",
+      "hint": "Start with the bill worth the most.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "bonus-need",
+      "type": "number-entry",
+      "prompt": "Cosmo has 38¢. A whistle costs 62¢. How many more cents does Cosmo need to buy the whistle?",
+      "hint": "Take what Cosmo has away from the price.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "bonus-add",
+      "type": "number-entry",
+      "prompt": "A comb costs 15¢ and a pen costs 32¢. How many cents do they cost together?",
+      "hint": "Add the two prices.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "bonus-most",
+      "type": "choose-one",
+      "prompt": "Which group of coins is worth the most?",
+      "hint": "Find how many cents each group is worth.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "3 dimes"
+          },
+          {
+            "id": "o2",
+            "label": "1 quarter"
+          },
+          {
+            "id": "o3",
+            "label": "5 nickels"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bonus-coins-55",
+      "type": "number-entry",
+      "prompt": "Cosmo's coin purse holds only 4 dimes and 3 nickels. How many cents is that in all?",
+      "hint": "Count the dimes by tens, then the nickels by fives.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "boss-two-step",
+      "type": "number-entry",
+      "prompt": "Cosmo has only these coins: 1 quarter, 3 dimes and 2 pennies. He buys a pencil for 40¢. How many cents does he have left?",
+      "hint": "First count Cosmo's coins. Then take away the price.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "boss-change",
+      "type": "choose-one",
+      "prompt": "Cosmo pays $20 for a $13 book. Which subtraction finds his change?",
+      "hint": "Change is the money paid take away the price.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "$20 − $13 = $7"
+          },
+          {
+            "id": "o2",
+            "label": "$20 − $7 = $13"
+          },
+          {
+            "id": "o3",
+            "label": "$20 + $13 = $33"
+          }
+        ]
+      }
+    },
+    {
+      "id": "story-coins-1",
+      "type": "number-entry",
+      "prompt": "Cosmo has 1 quarter, 1 dime and 3 pennies. How many cents is that?",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "story-more-money-1",
+      "type": "number-entry",
+      "prompt": "The hat costs $54. Cosmo has $30. How much more money does he need?",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "story-purse-1",
+      "type": "number-entry",
+      "prompt": "Luna has 3 dimes and 4 nickels. How many cents is that?",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "story-purse-2",
+      "type": "number-entry",
+      "prompt": "The pencil costs 35¢. Luna pays for it with 3 dimes and 1 nickel. How many cents are left in her purse?",
+      "data": {
+        "maxDigits": 3
+      }
+    }
+  ],
+  "families": [
+    {
+      "id": "coins",
+      "type": "number-entry",
+      "prompt": "Cosmo's coin purse holds only these coins: {money}. How many cents is that in all?",
+      "data": {
+        "maxDigits": 3,
+        "unit": "cents"
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "money": "1 quarter, 2 dimes and 3 pennies"
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "money": "3 dimes, 2 nickels and 4 pennies"
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "money": "2 quarters, 1 nickel and 4 pennies"
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "money": "1 quarter, 4 dimes and 1 nickel"
+          }
+        },
+        {
+          "id": "r5",
+          "values": {
+            "money": "3 quarters, 1 dime and 1 penny"
+          }
+        },
+        {
+          "id": "r6",
+          "values": {
+            "money": "5 dimes, 3 nickels and 2 pennies"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bills",
+      "type": "number-entry",
+      "prompt": "Luna's wallet holds only these bills: {money}. How many dollars is that in all?",
+      "data": {
+        "maxDigits": 3,
+        "unit": "dollars"
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "money": "2 $20 bills, 1 $10 bill and 2 $1 bills"
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "money": "1 $20 bill, 3 $5 bills and 4 $1 bills"
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "money": "3 $10 bills, 1 $5 bill and 1 $1 bill"
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "money": "4 $20 bills, 1 $10 bill and 3 $1 bills"
+          }
+        },
+        {
+          "id": "r5",
+          "values": {
+            "money": "1 $50 bill, 2 $10 bills and 1 $5 bill"
+          }
+        },
+        {
+          "id": "r6",
+          "values": {
+            "money": "2 $10 bills, 4 $5 bills and 2 $1 bills"
+          }
+        }
+      ]
+    },
+    {
+      "id": "add",
+      "type": "number-entry",
+      "prompt": "At the canteen, a {t1} costs {pa} and a {t2} costs {pb}. Cosmo buys both. How much do they cost together?",
+      "data": {
+        "maxDigits": 3,
+        "unit": "{units}"
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "t1": "juice box",
+            "t2": "muffin",
+            "pa": "35¢",
+            "pb": "48¢",
+            "units": "cents"
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "t1": "pencil",
+            "t2": "notebook",
+            "pa": "26¢",
+            "pb": "59¢",
+            "units": "cents"
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "t1": "glue stick",
+            "t2": "ruler",
+            "pa": "17¢",
+            "pb": "64¢",
+            "units": "cents"
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "t1": "kite",
+            "t2": "ball",
+            "pa": "$38",
+            "pb": "$45",
+            "units": "dollars"
+          }
+        },
+        {
+          "id": "r5",
+          "values": {
+            "t1": "toy robot",
+            "t2": "puzzle",
+            "pa": "$52",
+            "pb": "$29",
+            "units": "dollars"
+          }
+        },
+        {
+          "id": "r6",
+          "values": {
+            "t1": "book",
+            "t2": "backpack",
+            "pa": "$16",
+            "pb": "$67",
+            "units": "dollars"
+          }
+        }
+      ]
+    },
+    {
+      "id": "need",
+      "type": "number-entry",
+      "prompt": "Cosmo has {has}. A {thing} costs {price}. How much more money does Cosmo need to buy the {thing}?",
+      "data": {
+        "maxDigits": 3,
+        "unit": "{units}"
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "has": "46¢",
+            "price": "73¢",
+            "thing": "bag of popcorn",
+            "units": "cents"
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "has": "28¢",
+            "price": "65¢",
+            "thing": "yo-yo",
+            "units": "cents"
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "has": "59¢",
+            "price": "94¢",
+            "thing": "comic book",
+            "units": "cents"
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "has": "$37",
+            "price": "$82",
+            "thing": "telescope",
+            "units": "dollars"
+          }
+        },
+        {
+          "id": "r5",
+          "values": {
+            "has": "$54",
+            "price": "$91",
+            "thing": "scooter",
+            "units": "dollars"
+          }
+        },
+        {
+          "id": "r6",
+          "values": {
+            "has": "$19",
+            "price": "$46",
+            "thing": "board game",
+            "units": "dollars"
+          }
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "type": "number-entry",
+      "prompt": "Luna has {luna}. Cosmo has {cosmo}. How much more money does {richer} have than {poorer}?",
+      "data": {
+        "maxDigits": 3,
+        "unit": "{units}"
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "luna": "83¢",
+            "cosmo": "47¢",
+            "richer": "Luna",
+            "poorer": "Cosmo",
+            "units": "cents"
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "luna": "36¢",
+            "cosmo": "71¢",
+            "richer": "Cosmo",
+            "poorer": "Luna",
+            "units": "cents"
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "luna": "92¢",
+            "cosmo": "58¢",
+            "richer": "Luna",
+            "poorer": "Cosmo",
+            "units": "cents"
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "luna": "$64",
+            "cosmo": "$29",
+            "richer": "Luna",
+            "poorer": "Cosmo",
+            "units": "dollars"
+          }
+        },
+        {
+          "id": "r5",
+          "values": {
+            "luna": "$45",
+            "cosmo": "$87",
+            "richer": "Cosmo",
+            "poorer": "Luna",
+            "units": "dollars"
+          }
+        },
+        {
+          "id": "r6",
+          "values": {
+            "luna": "$76",
+            "cosmo": "$39",
+            "richer": "Luna",
+            "poorer": "Cosmo",
+            "units": "dollars"
+          }
+        }
+      ]
+    },
+    {
+      "id": "two-step",
+      "type": "multi-field",
+      "prompt": "Cosmo has only these {kind}: {money}. Cosmo buys a {thing} for {price}. How much money does Cosmo have at first? How much is left after paying?",
+      "data": {
+        "fields": [
+          {
+            "id": "first",
+            "label": "How much money Cosmo has at first",
+            "kind": "number",
+            "maxDigits": 3,
+            "unit": "{units}"
+          },
+          {
+            "id": "last",
+            "label": "How much money is left",
+            "kind": "number",
+            "maxDigits": 3,
+            "unit": "{units}"
+          }
+        ]
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "kind": "coins",
+            "money": "2 quarters, 3 dimes and 1 penny",
+            "thing": "sticker",
+            "price": "45¢",
+            "units": "cents"
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "kind": "coins",
+            "money": "3 quarters, 2 nickels and 3 pennies",
+            "thing": "toy car",
+            "price": "58¢",
+            "units": "cents"
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "kind": "coins",
+            "money": "6 dimes and 4 nickels",
+            "thing": "bookmark",
+            "price": "37¢",
+            "units": "cents"
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "kind": "bills",
+            "money": "3 $20 bills and 2 $5 bills",
+            "thing": "pair of shoes",
+            "price": "$43",
+            "units": "dollars"
+          }
+        },
+        {
+          "id": "r5",
+          "values": {
+            "kind": "bills",
+            "money": "1 $50 bill, 3 $10 bills and 4 $1 bills",
+            "thing": "helmet",
+            "price": "$66",
+            "units": "dollars"
+          }
+        },
+        {
+          "id": "r6",
+          "values": {
+            "kind": "bills",
+            "money": "2 $20 bills, 1 $10 bill and 3 $5 bills",
+            "thing": "lunch box",
+            "price": "$26",
+            "units": "dollars"
+          }
+        }
+      ]
+    },
+    {
+      "id": "equation",
+      "type": "multi-field",
+      "prompt": "Cosmo has {has} and spends {spends} on a {thing}. Type a subtraction equation that uses the two amounts and the answer, with numbers only. Then type how many {units} are left.",
+      "data": {
+        "fields": [
+          {
+            "id": "eq",
+            "label": "A subtraction equation with the two amounts and the answer",
+            "kind": "equation"
+          },
+          {
+            "id": "left",
+            "label": "How many {units} are left",
+            "kind": "number",
+            "maxDigits": 3,
+            "unit": "{units}"
+          }
+        ]
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "has": "84¢",
+            "spends": "39¢",
+            "thing": "balloon",
+            "units": "cents"
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "has": "61¢",
+            "spends": "25¢",
+            "thing": "pear",
+            "units": "cents"
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "has": "97¢",
+            "spends": "48¢",
+            "thing": "bracelet",
+            "units": "cents"
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "has": "$73",
+            "spends": "$56",
+            "thing": "tent",
+            "units": "dollars"
+          }
+        },
+        {
+          "id": "r5",
+          "values": {
+            "has": "$90",
+            "spends": "$34",
+            "thing": "lamp",
+            "units": "dollars"
+          }
+        },
+        {
+          "id": "r6",
+          "values": {
+            "has": "$58",
+            "spends": "$19",
+            "thing": "hat",
+            "units": "dollars"
+          }
+        }
+      ]
+    }
+  ],
+  "pools": {
+    "coins": [
+      "coins/r1",
+      "coins/r2",
+      "coins/r3",
+      "coins/r4",
+      "coins/r5",
+      "coins/r6"
+    ],
+    "bills": [
+      "bills/r1",
+      "bills/r2",
+      "bills/r3",
+      "bills/r4",
+      "bills/r5",
+      "bills/r6"
+    ],
+    "add": [
+      "add/r1",
+      "add/r2",
+      "add/r3",
+      "add/r4",
+      "add/r5",
+      "add/r6"
+    ],
+    "need": [
+      "need/r1",
+      "need/r2",
+      "need/r3",
+      "need/r4",
+      "need/r5",
+      "need/r6"
+    ],
+    "compare": [
+      "compare/r1",
+      "compare/r2",
+      "compare/r3",
+      "compare/r4",
+      "compare/r5",
+      "compare/r6"
+    ],
+    "equation": [
+      "equation/r1",
+      "equation/r2",
+      "equation/r3",
+      "equation/r4",
+      "equation/r5",
+      "equation/r6"
+    ],
+    "pay-coins": [
+      "two-step/r1",
+      "two-step/r2",
+      "two-step/r3"
+    ],
+    "pay-bills": [
+      "two-step/r4",
+      "two-step/r5",
+      "two-step/r6"
+    ],
+    "canteen-bonus": [
+      "bonus-need",
+      "bonus-add",
+      "bonus-most",
+      "bonus-coins-55"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3",
+      "gp4"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [
+    {
+      "name": "canteen-1",
+      "segments": [
+        {
+          "role": "tutorial",
+          "draw": {
+            "named": [
+              "canteen-tut"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "coins-41",
+              "bills-29"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "cent-sign",
+              "written-right"
+            ]
+          }
+        },
+        {
+          "role": "boss",
+          "draw": {
+            "named": [
+              "boss-together",
+              "boss-left"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "canteen-2",
+      "segments": [
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "coins-77",
+              "more-dollars"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "dime-value",
+              "bills-62"
+            ]
+          }
+        },
+        {
+          "role": "bonus",
+          "draw": {
+            "pool": "canteen-bonus",
+            "count": 2
+          }
+        },
+        {
+          "role": "boss",
+          "draw": {
+            "named": [
+              "boss-two-step",
+              "boss-change"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "mastery": {
+      "passPercent": 85,
+      "draws": [
+        {
+          "pool": "coins",
+          "count": 1
+        },
+        {
+          "pool": "bills",
+          "count": 1
+        },
+        {
+          "pool": "add",
+          "count": 1
+        },
+        {
+          "pool": "need",
+          "count": 1
+        },
+        {
+          "pool": "compare",
+          "count": 1
+        },
+        {
+          "pool": "pay-coins",
+          "count": 1
+        },
+        {
+          "pool": "pay-bills",
+          "count": 1
+        },
+        {
+          "pool": "equation",
+          "count": 1
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "coins",
+          "count": 1
+        },
+        {
+          "pool": "bills",
+          "count": 1
+        },
+        {
+          "pool": "need",
+          "count": 1
+        },
+        {
+          "pool": "compare",
+          "count": 1
+        },
+        {
+          "pool": "pay-coins",
+          "count": 1
+        },
+        {
+          "pool": "pay-bills",
+          "count": 1
+        },
+        {
+          "pool": "equation",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

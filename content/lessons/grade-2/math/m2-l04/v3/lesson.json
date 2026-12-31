@@ -1,0 +1,2145 @@
+{
+  "format": 2,
+  "lessonId": "grade-2/math/m2-l04",
+  "version": 3,
+  "grade": 2,
+  "subject": "math",
+  "map": 2,
+  "position": 4,
+  "title": "Beeper's Gear Dispatch: One- & Two-Step Story Problems Within 100",
+  "skillId": "g2.math.ar.one_two_step_word_problems",
+  "standard": "math/MA.2.AR.1.1",
+  "prerequisites": [
+    "math/MA.2.NSO.2.1",
+    "math/MA.2.NSO.2.3"
+  ],
+  "habits": [
+    "math/MA.K12.MTR.3.1",
+    "math/MA.K12.MTR.6.1"
+  ],
+  "theme": {
+    "themeId": "robots-and-inventors",
+    "version": 1,
+    "manifestSha256": "2b1a01fa9e86ffde457fdd99f8d8ee7aae53827337a2150c23313d1fd0aaf5d2"
+  },
+  "game": {
+    "bundleId": "skybridge-drone-drop",
+    "version": 1,
+    "manifestSha256": "8ed7650454c944bd8c8f39dfffd3c668419d269e3df9f4ad976ae6c75e3de597",
+    "itemTypes": [
+      "build-number",
+      "number-entry",
+      "choose-one"
+    ],
+    "roles": [
+      "tutorial",
+      "main",
+      "bonus",
+      "boss"
+    ]
+  },
+  "teaching": {
+    "goal": [
+      {
+        "id": "goal",
+        "kind": "text",
+        "text": "I can solve story problems with one or two steps, and write a story for a number sentence."
+      }
+    ],
+    "teach": [
+      {
+        "id": "more",
+        "kind": "text",
+        "text": "Read the whole story before you choose to add or subtract. The word \"more\" does not always mean add. Draw two bars and ask who has more.",
+        "covers": [
+          "compare-add",
+          "compare-subtract",
+          "ip1"
+        ]
+      },
+      {
+        "id": "start",
+        "kind": "text",
+        "text": "To find the start, go backward. Undo what happened.",
+        "covers": [
+          "start-unknown",
+          "gp2"
+        ]
+      },
+      {
+        "id": "two",
+        "kind": "text",
+        "text": "In a two-step problem, find the first answer. Then use it to find the next one.",
+        "covers": [
+          "two-step",
+          "compare-combine",
+          "gp3",
+          "ip3",
+          "ip4",
+          "ip5",
+          "ip6",
+          "ip7",
+          "ip8",
+          "ae1"
+        ]
+      },
+      {
+        "id": "sentences",
+        "kind": "text",
+        "text": "More than one number sentence can fit a story. If 42 is 15 more than ?, both 42 - 15 = ? and ? + 15 = 42 find it.",
+        "examples": [
+          [
+            42,
+            15
+          ]
+        ],
+        "covers": [
+          "which-equations",
+          "ip6",
+          "gp4"
+        ]
+      },
+      {
+        "id": "write",
+        "kind": "text",
+        "text": "To write a story, use the same thing for every number. Make something join for + and leave for -. End with a question, and do not tell the answer.",
+        "covers": [
+          "ae1",
+          "ext1",
+          "ip7"
+        ]
+      }
+    ],
+    "worked": [
+      {
+        "id": "w-more-add",
+        "kind": "step",
+        "text": "Ana has 35 gears. Ben has 26 more than Ana. Ben has more, so add: 35 + 26 = 61.",
+        "examples": [
+          [
+            35,
+            26,
+            61
+          ]
+        ],
+        "covers": [
+          "compare-add",
+          "gp1"
+        ]
+      },
+      {
+        "id": "w-more-subtract",
+        "kind": "step",
+        "text": "Ben has 61 gears. Ben has 26 more than Ana. Ana has fewer, so subtract: 61 - 26 = 35.",
+        "examples": [
+          [
+            61,
+            26,
+            35
+          ]
+        ],
+        "covers": [
+          "compare-subtract",
+          "which-equations",
+          "ip1",
+          "gp4",
+          "gp5",
+          "ext1"
+        ]
+      },
+      {
+        "id": "w-fewer",
+        "kind": "step",
+        "text": "Ana has 35 and Ben has 61. To find how many fewer Ana has, find the difference: 61 - 35 = 26.",
+        "examples": [
+          [
+            35,
+            61,
+            26
+          ]
+        ],
+        "covers": [
+          "how-many-fewer",
+          "ip1",
+          "ip2",
+          "gp4",
+          "gp5"
+        ]
+      },
+      {
+        "id": "w-start",
+        "kind": "step",
+        "text": "Some gears were in a bin. 19 more came. Now there are 64. Take the 19 back out: 64 - 19 = 45.",
+        "examples": [
+          [
+            19,
+            64,
+            45
+          ]
+        ],
+        "covers": [
+          "start-unknown",
+          "gp2",
+          "ip6"
+        ]
+      },
+      {
+        "id": "w-two",
+        "kind": "step",
+        "text": "A bin had 72 gears. 25 were used, then 16 came in. First 72 - 25 = 47. Then 47 + 16 = 63.",
+        "examples": [
+          [
+            72,
+            25,
+            47
+          ],
+          [
+            47,
+            16,
+            63
+          ]
+        ],
+        "covers": [
+          "two-step",
+          "gp3",
+          "ip3",
+          "ip4",
+          "ip5"
+        ]
+      },
+      {
+        "id": "w-both",
+        "kind": "step",
+        "text": "Ana has 27 gears. Ben has 15 more. How many together? First find Ben: 27 + 15 = 42. Then add both: 27 + 42 = 69.",
+        "examples": [
+          [
+            27,
+            15,
+            42
+          ],
+          [
+            27,
+            42,
+            69
+          ]
+        ],
+        "covers": [
+          "compare-combine",
+          "ip8"
+        ]
+      }
+    ]
+  },
+  "stories": [
+    {
+      "id": "who-has-more",
+      "title": "Who Has More?",
+      "skill": "Compare two amounts and decide who has more before choosing to add or subtract",
+      "namedIdea": "more tells you who has more",
+      "grownupTip": "Draw two bars, one above the other. Ask which one is longer before you talk about any numbers.",
+      "calmLine": {
+        "speaker": "guide",
+        "clip": "who-has-more.calm",
+        "text": "Take all the time you need. Now you can move things in the picture."
+      },
+      "scenes": [
+        {
+          "art": {
+            "backdrop": "backdrop",
+            "layers": [
+              "guideIdle"
+            ],
+            "description": "Beeper stands between a Blue bench marked with a square and a Red bench marked with a triangle. A stack of notes waits on a clip."
+          },
+          "narration": {
+            "speaker": "guide",
+            "clip": "who-has-more.scene-1",
+            "text": "Two benches must build matching robots. My notes tell me about the gears on each bench. Help me read every word! Can you open the first note?"
+          },
+          "action": {
+            "kind": "tap",
+            "label": "Open the note"
+          },
+          "id": "scene-1"
+        },
+        {
+          "art": {
+            "backdrop": "backdrop",
+            "layers": [
+              "guideIdle"
+            ],
+            "description": "The Blue bench, marked with a square, holds 5 trays of ten and 7 single gears, tagged 57. The Red bench, marked with a triangle, holds 3 trays of ten and 4 single gears, tagged 34."
+          },
+          "narration": {
+            "speaker": "guide",
+            "clip": "who-has-more.scene-2",
+            "text": "Blue has 57 gears. Red has 34. Tap the bench with more gears."
+          },
+          "action": {
+            "kind": "question",
+            "questionId": "story-more-1a"
+          },
+          "miss": {
+            "art": {
+              "backdrop": "backdrop",
+              "layers": [
+                "guideEncourage"
+              ],
+              "description": "The trays on both benches line up from the same edge"
+            },
+            "narration": {
+              "speaker": "guide",
+              "clip": "who-has-more.scene-2-hint",
+              "text": "Look at the trays of ten on each bench. Which bench has a longer row?"
+            },
+            "pictureAfterMiss": "The trays on both benches line up from the same edge",
+            "pictureThatStays": "The two rows stay lined up",
+            "labels": null,
+            "childCanMove": "The trays, along each bench"
+          },
+          "id": "scene-2"
+        },
+        {
+          "art": {
+            "backdrop": "backdrop",
+            "layers": [
+              "guideIdle"
+            ],
+            "description": "A long Blue bar tagged 57 stands above a shorter Red bar tagged 34. The two bars do not line up yet. No difference is shown."
+          },
+          "narration": {
+            "speaker": "guide",
+            "clip": "who-has-more.scene-3",
+            "text": "How many fewer gears does Red have?"
+          },
+          "action": {
+            "kind": "question",
+            "questionId": "story-more-1b"
+          },
+          "miss": {
+            "art": {
+              "backdrop": "backdrop",
+              "layers": [
+                "guideEncourage"
+              ],
+              "description": "The Blue bar, tagged 57, and the Red bar, tagged 34, line up at one end. The part of the Blue bar that sticks out past the Red bar glows."
+            },
+            "narration": {
+              "speaker": "guide",
+              "clip": "who-has-more.scene-3-hint",
+              "text": "Line up the two bars. Look at the part that sticks out. That is what Red does not have."
+            },
+            "pictureAfterMiss": "The two bars line up. The part that sticks out glows.",
+            "pictureThatStays": "The part that sticks out stands alone, in trays and single gears",
+            "labels": [
+              "2 tens",
+              "3 ones"
+            ],
+            "childCanMove": "The bars, to line them up"
+          },
+          "id": "scene-3"
+        },
+        {
+          "art": {
+            "backdrop": "backdrop",
+            "layers": [
+              "guideIdle"
+            ],
+            "description": "A new note. The Red bench is tagged 54. The note says Blue has 29 more than Red. The Blue bench is under a cloth."
+          },
+          "narration": {
+            "speaker": "guide",
+            "clip": "who-has-more.scene-4",
+            "text": "Red has 54 gears. Blue has 29 more than Red. Tap the bench with more gears."
+          },
+          "action": {
+            "kind": "question",
+            "questionId": "story-more-2a"
+          },
+          "miss": {
+            "art": {
+              "backdrop": "backdrop",
+              "layers": [
+                "guideEncourage"
+              ],
+              "description": "The note glows, and its words light up in turn"
+            },
+            "narration": {
+              "speaker": "guide",
+              "clip": "who-has-more.scene-4-hint",
+              "text": "Read the note out loud. It says that some gears are extra. Which bench has the extra gears?"
+            },
+            "pictureAfterMiss": "The note glows, and its words light up in turn",
+            "pictureThatStays": "The note stays beside the two benches",
+            "labels": null,
+            "childCanMove": "The note, next to each bench"
+          },
+          "id": "scene-4"
+        },
+        {
+          "art": {
+            "backdrop": "backdrop",
+            "layers": [
+              "guideIdle"
+            ],
+            "description": "The Red bar is tagged 54. An extra piece tagged 29 waits beside it. The Blue bar is an outline with a question mark. No total is shown."
+          },
+          "narration": {
+            "speaker": "guide",
+            "clip": "who-has-more.scene-5",
+            "text": "Red has 54 gears. Blue has 29 more than Red. How many gears does Blue have?"
+          },
+          "action": {
+            "kind": "question",
+            "questionId": "story-more-2b"
+          },
+          "miss": {
+            "art": {
+              "backdrop": "backdrop",
+              "layers": [
+                "guideEncourage"
+              ],
+              "description": "The Blue bar grows as long as the Red bar. Then the extra piece joins on."
+            },
+            "narration": {
+              "speaker": "guide",
+              "clip": "who-has-more.scene-5-hint",
+              "text": "Blue has as many as Red, and an extra piece too. How long is the whole Blue bar?"
+            },
+            "pictureAfterMiss": "The Blue bar grows as long as the Red bar. Then the extra piece joins on.",
+            "pictureThatStays": "The Blue bar turns into trays and single gears, with every ten in a tray",
+            "labels": [
+              "8 tens",
+              "3 ones"
+            ],
+            "childCanMove": "The extra piece, and single gears into a tray"
+          },
+          "id": "scene-5"
+        },
+        {
+          "art": {
+            "backdrop": "backdrop",
+            "layers": [
+              "guideIdle"
+            ],
+            "description": "A new note. The Red bench is tagged 62. The note says Red has 25 more than Blue. The Blue bench is under a cloth."
+          },
+          "narration": {
+            "speaker": "guide",
+            "clip": "who-has-more.scene-6",
+            "text": "Red has 62 gears. Red has 25 more than Blue. Tap the bench with more gears."
+          },
+          "action": {
+            "kind": "question",
+            "questionId": "story-more-3a"
+          },
+          "miss": {
+            "art": {
+              "backdrop": "backdrop",
+              "layers": [
+                "guideEncourage"
+              ],
+              "description": "The new note glows, and its words light up in turn"
+            },
+            "narration": {
+              "speaker": "guide",
+              "clip": "who-has-more.scene-6-hint",
+              "text": "This note is not like the last note. Read every word. Which bench has the extra gears now?"
+            },
+            "pictureAfterMiss": "The new note glows, and its words light up in turn",
+            "pictureThatStays": "The note stays beside the two benches",
+            "labels": null,
+            "childCanMove": "The note, next to each bench"
+          },
+          "id": "scene-6"
+        },
+        {
+          "art": {
+            "backdrop": "backdrop",
+            "layers": [
+              "guideIdle"
+            ],
+            "description": "The long Red bar is tagged 62, and its end piece is tagged 25. The shorter Blue bar below it has a question mark. No total is shown."
+          },
+          "narration": {
+            "speaker": "guide",
+            "clip": "who-has-more.scene-7",
+            "text": "Red has 62 gears. Red has 25 more than Blue. How many gears does Blue have?"
+          },
+          "action": {
+            "kind": "question",
+            "questionId": "story-more-3b"
+          },
+          "miss": {
+            "art": {
+              "backdrop": "backdrop",
+              "layers": [
+                "guideEncourage"
+              ],
+              "description": "A cover slides over the extra piece of the Red bar"
+            },
+            "narration": {
+              "speaker": "guide",
+              "clip": "who-has-more.scene-7-hint",
+              "text": "Red has the long bar this time. Cover the extra piece. The part you can still see is as long as Blue."
+            },
+            "pictureAfterMiss": "A cover slides over the extra piece of the Red bar",
+            "pictureThatStays": "A tray opens. The gears under the cover move away. The rest stand alone.",
+            "labels": [
+              "3 tens",
+              "7 ones"
+            ],
+            "childCanMove": "The cover, and a tray to open it"
+          },
+          "id": "scene-7"
+        },
+        {
+          "art": {
+            "backdrop": "backdrop",
+            "layers": [
+              "guideCelebrate"
+            ],
+            "description": "Beeper cheers between the two benches. Two matching robots stand finished, one on the Blue bench and one on the Red bench.",
+            "motion": "gentle-hop"
+          },
+          "narration": {
+            "speaker": "guide",
+            "clip": "who-has-more.scene-8",
+            "text": "Blue has 37 gears! Both notes said \"more\". One time you added, and one time you took away. \"More\" tells you who has more. It does not always tell you to add."
+          },
+          "action": {
+            "kind": "continue",
+            "label": "Keep going"
+          },
+          "id": "scene-8"
+        }
+      ]
+    },
+    {
+      "id": "at-the-start",
+      "title": "What Was There at the Start?",
+      "skill": "Find the starting amount when the change and the end amount are known",
+      "namedIdea": "go backward to find the start",
+      "grownupTip": "Act it out with beans and a cup. Take out what was put in, and see what is left.",
+      "calmLine": {
+        "speaker": "guide",
+        "clip": "at-the-start.calm",
+        "text": "Take all the time you need. Now you can move things in the picture."
+      },
+      "scenes": [
+        {
+          "art": {
+            "backdrop": "backdrop",
+            "layers": [
+              "guideIdle"
+            ],
+            "description": "Beeper holds a log page with a question mark. A bin with a see-through front stands beside him, ready to be sealed."
+          },
+          "narration": {
+            "speaker": "guide",
+            "clip": "at-the-start.scene-1",
+            "text": "Oh no! I forgot to write down how many gears were in the bin this morning. I know how many came in. Can you open my log?"
+          },
+          "action": {
+            "kind": "tap",
+            "label": "Open the log"
+          },
+          "id": "scene-1"
+        },
+        {
+          "art": {
+            "backdrop": "backdrop",
+            "layers": [
+              "guideIdle"
+            ],
+            "description": "The bin with a see-through front holds 15 gears. A tag shows that 8 more came in. The log page shows a question mark for the start."
+          },
+          "narration": {
+            "speaker": "guide",
+            "clip": "at-the-start.scene-2",
+            "text": "Some gears were in the bin. 8 more came in. Now there are 15. How many were there at the start?"
+          },
+          "action": {
+            "kind": "question",
+            "questionId": "story-start-1"
+          },
+          "miss": {
+            "art": {
+              "backdrop": "backdrop",
+              "layers": [
+                "guideEncourage"
+              ],
+              "description": "The bin runs backward. The gears that came in roll out."
+            },
+            "narration": {
+              "speaker": "guide",
+              "clip": "at-the-start.scene-2-hint",
+              "text": "The bin can run backward. Let the gears that came in roll out again. Count what stays."
+            },
+            "pictureAfterMiss": "The bin runs backward. The gears that came in roll out.",
+            "pictureThatStays": "The gears that stay light up a few at a time",
+            "labels": null,
+            "childCanMove": "Gears, in and out of the bin"
+          },
+          "id": "scene-2"
+        },
+        {
+          "art": {
+            "backdrop": "backdrop",
+            "layers": [
+              "guideIdle"
+            ],
+            "description": "The bin holds 71 gears, shown as 7 trays of ten and 1 single gear. A tag shows that 27 rolled in. The start is under a cover. Three cards wait below."
+          },
+          "narration": {
+            "speaker": "guide",
+            "clip": "at-the-start.scene-3",
+            "text": "27 gears rolled in. Now there are 71. Which card finds the start?",
+            "spoken": "Twenty-seven gears rolled in. Now there are seventy-one. Which card finds the start? Seventy-one minus twenty-seven, seventy-one plus twenty-seven, or seventy-one minus seventeen?"
+          },
+          "action": {
+            "kind": "question",
+            "questionId": "story-start-2"
+          },
+          "miss": {
+            "art": {
+              "backdrop": "backdrop",
+              "layers": [
+                "guideEncourage"
+              ],
+              "description": "The bin still shows 71 gears, and the tag still shows that 27 rolled in. One tray opens into ten single gears. Then two trays and seven single gears roll back out of the bin."
+            },
+            "narration": {
+              "speaker": "guide",
+              "clip": "at-the-start.scene-3-hint",
+              "text": "Watch the bin run backward. Are the gears coming in or going out? How many?"
+            },
+            "pictureAfterMiss": "Two trays and seven single gears roll back out of the bin",
+            "pictureThatStays": "The gears that rolled out stand beside the bin",
+            "labels": [
+              "came in"
+            ],
+            "childCanMove": "Gears, in and out of the bin"
+          },
+          "id": "scene-3"
+        },
+        {
+          "art": {
+            "backdrop": "backdrop",
+            "layers": [
+              "guideIdle"
+            ],
+            "description": "The same bin holds 71 gears, shown as 7 trays of ten and 1 single gear. The tag shows that 27 rolled in. The log page still shows a question mark."
+          },
+          "narration": {
+            "speaker": "guide",
+            "clip": "at-the-start.scene-4",
+            "text": "How many gears were in the bin at the start?"
+          },
+          "action": {
+            "kind": "question",
+            "questionId": "story-start-3"
+          },
+          "miss": {
+            "art": {
+              "backdrop": "backdrop",
+              "layers": [
+                "guideEncourage"
+              ],
+              "description": "The bin shows 71 gears, as 7 trays of ten and 1 single gear. The tag shows that 27 rolled in. Two trays leave. Another tray opens into ten single gears. Then seven single gears leave."
+            },
+            "narration": {
+              "speaker": "guide",
+              "clip": "at-the-start.scene-4-hint",
+              "text": "Take out the two trays that came in. Then open another tray, so there are enough single gears to take."
+            },
+            "pictureAfterMiss": "Two trays leave. Another tray opens into ten single gears. Seven single gears leave.",
+            "pictureThatStays": "The gears that were there at the start stand alone",
+            "labels": [
+              "4 tens",
+              "4 ones"
+            ],
+            "childCanMove": "Trays and single gears, out of the bin"
+          },
+          "id": "scene-4"
+        },
+        {
+          "art": {
+            "backdrop": "backdrop",
+            "layers": [
+              "guideCelebrate"
+            ],
+            "description": "Beeper writes 44 in the log. Then 27 gears roll back into the bin, the tag shows 71, and the bin is sealed with a green light.",
+            "motion": "gentle-hop"
+          },
+          "narration": {
+            "speaker": "guide",
+            "clip": "at-the-start.scene-5",
+            "text": "44 gears! Let 27 roll back in, and there are 71 again. My log is right. When you know the end, go backward to find the start."
+          },
+          "action": {
+            "kind": "continue",
+            "label": "Keep going"
+          },
+          "id": "scene-5"
+        }
+      ]
+    },
+    {
+      "id": "two-step",
+      "title": "Beeper's Gear Dispatch",
+      "skill": "Solve a two-step story problem: find the first answer, then use it",
+      "namedIdea": "two-step problem",
+      "grownupTip": "Do one step at a time with bundles and single sticks. Write down the first answer before going on.",
+      "calmLine": null,
+      "scenes": [
+        {
+          "art": {
+            "backdrop": "backdrop",
+            "layers": [
+              "guideIdle"
+            ],
+            "description": "Beeper stands by an empty workbench. The paint station has a sign that shows 20 and two empty ten-trays. The gear cart waits at the side.",
+            "motion": "roll-in"
+          },
+          "narration": {
+            "speaker": "guide",
+            "clip": "two-step.scene-1",
+            "text": "Uh-oh! The paint station needs 20 gears, and my bench is empty! Can you call the gear cart?",
+            "spoken": "Uh-oh! The paint station needs twenty gears, and my bench is empty! Can you call the gear cart?"
+          },
+          "action": {
+            "kind": "tap",
+            "label": "Call the cart"
+          },
+          "id": "scene-1"
+        },
+        {
+          "art": {
+            "backdrop": "backdrop",
+            "layers": [
+              "guideIdle"
+            ],
+            "description": "The cart unloads 4 trays of ten and 6 single gears, tagged 46. It comes back with 3 trays of ten and 7 single gears, tagged 37. The two loads stay apart on the bench. The total is not shown."
+          },
+          "narration": {
+            "speaker": "guide",
+            "clip": "two-step.scene-2",
+            "text": "Here they come! First, 46 gears. Then, 37 more. How many gears do I have now?",
+            "spoken": "Here they come! First, forty-six gears. Then, thirty-seven more. How many gears do I have now?"
+          },
+          "action": {
+            "kind": "question",
+            "questionId": "story-two-step-1"
+          },
+          "miss": {
+            "art": {
+              "backdrop": "backdrop",
+              "layers": [
+                "guideEncourage"
+              ],
+              "description": "The 4 trays and 3 trays slide together. Then 10 of the 13 single gears fill a new tray. It ends with 8 trays of ten and 3 single gears. The number 83 is not shown."
+            },
+            "narration": {
+              "speaker": "guide",
+              "clip": "two-step.scene-2-hint",
+              "text": "Good try! Let's put the tens together first. Ten single gears fill one more tray. How many gears are there now?"
+            },
+            "pictureAfterMiss": "The 4 trays and 3 trays slide together. Then 10 of the 13 single gears fill a new tray.",
+            "pictureThatStays": "The trays and single gears stay in their groups",
+            "labels": [
+              "8 tens",
+              "3 ones"
+            ],
+            "childCanMove": "Single gears into a tray, and trays into a row"
+          },
+          "id": "scene-2"
+        },
+        {
+          "art": {
+            "backdrop": "backdrop",
+            "layers": [
+              "guideIdle"
+            ],
+            "description": "The bench shows 8 trays of ten and 3 single gears, tagged 83. Two trays, tagged 20, roll to the paint station. The tag on the bench turns into a question mark."
+          },
+          "narration": {
+            "speaker": "guide",
+            "clip": "two-step.scene-3",
+            "text": "Yes, 83 gears! Now I'll send 20 to get painted. How many gears are left on my bench?",
+            "spoken": "Yes, eighty-three gears! Now I'll send twenty to get painted. How many gears are left on my bench?"
+          },
+          "action": {
+            "kind": "question",
+            "questionId": "story-two-step-2"
+          },
+          "miss": {
+            "art": {
+              "backdrop": "backdrop",
+              "layers": [
+                "guideEncourage"
+              ],
+              "description": "The two trays roll away again. The 6 trays that stayed light up one at a time, then the 3 single gears. The number 63 is not shown."
+            },
+            "narration": {
+              "speaker": "guide",
+              "clip": "two-step.scene-3-hint",
+              "text": "Good try! Two trays of ten rolled away. Count the trays that stayed. Then count the single gears."
+            },
+            "pictureAfterMiss": "The two trays roll away again. The trays that stayed light up one at a time, then the single gears.",
+            "pictureThatStays": "The gears that stayed keep their groups",
+            "labels": [
+              "6 tens",
+              "3 ones"
+            ],
+            "childCanMove": "Trays, off the bench and back"
+          },
+          "id": "scene-3"
+        },
+        {
+          "art": {
+            "backdrop": "backdrop",
+            "layers": [
+              "guideCelebrate"
+            ],
+            "description": "Beeper cheers. The paint station's two trays are full and painted. Above the bench, two cards appear one after the other: 46 + 37 = 83, then 83 - 20 = 63. The 83 in both cards glows.",
+            "motion": "gentle-hop"
+          },
+          "narration": {
+            "speaker": "guide",
+            "clip": "two-step.scene-4",
+            "text": "63! The paint station has its gears, and I have mine. First you found 83. Then you used 83 to find 63. That's a two-step problem!",
+            "spoken": "Sixty-three! The paint station has its gears, and I have mine. First you found eighty-three. Then you used eighty-three to find sixty-three. That's a two-step problem!"
+          },
+          "action": {
+            "kind": "continue",
+            "label": "Keep going"
+          },
+          "id": "scene-4"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "number-entry",
+      "prompt": "The Red Bin has 47 gears. The Green Bin needs 28 MORE gears than the Red Bin. How many gears does the Green Bin need?",
+      "data": {
+        "maxDigits": 3
+      },
+      "hint": "The Green Bin is the longer bar: add 47 + 28!"
+    },
+    {
+      "id": "gp2",
+      "type": "number-entry",
+      "prompt": "Start-Unknown Dispatch! Some gears were already on the workbench. After the parts cart unloaded 36 more gears, there were 82 gears. How many gears were on the workbench at the start?",
+      "data": {
+        "maxDigits": 3
+      },
+      "hint": "Equation: [ ? ] + 36 = 82. Subtract 82 - 36 to find the starting pile!"
+    },
+    {
+      "id": "gp3",
+      "type": "multi-field",
+      "prompt": "Two-Step Take-From! A workshop parts pile started with 95 gears. Helpers used 38 gears on the robot arm and 29 gears on the robot leg. Write (a) how many gears were left after Step 1, and (b) how many gears were left at the end.",
+      "hint": "Step 1: 95 - 38. Step 2: subtract 29 from your Step 1 answer (or add 38 + 29 = 67 used, then 95 - 67)!",
+      "data": {
+        "fields": [
+          {
+            "id": "step1",
+            "label": "(a) Gears left after Step 1",
+            "kind": "number",
+            "maxDigits": 3
+          },
+          {
+            "id": "end",
+            "label": "(b) Gears left at the end",
+            "kind": "number",
+            "maxDigits": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "gp4",
+      "type": "choose-one",
+      "prompt": "Match the Equation! Which story problem matches 72 - 26 = ? (A) \"72 gears on the workbench and 26 more arrive — how many now?\" or (B) \"72 gears needed for the robot and 26 are already fitted — how many more are needed?\"",
+      "hint": "Pick the story where 72 is the whole and 26 is one part, then compute 72 - 26!",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Story (A): 26 more gears arrive"
+          },
+          {
+            "id": "o2",
+            "label": "Story (B): 26 gears are already fitted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gp5",
+      "type": "number-entry",
+      "prompt": "Also find ? for question 4: 72 - 26 = [ ? ]",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "ip1",
+      "type": "number-entry",
+      "prompt": "The giant robot needs 90 gears to run. Beeper has fitted 53 gears so far. How many MORE gears are needed?",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "number-entry",
+      "prompt": "The Top Shelf holds 84 gears and the Bottom Shelf holds 49 gears. How many FEWER gears does the Bottom Shelf hold than the Top Shelf?",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "number-entry",
+      "prompt": "Two-Step Paint Splash! Morning helpers sorted 39 gears and afternoon helpers sorted 46 gears. Before the lid went on, a paint can tipped over and splashed 27 gears. How many clean gears were left?",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "number-entry",
+      "prompt": "Two-Step Cart Route! The parts cart held 80 gears. It unloaded 34 gears at the West Bench, then loaded 29 extra gears from the return bin. How many gears are on the cart now?",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "number-entry",
+      "prompt": "Three Robot Helpers! Robots A, B, and C use 96 gears altogether. Robot A uses 32 gears and Robot B uses 37 gears. How many gears does Robot C use?",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-many",
+      "prompt": "Equation Detective! Beeper had 44 gears, received 28 more (72 in all), and used some on a new robot so 50 gears were left. Select ALL equations that find how many gears (?) Beeper used:",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "44 + 28 - ? = 50"
+          },
+          {
+            "id": "o2",
+            "label": "72 - 50 = ?"
+          },
+          {
+            "id": "o3",
+            "label": "44 + 28 + 50 = ?"
+          },
+          {
+            "id": "o4",
+            "label": "50 + ? = 72"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "value-and-written",
+      "prompt": "Story-for-Equation Check! Solve 38 + 47 - 19 = [ ? ], and identify what the \"- 19\" represents in a workshop story where two loads of 38 and 47 gears arrive and 19 gears move to Bench B.",
+      "data": {
+        "maxDigits": 3,
+        "valueLabel": "38 + 47 - 19 =",
+        "writtenLabel": "What does the \"- 19\" stand for in the workshop story?"
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "number-entry",
+      "prompt": "Two-Step Compare & Combine! Robot Ada has 36 gears. Robot Max has 18 MORE gears than Robot Ada. How many gears do BOTH robots have altogether? (Hint: find Robot Max first, then add both robots!)",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "value-and-written",
+      "prompt": "Author Your Own Story Problem From an Equation (MA.2.AR.1.1)! Write a complete real-world story problem (with a clear question at the end!) that matches the two-step equation 45 + 28 - 17 = ?. Then solve both steps to find ?.",
+      "data": {
+        "maxDigits": 3,
+        "valueLabel": "The value of ? after both steps",
+        "writtenLabel": "Your story with its question, and your Step 1. On a screen, type them here."
+      }
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Optional Mystery Dispatch: Write a one-step COMPARISON story problem using the word \"MORE\" that is actually solved by SUBTRACTING 74 - 28 = 46! On a screen, type your story in the box. On the printed page, write it on the lines.",
+      "data": {}
+    },
+    {
+      "id": "play-first",
+      "type": "number-entry",
+      "prompt": "A cart has 12 gears. Beeper puts 9 more on it. How many gears are on the cart now?",
+      "hint": "Imagine putting the two groups on the same tray.",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "play-left",
+      "type": "choose-one",
+      "prompt": "A tray has 43 springs. A helper packs 17 of them into a box. Which expression finds the springs still on the tray?",
+      "hint": "Track which springs leave the tray.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "43 + 17"
+          },
+          {
+            "id": "o2",
+            "label": "43 − 17"
+          },
+          {
+            "id": "o3",
+            "label": "43 − 7"
+          }
+        ]
+      }
+    },
+    {
+      "id": "play-blue",
+      "type": "number-entry",
+      "prompt": "The blue shelf has 35 bolts. The yellow shelf has 6 more than blue. How many bolts are on yellow?",
+      "hint": "Picture the blue group and the extra part on yellow.",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "play-red",
+      "type": "number-entry",
+      "prompt": "Red has 56 wheels. That is 9 more than Green has. How many wheels does Green have?",
+      "hint": "Which group has the extra wheels? Sketch a short bar and a longer one.",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "play-gap",
+      "type": "choose-one",
+      "prompt": "A team needs 58 screws and has 39 so far. Which equation finds the amount still needed?",
+      "hint": "Which number is the goal? Which is a part of that goal?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "39 + ? = 58"
+          },
+          {
+            "id": "o2",
+            "label": "58 + 39 = ?"
+          },
+          {
+            "id": "o3",
+            "label": "? − 39 = 58"
+          }
+        ]
+      }
+    },
+    {
+      "id": "play-start",
+      "type": "number-entry",
+      "prompt": "A drawer had some buttons. Beeper moved 13 out. Now 42 remain. How many buttons were in the drawer first?",
+      "hint": "Picture the drawer before anything left it.",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "play-mixed",
+      "type": "number-entry",
+      "prompt": "Beeper had 32 springs. He got 19 more and used 12. How many does he have now?",
+      "hint": "Follow the changes in order. Which makes the group smaller?",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "play-labels",
+      "type": "number-entry",
+      "prompt": "A load has 63 parts. Of these, 25 are bells and the rest are lights. How many lights are there?",
+      "hint": "Which count includes every part in the load?",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "play-line",
+      "type": "choose-one",
+      "prompt": "Which story fits 54 − 12 = ?",
+      "hint": "Check whether 54 is the starting amount or the ending amount.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Start with 54. Send 12 away. How many stay?"
+          },
+          {
+            "id": "o2",
+            "label": "Start with 54. Get 12 more. How many now?"
+          },
+          {
+            "id": "o3",
+            "label": "Send 12 away. Have 54 left. How many at first?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "play-find",
+      "type": "number-entry",
+      "prompt": "There were some tags in a box. After 18 new tags went in, there were 67. How many were there at first?",
+      "hint": "How could you undo the last change?",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "play-used",
+      "type": "choose-one",
+      "prompt": "Beeper has 22 green tiles and 15 blue tiles. He uses 11 tiles. What does 22 + 15 mean in this story?",
+      "hint": "Which two groups have been counted at this step?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Only the tiles that get used"
+          },
+          {
+            "id": "o2",
+            "label": "All tiles left after using 11"
+          },
+          {
+            "id": "o3",
+            "label": "All tiles before any are used"
+          }
+        ]
+      }
+    },
+    {
+      "id": "play-trade",
+      "type": "number-entry",
+      "prompt": "One cart holds 45 gears. Another has 28. How many fewer gears does the second cart have?",
+      "hint": "Match the two groups. Look for the part without a match.",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "play-missing",
+      "type": "choose-one",
+      "prompt": "Nine belts arrive. Now Beeper has 34. Which expression finds how many he had before they arrived?",
+      "hint": "Follow the change backward from the end.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "34 + 9"
+          },
+          {
+            "id": "o2",
+            "label": "34 − 9"
+          },
+          {
+            "id": "o3",
+            "label": "34 − 19"
+          }
+        ]
+      }
+    },
+    {
+      "id": "play-move",
+      "type": "number-entry",
+      "prompt": "Two boxes have 29 and 13 buttons. Beeper moves 5 from one box to the other. How many buttons are in both boxes together now?",
+      "hint": "Did any button leave the pair of boxes?",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "play-load",
+      "type": "choose-one",
+      "prompt": "Beeper packs 18 parts, then 17 more. He takes 5 back out. Which expression tells how many stayed packed?",
+      "hint": "Trace each action. When does the packed group shrink?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "18 + 17 + 5"
+          },
+          {
+            "id": "o2",
+            "label": "18 − 17 + 5"
+          },
+          {
+            "id": "o3",
+            "label": "18 + 17 − 5"
+          }
+        ]
+      }
+    },
+    {
+      "id": "play-together",
+      "type": "number-entry",
+      "prompt": "Kit has 26 springs. Bo has 7 fewer than Kit. How many springs do Kit and Bo have altogether?",
+      "hint": "Find Bo’s group before you join the two groups.",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "play-finish",
+      "type": "number-entry",
+      "prompt": "A robot needs 88 bolts. Beeper fits 25, then 34 more. How many bolts still need to go on the robot?",
+      "hint": "Work out how many are on the robot before finding the gap.",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "story-more-1a",
+      "type": "choose-one",
+      "prompt": "Blue has 57 gears. Red has 34. Tap the bench with more gears.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Blue"
+          },
+          {
+            "id": "o2",
+            "label": "Red"
+          }
+        ]
+      }
+    },
+    {
+      "id": "story-more-1b",
+      "type": "number-entry",
+      "prompt": "How many fewer gears does Red have?",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "story-more-2a",
+      "type": "choose-one",
+      "prompt": "Red has 54 gears. Blue has 29 more than Red. Tap the bench with more gears.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Blue"
+          },
+          {
+            "id": "o2",
+            "label": "Red"
+          }
+        ]
+      }
+    },
+    {
+      "id": "story-more-2b",
+      "type": "number-entry",
+      "prompt": "Red has 54 gears. Blue has 29 more than Red. How many gears does Blue have?",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "story-more-3a",
+      "type": "choose-one",
+      "prompt": "Red has 62 gears. Red has 25 more than Blue. Tap the bench with more gears.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Blue"
+          },
+          {
+            "id": "o2",
+            "label": "Red"
+          }
+        ]
+      }
+    },
+    {
+      "id": "story-more-3b",
+      "type": "number-entry",
+      "prompt": "Red has 62 gears. Red has 25 more than Blue. How many gears does Blue have?",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "story-start-1",
+      "type": "number-entry",
+      "prompt": "Some gears were in the bin. 8 more came in. Now there are 15. How many were there at the start?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "story-start-2",
+      "type": "choose-one",
+      "prompt": "27 gears rolled in. Now there are 71. Which card finds the start?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "71 - 27"
+          },
+          {
+            "id": "o2",
+            "label": "71 + 27"
+          },
+          {
+            "id": "o3",
+            "label": "71 - 17"
+          }
+        ]
+      }
+    },
+    {
+      "id": "story-start-3",
+      "type": "number-entry",
+      "prompt": "How many gears were in the bin at the start?",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "story-two-step-1",
+      "type": "number-entry",
+      "prompt": "Here they come! First, 46 gears. Then, 37 more. How many gears do I have now?",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "story-two-step-2",
+      "type": "number-entry",
+      "prompt": "Yes, 83 gears! Now I'll send 20 to get painted. How many gears are left on my bench?",
+      "data": {
+        "maxDigits": 3
+      }
+    }
+  ],
+  "families": [
+    {
+      "id": "compare-add",
+      "type": "number-entry",
+      "prompt": "{p} has {a} {unit}. {q} has {b} MORE {unit} than {p}. How many {unit} does {q} have?",
+      "data": {
+        "maxDigits": 3
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "p": "Red Cart",
+            "q": "Blue Cart",
+            "a": 23,
+            "b": 41,
+            "unit": "gears"
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "p": "Ana",
+            "q": "Ben",
+            "a": 48,
+            "b": 43,
+            "unit": "springs"
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "p": "North Shelf",
+            "q": "South Shelf",
+            "a": 59,
+            "b": 33,
+            "unit": "gears"
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "p": "Kai",
+            "q": "Rosa",
+            "a": 14,
+            "b": 65,
+            "unit": "bolts"
+          }
+        },
+        {
+          "id": "r5",
+          "values": {
+            "p": "Gold Tray",
+            "q": "Silver Tray",
+            "a": 24,
+            "b": 62,
+            "unit": "gears"
+          }
+        },
+        {
+          "id": "r6",
+          "values": {
+            "p": "Sam",
+            "q": "Tia",
+            "a": 16,
+            "b": 71,
+            "unit": "springs"
+          }
+        }
+      ]
+    },
+    {
+      "id": "compare-subtract",
+      "type": "number-entry",
+      "prompt": "{p} has {a} {unit}. {p} has {b} MORE {unit} than {q}. How many {unit} does {q} have?",
+      "data": {
+        "maxDigits": 3
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "p": "Tool Rack",
+            "q": "Parts Rack",
+            "a": 81,
+            "b": 16,
+            "unit": "gears"
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "p": "Mia",
+            "q": "Leah",
+            "a": 92,
+            "b": 51,
+            "unit": "springs"
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "p": "West Bin",
+            "q": "East Bin",
+            "a": 76,
+            "b": 52,
+            "unit": "gears"
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "p": "Omar",
+            "q": "Nina",
+            "a": 93,
+            "b": 15,
+            "unit": "bolts"
+          }
+        },
+        {
+          "id": "r5",
+          "values": {
+            "p": "Paint Station",
+            "q": "Test Station",
+            "a": 62,
+            "b": 48,
+            "unit": "gears"
+          }
+        },
+        {
+          "id": "r6",
+          "values": {
+            "p": "Jade",
+            "q": "Theo",
+            "a": 71,
+            "b": 55,
+            "unit": "springs"
+          }
+        }
+      ]
+    },
+    {
+      "id": "how-many-fewer",
+      "type": "number-entry",
+      "prompt": "{p} has {a} {unit} and {q} has {b} {unit}. How many FEWER {unit} does {q} have than {p}?",
+      "data": {
+        "maxDigits": 3
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "p": "Green Drawer",
+            "q": "Orange Drawer",
+            "a": 91,
+            "b": 76,
+            "unit": "gears"
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "p": "Leah",
+            "q": "Omar",
+            "a": 99,
+            "b": 68,
+            "unit": "springs"
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "p": "North Bench",
+            "q": "South Bench",
+            "a": 94,
+            "b": 71,
+            "unit": "gears"
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "p": "Theo",
+            "q": "Jade",
+            "a": 52,
+            "b": 31,
+            "unit": "bolts"
+          }
+        },
+        {
+          "id": "r5",
+          "values": {
+            "p": "Front Rack",
+            "q": "Back Rack",
+            "a": 87,
+            "b": 76,
+            "unit": "gears"
+          }
+        },
+        {
+          "id": "r6",
+          "values": {
+            "p": "Nina",
+            "q": "Kai",
+            "a": 59,
+            "b": 16,
+            "unit": "springs"
+          }
+        }
+      ]
+    },
+    {
+      "id": "start-unknown",
+      "type": "number-entry",
+      "prompt": "Some {unit} were {where}. Then {b} more {unit} were added. Now there are {c} {unit}. How many {unit} were {where} at the start?",
+      "data": {
+        "maxDigits": 3
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "unit": "gears",
+            "where": "on the workbench",
+            "b": 33,
+            "c": 94
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "unit": "springs",
+            "where": "in the parts bin",
+            "b": 48,
+            "c": 81
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "unit": "bolts",
+            "where": "in the cart",
+            "b": 55,
+            "c": 97
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "unit": "gears",
+            "where": "on the shelf",
+            "b": 23,
+            "c": 71
+          }
+        },
+        {
+          "id": "r5",
+          "values": {
+            "unit": "springs",
+            "where": "in the box",
+            "b": 31,
+            "c": 86
+          }
+        },
+        {
+          "id": "r6",
+          "values": {
+            "unit": "gears",
+            "where": "on the tray",
+            "b": 41,
+            "c": 93
+          }
+        }
+      ]
+    },
+    {
+      "id": "two-step",
+      "type": "multi-field",
+      "prompt": "A parts bin had {a} {unit}. Then a helper {act1} {b} {unit}. After that, a helper {act2} {c} {unit}. How many {unit} are in the bin now?",
+      "data": {
+        "fields": [
+          {
+            "id": "step1",
+            "label": "(a) The bin after Step 1",
+            "kind": "number",
+            "maxDigits": 3
+          },
+          {
+            "id": "end",
+            "label": "(b) The bin at the end",
+            "kind": "number",
+            "maxDigits": 3
+          }
+        ]
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "a": 48,
+            "act1": "added",
+            "b": 31,
+            "act2": "took away",
+            "c": 24,
+            "unit": "gears"
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "a": 97,
+            "act1": "took away",
+            "b": 21,
+            "act2": "took away",
+            "c": 14,
+            "unit": "screws"
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "a": 94,
+            "act1": "took away",
+            "b": 52,
+            "act2": "added",
+            "c": 23,
+            "unit": "bolts"
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "a": 16,
+            "act1": "added",
+            "b": 62,
+            "act2": "took away",
+            "c": 55,
+            "unit": "springs"
+          }
+        },
+        {
+          "id": "r5",
+          "values": {
+            "a": 92,
+            "act1": "took away",
+            "b": 15,
+            "act2": "took away",
+            "c": 16,
+            "unit": "gears"
+          }
+        },
+        {
+          "id": "r6",
+          "values": {
+            "a": 98,
+            "act1": "took away",
+            "b": 77,
+            "act2": "added",
+            "c": 43,
+            "unit": "wheels"
+          }
+        }
+      ]
+    },
+    {
+      "id": "compare-combine",
+      "type": "number-entry",
+      "prompt": "{p} has {a} {unit}. {q} has {b} {rel} {unit} than {p}. How many {unit} do {p} and {q} have altogether?",
+      "data": {
+        "maxDigits": 3
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "p": "Robot Zip",
+            "q": "Robot Zap",
+            "a": 24,
+            "b": 41,
+            "rel": "MORE",
+            "unit": "gears"
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "p": "Ana",
+            "q": "Kai",
+            "a": 79,
+            "b": 64,
+            "rel": "FEWER",
+            "unit": "springs"
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "p": "Cart A",
+            "q": "Cart B",
+            "a": 14,
+            "b": 64,
+            "rel": "MORE",
+            "unit": "gears"
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "p": "Rosa",
+            "q": "Sam",
+            "a": 51,
+            "b": 11,
+            "rel": "FEWER",
+            "unit": "bolts"
+          }
+        },
+        {
+          "id": "r5",
+          "values": {
+            "p": "East Rack",
+            "q": "West Rack",
+            "a": 33,
+            "b": 31,
+            "rel": "MORE",
+            "unit": "gears"
+          }
+        },
+        {
+          "id": "r6",
+          "values": {
+            "p": "Tia",
+            "q": "Ben",
+            "a": 55,
+            "b": 12,
+            "rel": "FEWER",
+            "unit": "springs"
+          }
+        }
+      ]
+    },
+    {
+      "id": "which-equations",
+      "type": "choose-many",
+      "prompt": "{p} has {a} {unit}. {x} has {b} MORE {unit} than {y}. How many {unit} does {q} have? Select ALL the equations that find ?.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "{e1}"
+          },
+          {
+            "id": "o2",
+            "label": "{e2}"
+          },
+          {
+            "id": "o3",
+            "label": "{e3}"
+          },
+          {
+            "id": "o4",
+            "label": "{e4}"
+          }
+        ]
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "p": "Ben",
+            "a": 77,
+            "unit": "gears",
+            "x": "Mia",
+            "b": 14,
+            "y": "Ben",
+            "q": "Mia",
+            "e1": "77 - 14 = ?",
+            "e2": "? + 14 = 77",
+            "e3": "? - 14 = 77",
+            "e4": "77 + 14 = ?"
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "p": "Rosa",
+            "a": 64,
+            "unit": "springs",
+            "x": "Rosa",
+            "b": 16,
+            "y": "Omar",
+            "q": "Omar",
+            "e1": "? + 16 = 64",
+            "e2": "? - 16 = 64",
+            "e3": "64 + 16 = ?",
+            "e4": "64 - 16 = ?"
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "p": "Purple Bin",
+            "a": 68,
+            "unit": "gears",
+            "x": "Yellow Bin",
+            "b": 24,
+            "y": "Purple Bin",
+            "q": "Yellow Bin",
+            "e1": "? - 24 = 68",
+            "e2": "68 + 24 = ?",
+            "e3": "68 - 24 = ?",
+            "e4": "? + 24 = 68"
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "p": "Jade",
+            "a": 76,
+            "unit": "bolts",
+            "x": "Jade",
+            "b": 33,
+            "y": "Sam",
+            "q": "Sam",
+            "e1": "76 + 33 = ?",
+            "e2": "76 - 33 = ?",
+            "e3": "? + 33 = 76",
+            "e4": "? - 33 = 76"
+          }
+        },
+        {
+          "id": "r5",
+          "values": {
+            "p": "Nina",
+            "a": 59,
+            "unit": "springs",
+            "x": "Leah",
+            "b": 12,
+            "y": "Nina",
+            "q": "Leah",
+            "e1": "59 - 12 = ?",
+            "e2": "? + 12 = 59",
+            "e3": "? - 12 = 59",
+            "e4": "59 + 12 = ?"
+          }
+        },
+        {
+          "id": "r6",
+          "values": {
+            "p": "Lamp Bench",
+            "a": 77,
+            "unit": "gears",
+            "x": "Lamp Bench",
+            "b": 15,
+            "y": "Motor Bench",
+            "q": "Motor Bench",
+            "e1": "? + 15 = 77",
+            "e2": "? - 15 = 77",
+            "e3": "77 + 15 = ?",
+            "e4": "77 - 15 = ?"
+          }
+        }
+      ]
+    }
+  ],
+  "pools": {
+    "compare-add": [
+      "compare-add/r1",
+      "compare-add/r2",
+      "compare-add/r3",
+      "compare-add/r4",
+      "compare-add/r5",
+      "compare-add/r6"
+    ],
+    "compare-subtract": [
+      "compare-subtract/r1",
+      "compare-subtract/r2",
+      "compare-subtract/r3",
+      "compare-subtract/r4",
+      "compare-subtract/r5",
+      "compare-subtract/r6"
+    ],
+    "how-many-fewer": [
+      "how-many-fewer/r1",
+      "how-many-fewer/r2",
+      "how-many-fewer/r3",
+      "how-many-fewer/r4",
+      "how-many-fewer/r5",
+      "how-many-fewer/r6"
+    ],
+    "start-unknown": [
+      "start-unknown/r1",
+      "start-unknown/r2",
+      "start-unknown/r3",
+      "start-unknown/r4",
+      "start-unknown/r5",
+      "start-unknown/r6"
+    ],
+    "two-step": [
+      "two-step/r1",
+      "two-step/r2",
+      "two-step/r3",
+      "two-step/r4",
+      "two-step/r5",
+      "two-step/r6"
+    ],
+    "compare-combine": [
+      "compare-combine/r1",
+      "compare-combine/r2",
+      "compare-combine/r3",
+      "compare-combine/r4",
+      "compare-combine/r5",
+      "compare-combine/r6"
+    ],
+    "which-equations": [
+      "which-equations/r1",
+      "which-equations/r2",
+      "which-equations/r3",
+      "which-equations/r4",
+      "which-equations/r5",
+      "which-equations/r6"
+    ],
+    "dispatch-notes-bonus": [
+      "play-trade",
+      "play-missing",
+      "play-move",
+      "play-load"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3",
+      "gp4",
+      "gp5"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [
+    {
+      "name": "dispatch-notes-1",
+      "segments": [
+        {
+          "role": "tutorial",
+          "draw": {
+            "named": [
+              "play-first"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "play-left",
+              "play-blue"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "play-red",
+              "play-gap"
+            ]
+          }
+        },
+        {
+          "role": "boss",
+          "draw": {
+            "named": [
+              "play-start",
+              "play-mixed"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "dispatch-notes-2",
+      "segments": [
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "play-labels",
+              "play-line"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "play-find",
+              "play-used"
+            ]
+          }
+        },
+        {
+          "role": "bonus",
+          "draw": {
+            "pool": "dispatch-notes-bonus",
+            "count": 2
+          }
+        },
+        {
+          "role": "boss",
+          "draw": {
+            "named": [
+              "play-together",
+              "play-finish"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "compare-add",
+          "count": 1
+        },
+        {
+          "pool": "compare-subtract",
+          "count": 1
+        },
+        {
+          "pool": "how-many-fewer",
+          "count": 1
+        },
+        {
+          "pool": "start-unknown",
+          "count": 1
+        },
+        {
+          "pool": "two-step",
+          "count": 2
+        },
+        {
+          "pool": "compare-combine",
+          "count": 1
+        },
+        {
+          "pool": "which-equations",
+          "count": 1
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "compare-add",
+          "count": 1
+        },
+        {
+          "pool": "compare-subtract",
+          "count": 1
+        },
+        {
+          "pool": "two-step",
+          "count": 1
+        },
+        {
+          "pool": "which-equations",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

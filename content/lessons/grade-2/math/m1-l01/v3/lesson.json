@@ -1,0 +1,1843 @@
+{
+  "format": 2,
+  "lessonId": "grade-2/math/m1-l01",
+  "version": 3,
+  "grade": 2,
+  "subject": "math",
+  "map": 1,
+  "position": 1,
+  "title": "Skybridge Number Forge: Reading, Writing & Building Numbers to 1,000",
+  "skillId": "g2.math.nso.read_write_1000",
+  "standard": "math/MA.2.NSO.1.1",
+  "prerequisites": [],
+  "habits": [
+    "math/MA.K12.MTR.4.1",
+    "math/MA.K12.MTR.6.1"
+  ],
+  "theme": {
+    "themeId": "superheroes",
+    "version": 2,
+    "manifestSha256": "bd74fa8cc244a87fd35d72b806aa16b51e650965e840053e8838f11b803cb9d4"
+  },
+  "game": {
+    "bundleId": "crane-forge-constructor",
+    "version": 1,
+    "manifestSha256": "a9e31adb38d97c2d960a8505a61f33c42df5f674a2194b8eb971b9461d8be3b2",
+    "itemTypes": [
+      "build-number",
+      "number-entry"
+    ],
+    "roles": [
+      "tutorial",
+      "main",
+      "bonus",
+      "boss"
+    ]
+  },
+  "teaching": {
+    "goal": [
+      {
+        "id": "goal",
+        "kind": "text",
+        "text": "I can read, build and write any number from 0 to 1,000 in three ways."
+      },
+      {
+        "id": "world",
+        "kind": "text",
+        "text": "Nova keeps the bridges of Skybridge City glowing. At her Forge, a Blueprint tells which number to build.",
+        "covers": [
+          "gp2",
+          "gp3",
+          "ip4",
+          "ip6",
+          "ae1",
+          "ext1"
+        ]
+      }
+    ],
+    "teach": [
+      {
+        "id": "blocks",
+        "kind": "list",
+        "items": [
+          "One-Unit: 1",
+          "Ten-Rod: 10 ones make 10",
+          "Hundred-Flat: 10 tens make 100",
+          "10 Hundred-Flats make 1,000"
+        ],
+        "covers": [
+          "gp1",
+          "ip1",
+          "ip2",
+          "ip3",
+          "ip8",
+          "gp2"
+        ]
+      },
+      {
+        "id": "places",
+        "kind": "text",
+        "text": "Each digit has a place: hundreds, tens or ones. When a place has 10 blocks, trade them for one block of the next size. So each place has fewer than 10.",
+        "covers": [
+          "gp1",
+          "gp2",
+          "ip1",
+          "ip2"
+        ]
+      },
+      {
+        "id": "forms",
+        "kind": "list",
+        "items": [
+          "Standard form uses digits: 253",
+          "Expanded form adds the value of each digit: 200 + 50 + 3",
+          "Word form uses words: two hundred fifty-three"
+        ],
+        "examples": [
+          [
+            253
+          ]
+        ],
+        "covers": [
+          "write-expanded",
+          "write-words",
+          "gp1",
+          "gp2",
+          "gp4",
+          "ip1",
+          "ip2",
+          "ip3",
+          "ip4",
+          "ip7",
+          "ae2",
+          "ext1"
+        ]
+      },
+      {
+        "id": "order",
+        "kind": "text",
+        "text": "The parts of an expanded form can come in any order. Look at what each part is worth. 4 + 300 + 20 is 324.",
+        "examples": [
+          [
+            324
+          ]
+        ],
+        "covers": [
+          "read-expanded",
+          "gp3",
+          "ip6"
+        ]
+      },
+      {
+        "id": "zero",
+        "kind": "text",
+        "text": "Zero holds an empty place. Nine hundred one is 901, not 91. Its expanded form is 900 + 1.",
+        "examples": [
+          [
+            901
+          ]
+        ],
+        "covers": [
+          "write-expanded",
+          "read-expanded",
+          "read-words",
+          "gp2",
+          "ip2",
+          "ip5",
+          "ip7",
+          "ae1",
+          "ae2",
+          "ext1",
+          "ip3"
+        ]
+      },
+      {
+        "id": "words",
+        "kind": "text",
+        "text": "Say the hundreds, then the rest. Never say \"and\". Use a hyphen for tens with ones, as in fifty-three. A round ten has no hyphen: fifty. Eleven through nineteen are each one word, so 712 is seven hundred twelve.",
+        "examples": [
+          [
+            712
+          ]
+        ],
+        "covers": [
+          "read-words",
+          "write-words",
+          "gp1",
+          "gp2",
+          "gp3",
+          "gp4",
+          "ip1",
+          "ip2",
+          "ip3",
+          "ip4",
+          "ip5",
+          "ip6",
+          "ip7",
+          "ip8",
+          "ae1",
+          "ext1"
+        ]
+      },
+      {
+        "id": "bank",
+        "kind": "list",
+        "items": [
+          "zero, one, two, three, four, five, six, seven, eight, nine, ten",
+          "eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen",
+          "twenty, thirty, forty, fifty, sixty, seventy, eighty, ninety",
+          "hundred, one thousand"
+        ],
+        "covers": [
+          "write-words",
+          "read-words",
+          "gp3",
+          "gp4",
+          "ip3",
+          "ip6",
+          "ip8"
+        ]
+      }
+    ],
+    "worked": []
+  },
+  "stories": [
+    {
+      "id": "build",
+      "title": "Light the Bridge",
+      "skill": "Build a three-digit number from hundreds, tens and ones",
+      "namedIdea": "hundreds, tens and ones",
+      "grownupTip": "Draw three boxes on paper. Put a big square, a stick or a dot in the right box for each hundred, ten or one.",
+      "calmLine": {
+        "speaker": "guide",
+        "clip": "build.calm",
+        "text": "Take all the time you need. Now you can move things in the picture."
+      },
+      "scenes": [
+        {
+          "art": {
+            "backdrop": "backdrop",
+            "layers": [
+              "guideIdle"
+            ],
+            "description": "Nova stands on a dark bridge beside a closed core. Piles of hundreds blocks, tens blocks and single blocks wait nearby."
+          },
+          "narration": {
+            "speaker": "guide",
+            "clip": "build.scene-1",
+            "text": "The Skybridge is dark! Its core lights up only when it holds the right number of blocks. I have hundreds blocks, tens blocks and single blocks. Can you open the core?"
+          },
+          "action": {
+            "kind": "tap",
+            "label": "Open the core"
+          },
+          "id": "scene-1"
+        },
+        {
+          "art": {
+            "backdrop": "backdrop",
+            "layers": [
+              "guideIdle"
+            ],
+            "description": "The dark bridge shows a sign with 462. The core tray has three empty places. Beside it sit piles of hundreds blocks, tens blocks and single blocks."
+          },
+          "narration": {
+            "speaker": "guide",
+            "clip": "build.scene-2",
+            "text": "The bridge needs 462. How many hundreds blocks go in the core?",
+            "spoken": "The bridge needs four hundred sixty-two. How many hundreds blocks go in the core?"
+          },
+          "action": {
+            "kind": "question",
+            "questionId": "story-build-1"
+          },
+          "miss": {
+            "art": {
+              "backdrop": "backdrop",
+              "layers": [
+                "guideEncourage"
+              ],
+              "description": "The number 462 moves above the tray, so each digit sits over its own place. The hundreds place glows."
+            },
+            "narration": {
+              "speaker": "guide",
+              "clip": "build.scene-2-hint",
+              "text": "Look at the first digit. It sits in the hundreds place, so it counts hundreds blocks."
+            },
+            "pictureAfterMiss": "The number 462 moves above the tray, so each digit sits over its own place. The hundreds place glows.",
+            "pictureThatStays": "The number stays above the tray and the hundreds place keeps glowing",
+            "labels": [
+              "hundreds",
+              "tens",
+              "ones"
+            ],
+            "childCanMove": "Hundreds blocks, into the tray and out again"
+          },
+          "id": "scene-2"
+        },
+        {
+          "art": {
+            "backdrop": "backdrop",
+            "layers": [
+              "guideIdle"
+            ],
+            "description": "The sign still shows 462. The first place of the tray holds 4 hundreds blocks. The middle place and the last place are empty."
+          },
+          "narration": {
+            "speaker": "guide",
+            "clip": "build.scene-3",
+            "text": "Now the tens. How many tens blocks does 462 need?",
+            "spoken": "Now the tens. How many tens blocks does four hundred sixty-two need?"
+          },
+          "action": {
+            "kind": "question",
+            "questionId": "story-build-2"
+          },
+          "miss": {
+            "art": {
+              "backdrop": "backdrop",
+              "layers": [
+                "guideEncourage"
+              ],
+              "description": "The tens place glows, under the middle digit"
+            },
+            "narration": {
+              "speaker": "guide",
+              "clip": "build.scene-3-hint",
+              "text": "Now look at the middle digit. It sits in the tens place, so it counts tens blocks."
+            },
+            "pictureAfterMiss": "The tens place glows, under the middle digit",
+            "pictureThatStays": "The number stays above the tray and the tens place keeps glowing",
+            "labels": [
+              "hundreds",
+              "tens",
+              "ones"
+            ],
+            "childCanMove": "Tens blocks, into the tray and out again"
+          },
+          "id": "scene-3"
+        },
+        {
+          "art": {
+            "backdrop": "backdrop",
+            "layers": [
+              "guideIdle"
+            ],
+            "description": "The sign shows 462. The tray holds 4 hundreds blocks and 6 tens blocks. The last place is empty."
+          },
+          "narration": {
+            "speaker": "guide",
+            "clip": "build.scene-4",
+            "text": "Last place! How many single blocks does 462 need?",
+            "spoken": "Last place! How many single blocks does four hundred sixty-two need?"
+          },
+          "action": {
+            "kind": "question",
+            "questionId": "story-build-3"
+          },
+          "miss": {
+            "art": {
+              "backdrop": "backdrop",
+              "layers": [
+                "guideEncourage"
+              ],
+              "description": "The ones place glows, under the last digit"
+            },
+            "narration": {
+              "speaker": "guide",
+              "clip": "build.scene-4-hint",
+              "text": "Look at the last digit. It sits in the ones place, so it counts single blocks."
+            },
+            "pictureAfterMiss": "The ones place glows, under the last digit",
+            "pictureThatStays": "The number stays above the tray and the ones place keeps glowing",
+            "labels": [
+              "hundreds",
+              "tens",
+              "ones"
+            ],
+            "childCanMove": "Single blocks, into the tray and out again"
+          },
+          "id": "scene-4"
+        },
+        {
+          "art": {
+            "backdrop": "backdrop",
+            "layers": [
+              "guideCelebrate"
+            ],
+            "description": "The Skybridge glows. Under the sign 462, the core tray holds 4 hundreds blocks, 6 tens blocks and 2 single blocks. Nova cheers.",
+            "motion": "gentle-hop"
+          },
+          "narration": {
+            "speaker": "guide",
+            "clip": "build.scene-5",
+            "text": "The bridge lights up! 462 is 4 hundreds, 6 tens and 2 ones. Every number like this is built from hundreds, tens and ones.",
+            "spoken": "The bridge lights up! Four hundred sixty-two is four hundreds, six tens and two ones. Every number like this is built from hundreds, tens and ones."
+          },
+          "action": {
+            "kind": "continue",
+            "label": "Keep going"
+          },
+          "id": "scene-5"
+        }
+      ]
+    },
+    {
+      "id": "zero",
+      "title": "The Empty Place",
+      "skill": "Use zero to hold a place that has no blocks",
+      "namedIdea": "zero holds the place",
+      "grownupTip": "Use the same three boxes, and leave the middle box empty. Ask what digit tells us that nothing is there.",
+      "calmLine": {
+        "speaker": "guide",
+        "clip": "zero.calm",
+        "text": "Take all the time you need. Now you can move things in the picture."
+      },
+      "scenes": [
+        {
+          "art": {
+            "backdrop": "backdrop",
+            "layers": [
+              "guideIdle"
+            ],
+            "description": "A second bridge is half lit under a sign with 407. Its core tray holds 4 tens blocks and 7 single blocks. The hundreds place is empty."
+          },
+          "narration": {
+            "speaker": "guide",
+            "clip": "zero.scene-1",
+            "text": "This bridge needs 407. I packed the blocks, but the light stopped short. Something is not in its place. Can you look in the core?",
+            "spoken": "This bridge needs four hundred seven. I packed the blocks, but the light stopped short. Something is not in its place. Can you look in the core?"
+          },
+          "action": {
+            "kind": "tap",
+            "label": "Look in the core"
+          },
+          "id": "scene-1"
+        },
+        {
+          "art": {
+            "backdrop": "backdrop",
+            "layers": [
+              "guideIdle"
+            ],
+            "description": "The sign shows 407 above the tray with its three places: hundreds, tens and ones. The blocks are out of the tray. Three choices wait below."
+          },
+          "narration": {
+            "speaker": "guide",
+            "clip": "zero.scene-2",
+            "text": "The bridge needs 407. Where does the 4 belong?",
+            "spoken": "The bridge needs four hundred seven. Where does the four belong?"
+          },
+          "action": {
+            "kind": "question",
+            "questionId": "story-zero-1"
+          },
+          "miss": {
+            "art": {
+              "backdrop": "backdrop",
+              "layers": [
+                "guideEncourage"
+              ],
+              "description": "The three digits slide over the three places. Each place shows its kind of block. The tens place stays in view, with nothing in it."
+            },
+            "narration": {
+              "speaker": "guide",
+              "clip": "zero.scene-2-hint",
+              "text": "Line up the digits with the three places. Find the digit the question asks about. What kind of block goes under it?"
+            },
+            "pictureAfterMiss": "The three digits slide over the three places. Each place shows its kind of block. The tens place stays in view, with nothing in it.",
+            "pictureThatStays": "The digits stay over the three places",
+            "labels": null,
+            "childCanMove": "The digit cards, over the places"
+          },
+          "id": "scene-2"
+        },
+        {
+          "art": {
+            "backdrop": "backdrop",
+            "layers": [
+              "guideIdle"
+            ],
+            "description": "The sign shows 407. The tray holds 4 hundreds blocks in the first place. The tens place and the ones place are empty."
+          },
+          "narration": {
+            "speaker": "guide",
+            "clip": "zero.scene-3",
+            "text": "How many tens blocks does 407 need?",
+            "spoken": "How many tens blocks does four hundred seven need?"
+          },
+          "action": {
+            "kind": "question",
+            "questionId": "story-zero-2"
+          },
+          "miss": {
+            "art": {
+              "backdrop": "backdrop",
+              "layers": [
+                "guideEncourage"
+              ],
+              "description": "The tens place glows, under the middle digit. The place is empty."
+            },
+            "narration": {
+              "speaker": "guide",
+              "clip": "zero.scene-3-hint",
+              "text": "Look at the middle digit. It counts the tens blocks. Put in that many."
+            },
+            "pictureAfterMiss": "The tens place glows, under the middle digit. The place is empty.",
+            "pictureThatStays": "The hundreds and ones blocks are in. The tens place stays empty and keeps glowing.",
+            "labels": [
+              "hundreds",
+              "tens",
+              "ones"
+            ],
+            "childCanMove": "Tens blocks, into the tray and out again"
+          },
+          "id": "scene-3"
+        },
+        {
+          "art": {
+            "backdrop": "backdrop",
+            "layers": [
+              "guideCelebrate"
+            ],
+            "description": "The second bridge glows. The tray holds 4 hundreds blocks, an empty tens place marked 0, and 7 single blocks.",
+            "motion": "gentle-hop"
+          },
+          "narration": {
+            "speaker": "guide",
+            "clip": "zero.scene-4",
+            "text": "Light! 407 has 4 hundreds, no tens and 7 ones. The 0 sits in the middle, so the 4 stays in the hundreds. Zero holds the place.",
+            "spoken": "Light! Four hundred seven has four hundreds, no tens and seven ones. The zero sits in the middle, so the four stays in the hundreds. Zero holds the place."
+          },
+          "action": {
+            "kind": "continue",
+            "label": "Keep going"
+          },
+          "id": "scene-4"
+        }
+      ]
+    },
+    {
+      "id": "hear",
+      "title": "Radio Call",
+      "skill": "Write a spoken three-digit number in digits",
+      "namedIdea": "each place gets one digit",
+      "grownupTip": "Say the number slowly, in two parts: the hundreds, then the rest. Do not say \"and\".",
+      "calmLine": {
+        "speaker": "guide",
+        "clip": "hear.calm",
+        "text": "Take all the time you need. Now you can move things in the picture."
+      },
+      "scenes": [
+        {
+          "art": {
+            "backdrop": "backdrop",
+            "layers": [
+              "guideIdle"
+            ],
+            "description": "Nova stands at a keypad beside the last dark bridge. A radio with a blinking light sits on the keypad."
+          },
+          "narration": {
+            "speaker": "guide",
+            "clip": "hear.scene-1",
+            "text": "A helper is calling on the radio with the number for the last bridge. Listen well, because I must type it in. Can you turn on the radio?"
+          },
+          "action": {
+            "kind": "tap",
+            "label": "Turn on the radio"
+          },
+          "id": "scene-1"
+        },
+        {
+          "art": {
+            "backdrop": "backdrop",
+            "layers": [
+              "guideIdle"
+            ],
+            "description": "The radio shows the words five hundred eighteen on its screen. The keypad waits with three empty boxes. No digits are shown."
+          },
+          "narration": {
+            "speaker": "guide",
+            "clip": "hear.scene-2",
+            "text": "The radio says, \"five hundred eighteen.\" Type the number."
+          },
+          "action": {
+            "kind": "question",
+            "questionId": "story-hear-1"
+          },
+          "miss": {
+            "art": {
+              "backdrop": "backdrop",
+              "layers": [
+                "guideEncourage"
+              ],
+              "description": "The words split into two cards: \"five hundred\" and \"eighteen\". No digits are shown."
+            },
+            "narration": {
+              "speaker": "guide",
+              "clip": "hear.scene-2-hint",
+              "text": "Say it slowly. First the hundreds, then the rest. Each place gets just a single digit."
+            },
+            "pictureAfterMiss": "The words split into two cards: \"five hundred\" and \"eighteen\". No digits are shown.",
+            "pictureThatStays": "The card \"eighteen\" opens into a tens block and eight single blocks. No digits are shown.",
+            "labels": [
+              "hundreds",
+              "tens",
+              "ones"
+            ],
+            "childCanMove": "The blocks, into the three places"
+          },
+          "id": "scene-2"
+        },
+        {
+          "art": {
+            "backdrop": "backdrop",
+            "layers": [
+              "guideCelebrate"
+            ],
+            "description": "The keypad shows 518, one digit in each of its three boxes. The last bridge glows and Nova cheers.",
+            "motion": "gentle-hop"
+          },
+          "narration": {
+            "speaker": "guide",
+            "clip": "hear.scene-3",
+            "text": "518! Five hundreds, one ten and eight ones. The last bridge is lit. When you write a number, each place gets one digit.",
+            "spoken": "Five hundred eighteen! Five hundreds, one ten and eight ones. The last bridge is lit. When you write a number, each place gets one digit."
+          },
+          "action": {
+            "kind": "continue",
+            "label": "Keep going"
+          },
+          "id": "scene-3"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "multi-field",
+      "prompt": "Count the Forge blocks in the diagram (3 Hundred-Flats, 5 Ten-Rods, 4 One-Units). Fill in the place-value chart, then write all three forms.",
+      "data": {
+        "fields": [
+          {
+            "id": "chart-hundreds",
+            "label": "Place-value chart: Hundreds",
+            "kind": "number",
+            "maxDigits": 1
+          },
+          {
+            "id": "chart-tens",
+            "label": "Place-value chart: Tens",
+            "kind": "number",
+            "maxDigits": 1
+          },
+          {
+            "id": "chart-ones",
+            "label": "Place-value chart: Ones",
+            "kind": "number",
+            "maxDigits": 1
+          },
+          {
+            "id": "standard",
+            "label": "Standard form (digits)",
+            "kind": "number",
+            "maxDigits": 3
+          },
+          {
+            "id": "hundreds-part",
+            "label": "Expanded form: hundreds part (write 0 if there are none)",
+            "kind": "number",
+            "maxDigits": 3
+          },
+          {
+            "id": "tens-part",
+            "label": "Expanded form: tens part (write 0 if there are none)",
+            "kind": "number",
+            "maxDigits": 3
+          },
+          {
+            "id": "ones-part",
+            "label": "Expanded form: ones part (write 0 if there are none)",
+            "kind": "number",
+            "maxDigits": 3
+          },
+          {
+            "id": "word",
+            "label": "Word form",
+            "kind": "number-words"
+          }
+        ]
+      },
+      "hint": "Step 1: Write 3 in Hundreds, 5 in Tens, 4 in Ones. Step 2: 3 hundreds = 300, 5 tens = 50, 4 ones = 4. Step 3: Use the Word Bank—remember 'forty' has no u, and 'fifty-four' uses a hyphen!",
+      "figure": {
+        "kind": "base-ten",
+        "hundreds": 3,
+        "tens": 5,
+        "ones": 4,
+        "description": "Base-ten blocks: 3 hundreds, 5 tens and 4 ones."
+      }
+    },
+    {
+      "id": "gp2",
+      "type": "multi-field",
+      "prompt": "Nova's Blueprint reads: \"six hundred nine\". Build or sketch this number on your paper with fewer than 10 of each block. Write how many of each block you used, then write its standard form and expanded form.",
+      "data": {
+        "fields": [
+          {
+            "id": "build-hundreds",
+            "label": "Blocks used: Hundred-Flats",
+            "kind": "number",
+            "maxDigits": 1
+          },
+          {
+            "id": "build-tens",
+            "label": "Blocks used: Ten-Rods",
+            "kind": "number",
+            "maxDigits": 1
+          },
+          {
+            "id": "build-ones",
+            "label": "Blocks used: One-Units",
+            "kind": "number",
+            "maxDigits": 1
+          },
+          {
+            "id": "standard",
+            "label": "Standard form (digits)",
+            "kind": "number",
+            "maxDigits": 3
+          },
+          {
+            "id": "hundreds-part",
+            "label": "Expanded form: hundreds part (write 0 if there are none)",
+            "kind": "number",
+            "maxDigits": 3
+          },
+          {
+            "id": "tens-part",
+            "label": "Expanded form: tens part (write 0 if there are none)",
+            "kind": "number",
+            "maxDigits": 3
+          },
+          {
+            "id": "ones-part",
+            "label": "Expanded form: ones part (write 0 if there are none)",
+            "kind": "number",
+            "maxDigits": 3
+          }
+        ]
+      },
+      "hint": "Listen for the tens place: 'six hundred nine' has 6 hundreds and 9 ones, with 0 tens in the middle!"
+    },
+    {
+      "id": "gp3",
+      "type": "multi-field",
+      "prompt": "Watch out—Captain Static scrambled the order of this expanded Blueprint! Read the values carefully: 40 + 700 + 2. Write the number in standard form and word form.",
+      "data": {
+        "fields": [
+          {
+            "id": "standard",
+            "label": "Standard form",
+            "kind": "number",
+            "maxDigits": 3
+          },
+          {
+            "id": "word",
+            "label": "Word form",
+            "kind": "number-words"
+          }
+        ]
+      },
+      "hint": "Look at how much each part is worth, not which number came first: which part shows hundreds?"
+    },
+    {
+      "id": "gp4",
+      "type": "multi-field",
+      "prompt": "Teen vs. Tens Check! Look at 814 and 840. Write 814 in word form, and write 840 in expanded form.",
+      "data": {
+        "fields": [
+          {
+            "id": "word814",
+            "label": "814 in word form",
+            "kind": "number-words"
+          },
+          {
+            "id": "hundreds-part",
+            "label": "840 in expanded form: hundreds part (write 0 if there are none)",
+            "kind": "number",
+            "maxDigits": 3
+          },
+          {
+            "id": "tens-part",
+            "label": "840 in expanded form: tens part (write 0 if there are none)",
+            "kind": "number",
+            "maxDigits": 3
+          },
+          {
+            "id": "ones-part",
+            "label": "840 in expanded form: ones part (write 0 if there are none)",
+            "kind": "number",
+            "maxDigits": 3
+          }
+        ]
+      },
+      "hint": "Compare 14 (1 ten and 4 ones) with 40 (4 tens and 0 ones)."
+    },
+    {
+      "id": "ip1",
+      "type": "multi-field",
+      "prompt": "Power Core #1 shows 2 Hundred-Flats, 7 Ten-Rods, and 6 One-Units. Write this number in standard form, expanded form, and word form.",
+      "data": {
+        "fields": [
+          {
+            "id": "standard",
+            "label": "Standard form",
+            "kind": "number",
+            "maxDigits": 3
+          },
+          {
+            "id": "hundreds-part",
+            "label": "Expanded form: hundreds part (write 0 if there are none)",
+            "kind": "number",
+            "maxDigits": 3
+          },
+          {
+            "id": "tens-part",
+            "label": "Expanded form: tens part (write 0 if there are none)",
+            "kind": "number",
+            "maxDigits": 3
+          },
+          {
+            "id": "ones-part",
+            "label": "Expanded form: ones part (write 0 if there are none)",
+            "kind": "number",
+            "maxDigits": 3
+          },
+          {
+            "id": "word",
+            "label": "Word form",
+            "kind": "number-words"
+          }
+        ]
+      },
+      "figure": {
+        "kind": "base-ten",
+        "hundreds": 2,
+        "tens": 7,
+        "ones": 6,
+        "description": "Base-ten blocks: 2 hundreds, 7 tens and 6 ones."
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "multi-field",
+      "prompt": "Power Core #2 shows 5 Hundred-Flats, 0 Ten-Rods, and 3 One-Units. Write this number in standard form and word form.",
+      "data": {
+        "fields": [
+          {
+            "id": "standard",
+            "label": "Standard form",
+            "kind": "number",
+            "maxDigits": 3
+          },
+          {
+            "id": "word",
+            "label": "Word form",
+            "kind": "number-words"
+          }
+        ]
+      },
+      "figure": {
+        "kind": "base-ten",
+        "hundreds": 5,
+        "tens": 0,
+        "ones": 3,
+        "description": "Base-ten blocks: 5 hundreds and 3 ones."
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "multi-field",
+      "prompt": "Small-Number Forge Check: (a) Tray A is completely empty—write its number in standard form and word form. (b) Tray B has 0 Hundred-Flats, 6 Ten-Rods, and 8 One-Units—write its number in standard form, expanded form, and word form.",
+      "data": {
+        "fields": [
+          {
+            "id": "tray-a-standard",
+            "label": "(a) Tray A standard form",
+            "kind": "number",
+            "maxDigits": 3
+          },
+          {
+            "id": "tray-a-word",
+            "label": "(a) Tray A word form",
+            "kind": "number-words"
+          },
+          {
+            "id": "tray-b-standard",
+            "label": "(b) Tray B standard form",
+            "kind": "number",
+            "maxDigits": 3
+          },
+          {
+            "id": "tray-b-hundreds-part",
+            "label": "(b) Tray B expanded form: hundreds part (write 0 if there are none)",
+            "kind": "number",
+            "maxDigits": 3
+          },
+          {
+            "id": "tray-b-tens-part",
+            "label": "(b) Tray B expanded form: tens part (write 0 if there are none)",
+            "kind": "number",
+            "maxDigits": 3
+          },
+          {
+            "id": "tray-b-ones-part",
+            "label": "(b) Tray B expanded form: ones part (write 0 if there are none)",
+            "kind": "number",
+            "maxDigits": 3
+          },
+          {
+            "id": "tray-b-word",
+            "label": "(b) Tray B word form",
+            "kind": "number-words"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "multi-field",
+      "prompt": "Read the Blueprint words: \"three hundred nineteen\". Write this number in standard form and expanded form.",
+      "data": {
+        "fields": [
+          {
+            "id": "standard",
+            "label": "Standard form",
+            "kind": "number",
+            "maxDigits": 3
+          },
+          {
+            "id": "hundreds-part",
+            "label": "Expanded form: hundreds part (write 0 if there are none)",
+            "kind": "number",
+            "maxDigits": 3
+          },
+          {
+            "id": "tens-part",
+            "label": "Expanded form: tens part (write 0 if there are none)",
+            "kind": "number",
+            "maxDigits": 3
+          },
+          {
+            "id": "ones-part",
+            "label": "Expanded form: ones part (write 0 if there are none)",
+            "kind": "number",
+            "maxDigits": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "Which standard-form number matches \"nine hundred fifty\"?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "905"
+          },
+          {
+            "id": "o2",
+            "label": "950"
+          },
+          {
+            "id": "o3",
+            "label": "95"
+          },
+          {
+            "id": "o4",
+            "label": "590"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "multi-field",
+      "prompt": "Unscramble this expanded Blueprint: 6 + 900 + 30. Write the number in standard form and word form.",
+      "data": {
+        "fields": [
+          {
+            "id": "standard",
+            "label": "Standard form",
+            "kind": "number",
+            "maxDigits": 3
+          },
+          {
+            "id": "word",
+            "label": "Word form",
+            "kind": "number-words"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "multi-field",
+      "prompt": "Look at the standard-form number 708. Write 708 in expanded form and in word form.",
+      "data": {
+        "fields": [
+          {
+            "id": "hundreds-part",
+            "label": "Expanded form: hundreds part (write 0 if there are none)",
+            "kind": "number",
+            "maxDigits": 3
+          },
+          {
+            "id": "tens-part",
+            "label": "Expanded form: tens part (write 0 if there are none)",
+            "kind": "number",
+            "maxDigits": 3
+          },
+          {
+            "id": "ones-part",
+            "label": "Expanded form: ones part (write 0 if there are none)",
+            "kind": "number",
+            "maxDigits": 3
+          },
+          {
+            "id": "word",
+            "label": "Word form",
+            "kind": "number-words"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "multi-field",
+      "prompt": "Full Spire Charge! Nova stacks 10 Hundred-Flats onto the Skybridge Spire (counting by hundreds: 100, 200, 300, ..., 10 hundreds). Write the total number in standard form and word form. You can draw the 10 Hundred-Flats on your paper.",
+      "data": {
+        "fields": [
+          {
+            "id": "standard",
+            "label": "Standard form",
+            "kind": "number",
+            "maxDigits": 4
+          },
+          {
+            "id": "word",
+            "label": "Word form",
+            "kind": "number-words"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "value-and-written",
+      "prompt": "Spot the Mistake & Explain: A helper bot read the Blueprint \"eight hundred five\" and typed 85 into the Skybridge Forge. (1) Explain why 85 is NOT eight hundred five. (2) Write \"eight hundred five\" correctly in standard form. (The next question asks for its expanded form.)",
+      "data": {
+        "maxDigits": 3,
+        "valueLabel": "Correct standard form",
+        "writtenLabel": "Explain why 85 is wrong and what the 0 does"
+      }
+    },
+    {
+      "id": "ae2",
+      "type": "choose-one",
+      "prompt": "Finish the job for the helper bot: which shows \"eight hundred five\" in expanded form?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "80 + 5"
+          },
+          {
+            "id": "o2",
+            "label": "800 + 50"
+          },
+          {
+            "id": "o3",
+            "label": "800 + 5"
+          },
+          {
+            "id": "o4",
+            "label": "8 + 0 + 5"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ext1",
+      "type": "multi-field",
+      "prompt": "Optional Skybridge Riddle Challenge: Solve Nova's Mystery Blueprint: \"My number has 3 digits. My tens digit is 0. My hundreds digit is double 4. My ones digit is 1 less than 8.\" Write the mystery number in standard, expanded, and word form!",
+      "data": {
+        "fields": [
+          {
+            "id": "standard",
+            "label": "Standard form",
+            "kind": "number",
+            "maxDigits": 3
+          },
+          {
+            "id": "hundreds-part",
+            "label": "Expanded form: hundreds part (write 0 if there are none)",
+            "kind": "number",
+            "maxDigits": 3
+          },
+          {
+            "id": "tens-part",
+            "label": "Expanded form: tens part (write 0 if there are none)",
+            "kind": "number",
+            "maxDigits": 3
+          },
+          {
+            "id": "ones-part",
+            "label": "Expanded form: ones part (write 0 if there are none)",
+            "kind": "number",
+            "maxDigits": 3
+          },
+          {
+            "id": "word",
+            "label": "Word form",
+            "kind": "number-words"
+          }
+        ]
+      }
+    },
+    {
+      "id": "read-tut",
+      "type": "build-number",
+      "prompt": "Nova's Blueprint reads \"one hundred twenty-six\". Build that Power Core. Use at most 9 of each block.",
+      "hint": "Say it in parts. The word before \"hundred\" is how many Hundred-Flats.",
+      "data": {
+        "shown": "words",
+        "pieces": [
+          "hundreds",
+          "tens",
+          "ones"
+        ],
+        "caps": {
+          "hundreds": 9,
+          "tens": 9,
+          "ones": 9
+        }
+      }
+    },
+    {
+      "id": "read-words-1",
+      "type": "build-number",
+      "prompt": "The Blueprint says \"three hundred forty-five\". Build the Power Core. Use at most 9 of each block.",
+      "hint": "Hundreds first, then the tens word, then the ones word.",
+      "data": {
+        "shown": "words",
+        "pieces": [
+          "hundreds",
+          "tens",
+          "ones"
+        ],
+        "caps": {
+          "hundreds": 9,
+          "tens": 9,
+          "ones": 9
+        }
+      }
+    },
+    {
+      "id": "read-words-2",
+      "type": "build-number",
+      "prompt": "The Blueprint says \"four hundred eight\". Build the Power Core. Use at most 9 of each block.",
+      "hint": "Is there a tens word? If not, that place gets no Ten-Rods.",
+      "data": {
+        "shown": "words",
+        "pieces": [
+          "hundreds",
+          "tens",
+          "ones"
+        ],
+        "caps": {
+          "hundreds": 9,
+          "tens": 9,
+          "ones": 9
+        }
+      }
+    },
+    {
+      "id": "read-exp-1",
+      "type": "build-number",
+      "prompt": "This Blueprint is in expanded form: 600 + 50 + 3. Build the Power Core. Use at most 9 of each block.",
+      "hint": "Each part of the sum is one place. The biggest part is the hundreds.",
+      "data": {
+        "shown": "expanded",
+        "pieces": [
+          "hundreds",
+          "tens",
+          "ones"
+        ],
+        "caps": {
+          "hundreds": 9,
+          "tens": 9,
+          "ones": 9
+        }
+      }
+    },
+    {
+      "id": "read-exp-2",
+      "type": "build-number",
+      "prompt": "Captain Static scrambled this Blueprint: 2 + 90 + 300. Build the Power Core. Use at most 9 of each block.",
+      "hint": "Sort the parts first: find the hundreds part, then the tens part.",
+      "data": {
+        "shown": "expanded",
+        "pieces": [
+          "hundreds",
+          "tens",
+          "ones"
+        ],
+        "caps": {
+          "hundreds": 9,
+          "tens": 9,
+          "ones": 9
+        }
+      }
+    },
+    {
+      "id": "boss-zero",
+      "type": "number-entry",
+      "prompt": "Captain Static hid a Power Core with 7 Hundred-Flats, 0 Ten-Rods and 6 One-Units. Type the number in standard form.",
+      "hint": "Every place needs a digit, even a place with no blocks.",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "boss-teen",
+      "type": "build-number",
+      "prompt": "The Blueprint says \"eight hundred thirteen\". Build the Power Core. Use at most 9 of each block.",
+      "hint": "A teen word is 1 Ten-Rod and some One-Units.",
+      "data": {
+        "shown": "words",
+        "pieces": [
+          "hundreds",
+          "tens",
+          "ones"
+        ],
+        "caps": {
+          "hundreds": 9,
+          "tens": 9,
+          "ones": 9
+        }
+      }
+    },
+    {
+      "id": "teen-words",
+      "type": "build-number",
+      "prompt": "The Blueprint says \"five hundred sixteen\". Build the Power Core. Use at most 9 of each block.",
+      "hint": "Teen numbers are 1 ten and some ones.",
+      "data": {
+        "shown": "words",
+        "pieces": [
+          "hundreds",
+          "tens",
+          "ones"
+        ],
+        "caps": {
+          "hundreds": 9,
+          "tens": 9,
+          "ones": 9
+        }
+      }
+    },
+    {
+      "id": "rods-in-flats",
+      "type": "number-entry",
+      "prompt": "One Hundred-Flat is made of 10 Ten-Rods. How many Ten-Rods are in 3 Hundred-Flats?",
+      "hint": "Count by tens: each Hundred-Flat is 10 Ten-Rods.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "zero-exp",
+      "type": "build-number",
+      "prompt": "This Blueprint is in expanded form: 900 + 4. Build the Power Core. Use at most 9 of each block.",
+      "hint": "No tens part in the sum means no Ten-Rods.",
+      "data": {
+        "shown": "expanded",
+        "pieces": [
+          "hundreds",
+          "tens",
+          "ones"
+        ],
+        "caps": {
+          "hundreds": 9,
+          "tens": 9,
+          "ones": 9
+        }
+      }
+    },
+    {
+      "id": "digit-value",
+      "type": "number-entry",
+      "prompt": "In the number 285, the 8 sits in the tens place. What is the 8 worth? Type its value.",
+      "hint": "A digit in the tens place counts Ten-Rods. How much are that many Ten-Rods?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "bonus-thousand",
+      "type": "build-number",
+      "prompt": "Full Spire! Build one thousand using only Hundred-Flats. Use at most 10 Hundred-Flats.",
+      "hint": "Count by hundreds until you reach one thousand.",
+      "data": {
+        "shown": "words",
+        "pieces": [
+          "hundreds"
+        ],
+        "caps": {
+          "hundreds": 10,
+          "tens": 0,
+          "ones": 0
+        }
+      }
+    },
+    {
+      "id": "bonus-words",
+      "type": "build-number",
+      "prompt": "The Blueprint says \"two hundred ninety-nine\". Build the Power Core. Use at most 9 of each block.",
+      "hint": "Ninety is a tens word. Nine is a ones word.",
+      "data": {
+        "shown": "words",
+        "pieces": [
+          "hundreds",
+          "tens",
+          "ones"
+        ],
+        "caps": {
+          "hundreds": 9,
+          "tens": 9,
+          "ones": 9
+        }
+      }
+    },
+    {
+      "id": "bonus-exp",
+      "type": "build-number",
+      "prompt": "Captain Static scrambled this Blueprint: 70 + 100 + 1. Build the Power Core. Use at most 9 of each block.",
+      "hint": "Find the hundreds part first, even if it is in the middle.",
+      "data": {
+        "shown": "expanded",
+        "pieces": [
+          "hundreds",
+          "tens",
+          "ones"
+        ],
+        "caps": {
+          "hundreds": 9,
+          "tens": 9,
+          "ones": 9
+        }
+      }
+    },
+    {
+      "id": "bonus-type",
+      "type": "number-entry",
+      "prompt": "Type \"seven hundred twenty\" in standard form (digits).",
+      "hint": "Twenty is tens. Is there a ones word?",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "boss-sixty",
+      "type": "build-number",
+      "prompt": "The Blueprint says \"nine hundred sixty\". Build the Power Core. Use at most 9 of each block.",
+      "hint": "Sixty is a tens word. Is there a ones word after it?",
+      "data": {
+        "shown": "words",
+        "pieces": [
+          "hundreds",
+          "tens",
+          "ones"
+        ],
+        "caps": {
+          "hundreds": 9,
+          "tens": 9,
+          "ones": 9
+        }
+      }
+    },
+    {
+      "id": "boss-place",
+      "type": "number-entry",
+      "prompt": "Look at the number 583. Which digit is in the hundreds place? Type that digit.",
+      "hint": "A three-digit number reads hundreds, tens, ones from left to right.",
+      "data": {
+        "maxDigits": 1
+      }
+    },
+    {
+      "id": "story-build-1",
+      "type": "number-entry",
+      "prompt": "The bridge needs 462. How many hundreds blocks go in the core?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "story-build-2",
+      "type": "number-entry",
+      "prompt": "Now the tens. How many tens blocks does 462 need?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "story-build-3",
+      "type": "number-entry",
+      "prompt": "Last place! How many single blocks does 462 need?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "story-zero-1",
+      "type": "choose-one",
+      "prompt": "The bridge needs 407. Where does the 4 belong?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "hundreds"
+          },
+          {
+            "id": "o2",
+            "label": "tens"
+          },
+          {
+            "id": "o3",
+            "label": "ones"
+          }
+        ]
+      }
+    },
+    {
+      "id": "story-zero-2",
+      "type": "number-entry",
+      "prompt": "How many tens blocks does 407 need?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "story-hear-1",
+      "type": "number-entry",
+      "prompt": "The radio says, \"five hundred eighteen.\" Type the number.",
+      "data": {
+        "maxDigits": 4
+      }
+    }
+  ],
+  "families": [
+    {
+      "id": "read-words",
+      "type": "number-entry",
+      "prompt": "Write \"{w}\" in standard form (digits).",
+      "data": {
+        "maxDigits": 3
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "w": "two hundred thirty-eight"
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "w": "nine hundred seventeen"
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "w": "seven hundred two"
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "w": "three hundred seventy"
+          }
+        },
+        {
+          "id": "r5",
+          "values": {
+            "w": "five hundred sixty-one"
+          }
+        },
+        {
+          "id": "r6",
+          "values": {
+            "w": "six hundred four"
+          }
+        }
+      ]
+    },
+    {
+      "id": "write-words",
+      "type": "number-words",
+      "prompt": "Write {n} in word form.",
+      "data": {},
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "n": 529
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "n": 306
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "n": 413
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "n": 690
+          }
+        },
+        {
+          "id": "r5",
+          "values": {
+            "n": 147
+          }
+        },
+        {
+          "id": "r6",
+          "values": {
+            "n": 872
+          }
+        }
+      ]
+    },
+    {
+      "id": "write-expanded",
+      "type": "multi-field",
+      "prompt": "Write {n} in expanded form.",
+      "data": {
+        "fields": [
+          {
+            "id": "hundreds-part",
+            "label": "Expanded form: hundreds part (write 0 if there are none)",
+            "kind": "number",
+            "maxDigits": 3
+          },
+          {
+            "id": "tens-part",
+            "label": "Expanded form: tens part (write 0 if there are none)",
+            "kind": "number",
+            "maxDigits": 3
+          },
+          {
+            "id": "ones-part",
+            "label": "Expanded form: ones part (write 0 if there are none)",
+            "kind": "number",
+            "maxDigits": 3
+          }
+        ]
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "n": 683
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "n": 205
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "n": 470
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "n": 911
+          }
+        },
+        {
+          "id": "r5",
+          "values": {
+            "n": 358
+          }
+        },
+        {
+          "id": "r6",
+          "values": {
+            "n": 74
+          }
+        }
+      ]
+    },
+    {
+      "id": "read-expanded",
+      "type": "number-entry",
+      "prompt": "What number is {e}? Write it in standard form.",
+      "data": {
+        "maxDigits": 3
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "e": "30 + 500 + 9"
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "e": "800 + 3"
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "e": "4 + 60 + 700"
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "e": "200 + 90"
+          }
+        },
+        {
+          "id": "r5",
+          "values": {
+            "e": "10 + 600 + 5"
+          }
+        },
+        {
+          "id": "r6",
+          "values": {
+            "e": "9 + 400"
+          }
+        }
+      ]
+    }
+  ],
+  "pools": {
+    "read-words": [
+      "read-words/r1",
+      "read-words/r2",
+      "read-words/r3",
+      "read-words/r4",
+      "read-words/r5",
+      "read-words/r6"
+    ],
+    "write-words": [
+      "write-words/r1",
+      "write-words/r2",
+      "write-words/r3",
+      "write-words/r4",
+      "write-words/r5",
+      "write-words/r6"
+    ],
+    "write-expanded": [
+      "write-expanded/r1",
+      "write-expanded/r2",
+      "write-expanded/r3",
+      "write-expanded/r4",
+      "write-expanded/r5",
+      "write-expanded/r6"
+    ],
+    "read-expanded": [
+      "read-expanded/r1",
+      "read-expanded/r2",
+      "read-expanded/r3",
+      "read-expanded/r4",
+      "read-expanded/r5",
+      "read-expanded/r6"
+    ],
+    "forge-bonus": [
+      "bonus-thousand",
+      "bonus-words",
+      "bonus-exp",
+      "bonus-type"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3",
+      "gp4"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1",
+      "ae2"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [
+    {
+      "name": "forge-1",
+      "segments": [
+        {
+          "role": "tutorial",
+          "draw": {
+            "named": [
+              "read-tut"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "read-words-1",
+              "read-words-2"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "read-exp-1",
+              "read-exp-2"
+            ]
+          }
+        },
+        {
+          "role": "boss",
+          "draw": {
+            "named": [
+              "boss-zero",
+              "boss-teen"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "forge-2",
+      "segments": [
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "teen-words",
+              "rods-in-flats"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "zero-exp",
+              "digit-value"
+            ]
+          }
+        },
+        {
+          "role": "bonus",
+          "draw": {
+            "pool": "forge-bonus",
+            "count": 2
+          }
+        },
+        {
+          "role": "boss",
+          "draw": {
+            "named": [
+              "boss-sixty",
+              "boss-place"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "read-words",
+          "count": 2
+        },
+        {
+          "pool": "write-words",
+          "count": 2
+        },
+        {
+          "pool": "write-expanded",
+          "count": 2
+        },
+        {
+          "pool": "read-expanded",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "read-words",
+          "count": 1
+        },
+        {
+          "pool": "write-words",
+          "count": 1
+        },
+        {
+          "pool": "write-expanded",
+          "count": 1
+        },
+        {
+          "pool": "read-expanded",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

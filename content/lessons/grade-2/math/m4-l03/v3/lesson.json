@@ -1,0 +1,2136 @@
+{
+  "format": 2,
+  "lessonId": "grade-2/math/m4-l03",
+  "version": 3,
+  "grade": 2,
+  "subject": "math",
+  "map": 4,
+  "position": 3,
+  "title": "Dino-Berry Picnic Shares: Halves, Thirds, Fourths & Whole Descriptions",
+  "skillId": "g2.math.fr.partition_equal_shares",
+  "standard": "math/MA.2.FR.1.1",
+  "prerequisites": [],
+  "habits": [
+    "math/MA.K12.MTR.2.1",
+    "math/MA.K12.MTR.4.1"
+  ],
+  "theme": {
+    "themeId": "dinosaurs",
+    "version": 1,
+    "manifestSha256": "64b88a2474b47fe4f4ab954149252aaf941a94ed2fa845581d2da29051c6a2d4"
+  },
+  "game": {
+    "bundleId": "memory-super-pairs",
+    "version": 1,
+    "manifestSha256": "6d372fef36f27c9f3021f7140ca7abc94741e821c7a44b49d609104d22669ffc",
+    "itemTypes": [
+      "choose-one",
+      "number-entry"
+    ],
+    "roles": [
+      "tutorial",
+      "main",
+      "bonus",
+      "boss"
+    ]
+  },
+  "teaching": {
+    "goal": [
+      {
+        "id": "goal",
+        "kind": "text",
+        "text": "I can tell if parts are equal, name them, and say how many make the whole."
+      },
+      {
+        "id": "food",
+        "kind": "text",
+        "text": "Trixie's crackers are made of little squares that are all the same size. Her pies have berries spaced evenly around the edge. Each cut goes from the middle to the edge, halfway between two berries.",
+        "covers": [
+          "name-cracker",
+          "every-cracker",
+          "name-pie",
+          "every-pie",
+          "ip1",
+          "ip4",
+          "ip8"
+        ]
+      }
+    ],
+    "teach": [
+      {
+        "id": "names",
+        "kind": "list",
+        "items": [
+          "2 equal parts are halves. Two halves make the whole.",
+          "3 equal parts are thirds. Three thirds make the whole.",
+          "4 equal parts are fourths. Four fourths make the whole."
+        ],
+        "covers": [
+          "name-cracker",
+          "name-pie",
+          "gp1",
+          "gp2",
+          "ip2",
+          "ip3",
+          "ip7",
+          "ae1",
+          "ext1"
+        ]
+      },
+      {
+        "id": "count",
+        "kind": "text",
+        "text": "Count the pieces to find the name. Do not count the squares or berries in a piece.",
+        "covers": [
+          "name-cracker",
+          "name-pie",
+          "ip1"
+        ]
+      },
+      {
+        "id": "share",
+        "kind": "text",
+        "text": "To find how many squares or berries are in each part, share them all equally. Then count what is in one part.",
+        "covers": [
+          "ip5",
+          "ip8"
+        ]
+      },
+      {
+        "id": "equal",
+        "kind": "text",
+        "text": "To show that pieces are equal, check every piece, or check the biggest and the smallest. To show that they are not equal, find two that are different.",
+        "covers": [
+          "every-cracker",
+          "every-pie",
+          "gp3",
+          "gp4",
+          "ip4",
+          "ip6"
+        ]
+      },
+      {
+        "id": "both",
+        "kind": "text",
+        "text": "Some answers give a name and a reason. Both must be true.",
+        "covers": [
+          "every-cracker",
+          "every-pie",
+          "ip6"
+        ]
+      }
+    ],
+    "worked": [
+      {
+        "id": "w-equal",
+        "kind": "step",
+        "text": "A cracker with 9 squares breaks into pieces of 3, 3 and 3 squares. All 3 pieces match, so they are thirds. There are 3 squares in each third.",
+        "examples": [
+          [
+            3,
+            3,
+            3
+          ]
+        ],
+        "covers": [
+          "name-cracker",
+          "every-cracker",
+          "ip5",
+          "ip8"
+        ]
+      },
+      {
+        "id": "w-unequal",
+        "kind": "step",
+        "text": "Another cracker breaks into pieces of 6, 4 and 4 squares. 6 and 4 are different, so these are not thirds.",
+        "examples": [
+          [
+            6,
+            4,
+            4
+          ]
+        ],
+        "covers": [
+          "every-cracker",
+          "name-cracker",
+          "gp3",
+          "ip6"
+        ]
+      },
+      {
+        "id": "w-pie",
+        "kind": "step",
+        "text": "A pie is cut into pieces with 5, 5, 5 and 5 berries. All 4 pieces match, so they are fourths.",
+        "examples": [
+          [
+            5,
+            5,
+            5,
+            5
+          ]
+        ],
+        "covers": [
+          "name-pie",
+          "every-pie"
+        ]
+      }
+    ]
+  },
+  "stories": [
+    {
+      "id": "is-it-equal",
+      "title": "Is It Fair?",
+      "skill": "Decide if all the parts of a whole are equal",
+      "namedIdea": "equal parts",
+      "grownupTip": "Cut a sandwich badly on purpose. Ask if every piece is the same size.",
+      "calmLine": {
+        "speaker": "guide",
+        "clip": "is-it-equal.calm",
+        "text": "Take all the time you need. Now you can move things in the picture."
+      },
+      "scenes": [
+        {
+          "art": {
+            "backdrop": "backdrop",
+            "layers": [
+              "guideIdle"
+            ],
+            "description": "Trixie the dinosaur stands by a round berry pie on a picnic cloth. Four friends wait with plates. One friend frowns."
+          },
+          "narration": {
+            "speaker": "guide",
+            "clip": "is-it-equal.scene-1",
+            "text": "Four friends want to share my berry pie. I cut it, but someone says it is not fair! Can you look at the pie with me?"
+          },
+          "action": {
+            "kind": "tap",
+            "label": "Look at the pie"
+          },
+          "id": "scene-1"
+        },
+        {
+          "art": {
+            "backdrop": "backdrop",
+            "layers": [
+              "guideIdle"
+            ],
+            "description": "The round pie has 12 berries spaced evenly around its edge. Each cut runs from the middle to the edge, halfway between two berries. The 4 pieces hold 3, 3, 4 and 2 berries."
+          },
+          "narration": {
+            "speaker": "guide",
+            "clip": "is-it-equal.scene-2",
+            "text": "A pie is cut into 4 pieces, with 3, 3, 4 and 2 berries. Are all the pieces the same size?"
+          },
+          "action": {
+            "kind": "question",
+            "questionId": "story-equal-1"
+          },
+          "miss": {
+            "art": {
+              "backdrop": "backdrop",
+              "layers": [
+                "guideEncourage"
+              ],
+              "description": "Each of the 4 pieces lifts up in turn, with its berries: 3, 3, 4 and 2. Every cut runs from the middle to the edge, halfway between two berries."
+            },
+            "narration": {
+              "speaker": "guide",
+              "clip": "is-it-equal.scene-2-hint",
+              "text": "Look at every piece, not only two of them. Do they all have the same number of berries?"
+            },
+            "pictureAfterMiss": "Each piece lifts up in turn, with its berries",
+            "pictureThatStays": "The berries from each piece stand in rows, side by side",
+            "labels": null,
+            "childCanMove": "Pieces, on top of each other"
+          },
+          "id": "scene-2"
+        },
+        {
+          "art": {
+            "backdrop": "backdrop",
+            "layers": [
+              "guideIdle"
+            ],
+            "description": "The same pie with pieces of 3, 3, 4 and 2 berries. The 2 pieces with 3 berries sit side by side. The other pieces wait beside them."
+          },
+          "narration": {
+            "speaker": "guide",
+            "clip": "is-it-equal.scene-3",
+            "text": "Two pieces have 3 berries. How many pieces do not match them?"
+          },
+          "action": {
+            "kind": "question",
+            "questionId": "story-equal-2"
+          },
+          "miss": {
+            "art": {
+              "backdrop": "backdrop",
+              "layers": [
+                "guideEncourage"
+              ],
+              "description": "The pieces hold 3, 3, 4 and 2 berries. The piece with 4 berries and the piece with 2 berries slide in turn onto a piece with 3 berries, so their edges can be compared."
+            },
+            "narration": {
+              "speaker": "guide",
+              "clip": "is-it-equal.scene-3-hint",
+              "text": "Put the other pieces on top of a piece with three berries, in turn. Count the pieces that do not match."
+            },
+            "pictureAfterMiss": "The other pieces slide onto a piece with three berries, in turn, so the child can see if they match",
+            "pictureThatStays": "The rows of berries stay side by side",
+            "labels": null,
+            "childCanMove": "Pieces, on top of each other"
+          },
+          "id": "scene-3"
+        },
+        {
+          "art": {
+            "backdrop": "backdrop",
+            "layers": [
+              "guideCelebrate"
+            ],
+            "description": "A new pie with 12 berries is cut into 4 pieces with 3 berries each. Each friend holds a matching piece and smiles.",
+            "motion": "gentle-hop"
+          },
+          "narration": {
+            "speaker": "guide",
+            "clip": "is-it-equal.scene-4",
+            "text": "2 pieces do not match, so it was not fair. I will cut a new pie with 3 berries in every piece. Now all 4 pieces match. Fair shares are equal parts."
+          },
+          "action": {
+            "kind": "continue",
+            "label": "Keep going"
+          },
+          "id": "scene-4"
+        }
+      ]
+    },
+    {
+      "id": "name-parts",
+      "title": "The Right Plates",
+      "skill": "Name equal parts as halves, thirds or fourths by counting the parts",
+      "namedIdea": "halves, thirds, fourths",
+      "grownupTip": "Fold paper into equal parts. Count the parts, not the size of each one.",
+      "calmLine": {
+        "speaker": "guide",
+        "clip": "name-parts.calm",
+        "text": "Take all the time you need. Now you can move things in the picture."
+      },
+      "scenes": [
+        {
+          "art": {
+            "backdrop": "backdrop",
+            "layers": [
+              "guideIdle"
+            ],
+            "description": "Trixie stands at a picnic table with three stacks of plates. A basket of crackers waits beside her."
+          },
+          "narration": {
+            "speaker": "guide",
+            "clip": "name-parts.scene-1",
+            "text": "Snack time! I must order the right plates for our crackers. The plates come for halves, thirds or fourths. Can you bring the first cracker?"
+          },
+          "action": {
+            "kind": "tap",
+            "label": "Bring the cracker"
+          },
+          "id": "scene-1"
+        },
+        {
+          "art": {
+            "backdrop": "backdrop",
+            "layers": [
+              "guideIdle"
+            ],
+            "description": "A cracker made of 8 little squares, all the same size, is broken into 2 pieces of 4 squares each. Three stacks of plates wait below."
+          },
+          "narration": {
+            "speaker": "guide",
+            "clip": "name-parts.scene-2",
+            "text": "A cracker with 8 squares breaks into pieces of 4 and 4. Which plates do we need?"
+          },
+          "action": {
+            "kind": "question",
+            "questionId": "story-name-1"
+          },
+          "miss": {
+            "art": {
+              "backdrop": "backdrop",
+              "layers": [
+                "guideEncourage"
+              ],
+              "description": "The cracker of 8 little squares is in pieces of 4 squares and 4 squares. The little squares fade. The edges of the pieces glow."
+            },
+            "narration": {
+              "speaker": "guide",
+              "clip": "name-parts.scene-2-hint",
+              "text": "Count the pieces, not the little squares. How many equal pieces make this cracker?"
+            },
+            "pictureAfterMiss": "The little squares fade. The edges of the pieces glow.",
+            "pictureThatStays": "The pieces stand apart, with a little space between them",
+            "labels": null,
+            "childCanMove": "Pieces, apart and back together"
+          },
+          "id": "scene-2"
+        },
+        {
+          "art": {
+            "backdrop": "backdrop",
+            "layers": [
+              "guideIdle"
+            ],
+            "description": "A cracker made of 6 little squares, all the same size, is broken into 3 pieces of 2 squares each. Three stacks of plates wait below."
+          },
+          "narration": {
+            "speaker": "guide",
+            "clip": "name-parts.scene-3",
+            "text": "A cracker with 6 squares breaks into pieces of 2, 2 and 2. Which plates do we need?"
+          },
+          "action": {
+            "kind": "question",
+            "questionId": "story-name-2"
+          },
+          "miss": {
+            "art": {
+              "backdrop": "backdrop",
+              "layers": [
+                "guideEncourage"
+              ],
+              "description": "The cracker of 6 little squares is in pieces of 2, 2 and 2 squares. The little squares fade. The edges of the pieces glow."
+            },
+            "narration": {
+              "speaker": "guide",
+              "clip": "name-parts.scene-3-hint",
+              "text": "Count the pieces again, not the squares. Which name goes with that many equal pieces?"
+            },
+            "pictureAfterMiss": "The little squares fade. The edges of the pieces glow.",
+            "pictureThatStays": "The pieces stand apart, with a little space between them",
+            "labels": null,
+            "childCanMove": "Pieces, apart and back together"
+          },
+          "id": "scene-3"
+        },
+        {
+          "art": {
+            "backdrop": "backdrop",
+            "layers": [
+              "guideCelebrate"
+            ],
+            "description": "Each cracker sits on its plate: 2 pieces on the halves plate and 3 pieces on the thirds plate. Trixie cheers.",
+            "motion": "gentle-hop"
+          },
+          "narration": {
+            "speaker": "guide",
+            "clip": "name-parts.scene-4",
+            "text": "Thirds! You counted the pieces, not the little squares. 2 equal parts are halves, 3 are thirds and 4 are fourths. Now you know halves, thirds, fourths!"
+          },
+          "action": {
+            "kind": "continue",
+            "label": "Keep going"
+          },
+          "id": "scene-4"
+        }
+      ]
+    },
+    {
+      "id": "whole",
+      "title": "The Broken Cracker",
+      "skill": "Know how many equal parts make the whole",
+      "namedIdea": "four fourths make the whole",
+      "grownupTip": "Fold a sheet into four equal parts, cut it, and hide a part. Ask what is missing.",
+      "calmLine": {
+        "speaker": "guide",
+        "clip": "whole.calm",
+        "text": "Take all the time you need. Now you can move things in the picture."
+      },
+      "scenes": [
+        {
+          "art": {
+            "backdrop": "backdrop",
+            "layers": [
+              "guideIdle"
+            ],
+            "description": "Trixie holds a snack bag with a torn corner. An outline the size of one whole cracker is drawn on the picnic cloth."
+          },
+          "narration": {
+            "speaker": "guide",
+            "clip": "whole.scene-1",
+            "text": "Oh dear. A cracker broke in my bag on the way here. I cut it into fourths this morning. Can you open the bag?"
+          },
+          "action": {
+            "kind": "tap",
+            "label": "Open the bag"
+          },
+          "id": "scene-1"
+        },
+        {
+          "art": {
+            "backdrop": "backdrop",
+            "layers": [
+              "guideIdle"
+            ],
+            "description": "3 cracker pieces lie beside the bag. Each piece has 4 little squares. An outline the size of the whole cracker, 16 squares, waits beside them."
+          },
+          "narration": {
+            "speaker": "guide",
+            "clip": "whole.scene-2",
+            "text": "This cracker was cut into fourths. Here is what is in the bag. Are all the fourths here?"
+          },
+          "action": {
+            "kind": "question",
+            "questionId": "story-whole-1"
+          },
+          "miss": {
+            "art": {
+              "backdrop": "backdrop",
+              "layers": [
+                "guideEncourage"
+              ],
+              "description": "The 3 pieces from the bag, with 4 little squares each, slide onto the outline of the whole cracker. The outline is 16 squares in size."
+            },
+            "narration": {
+              "speaker": "guide",
+              "clip": "whole.scene-2-hint",
+              "text": "Put the pieces back on the cracker's shape. Is the whole shape covered?"
+            },
+            "pictureAfterMiss": "The pieces slide onto an outline of the whole cracker",
+            "pictureThatStays": "The outline stays, with the empty part in view",
+            "labels": null,
+            "childCanMove": "Pieces, onto the outline"
+          },
+          "id": "scene-2"
+        },
+        {
+          "art": {
+            "backdrop": "backdrop",
+            "layers": [
+              "guideIdle"
+            ],
+            "description": "The 3 pieces from the bag, with 4 little squares each, sit inside the outline of the whole cracker. The outline is 16 squares in size."
+          },
+          "narration": {
+            "speaker": "guide",
+            "clip": "whole.scene-3",
+            "text": "How many fourths are missing?"
+          },
+          "action": {
+            "kind": "question",
+            "questionId": "story-whole-2"
+          },
+          "miss": {
+            "art": {
+              "backdrop": "backdrop",
+              "layers": [
+                "guideEncourage"
+              ],
+              "description": "The outline of the whole cracker is 16 squares in size. The 3 pieces of 4 squares each sit inside it. The part with no piece on it glows."
+            },
+            "narration": {
+              "speaker": "guide",
+              "clip": "whole.scene-3-hint",
+              "text": "Look at the empty part of the shape. How many pieces would fill it?"
+            },
+            "pictureAfterMiss": "The empty part of the outline glows",
+            "pictureThatStays": "The outline stays, with the empty part glowing",
+            "labels": null,
+            "childCanMove": "Pieces, onto the outline"
+          },
+          "id": "scene-3"
+        },
+        {
+          "art": {
+            "backdrop": "backdrop",
+            "layers": [
+              "guideCelebrate"
+            ],
+            "description": "The last piece slides into the outline. All 4 pieces, with 4 squares each, fill the whole cracker. Trixie claps.",
+            "motion": "gentle-hop"
+          },
+          "narration": {
+            "speaker": "guide",
+            "clip": "whole.scene-4",
+            "text": "1 fourth is missing. Here it is, under the bag! Now the cracker is whole again. Four fourths make the whole."
+          },
+          "action": {
+            "kind": "continue",
+            "label": "Keep going"
+          },
+          "id": "scene-4"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "Trixie cuts a sandwich into 2 pieces that are the same size. What is each piece called?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "one half"
+          },
+          {
+            "id": "o2",
+            "label": "one third"
+          },
+          {
+            "id": "o3",
+            "label": "one fourth"
+          }
+        ]
+      },
+      "hint": "How many equal pieces? Use the list in Learn the idea."
+    },
+    {
+      "id": "gp2",
+      "type": "number-entry",
+      "prompt": "Trixie cuts a berry pie into fourths. How many fourths make the whole pie?",
+      "data": {
+        "maxDigits": 1,
+        "unit": "fourths"
+      },
+      "hint": "Count the parts in a whole."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "Trixie breaks a cracker made of 12 equal squares into 3 pieces. The biggest piece has 5 squares and the smallest piece has 2. What is each piece called?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "one half"
+          },
+          {
+            "id": "o2",
+            "label": "one third"
+          },
+          {
+            "id": "o3",
+            "label": "one fourth"
+          },
+          {
+            "id": "o4",
+            "label": "no name: the pieces are not equal"
+          }
+        ]
+      },
+      "hint": "Are the pieces equal?"
+    },
+    {
+      "id": "gp4",
+      "type": "choose-many",
+      "prompt": "Trixie breaks three crackers made of equal squares into 4 pieces each. Each list tells the squares in each piece. Cracker 1: 3, 3, 3 and 3 squares. Cracker 2: 2, 6, 2 and 2 squares. Cracker 3: 4, 4, 4 and 4 squares. Choose every cracker that is not cut into fourths.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Cracker 1"
+          },
+          {
+            "id": "o2",
+            "label": "Cracker 2"
+          },
+          {
+            "id": "o3",
+            "label": "Cracker 3"
+          }
+        ]
+      },
+      "hint": "Check sizes."
+    },
+    {
+      "id": "ip1",
+      "type": "choose-one",
+      "prompt": "Trixie cuts a round pie into 3 pieces. The pie has 24 berries spaced evenly around its edge. Each cut goes straight from the middle of the pie to its edge, halfway between two berries that are next to each other. The biggest piece has 8 berries on its edge and the smallest piece has 8. What is each piece called?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "one half"
+          },
+          {
+            "id": "o2",
+            "label": "one third"
+          },
+          {
+            "id": "o3",
+            "label": "one fourth"
+          },
+          {
+            "id": "o4",
+            "label": "no name: the pieces are not equal"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "number-entry",
+      "prompt": "Trixie cuts 2 crackers into thirds. How many thirds are there in all?",
+      "data": {
+        "maxDigits": 1,
+        "unit": "thirds"
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-one",
+      "prompt": "Trixie cuts a round pie from its middle into 4 pieces that are all the same size. Which words name all four of Trixie's pieces together?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "two halves"
+          },
+          {
+            "id": "o2",
+            "label": "three thirds"
+          },
+          {
+            "id": "o3",
+            "label": "four fourths"
+          },
+          {
+            "id": "o4",
+            "label": "four thirds"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "choose-many",
+      "prompt": "Trixie cuts three round pies into 3 pieces each. The berries are spaced evenly around each edge. Each cut goes straight from the middle of a pie to its edge, halfway between two berries that are next to each other. Each list tells the berries on the edge of each piece. Pie 1: 5, 3 and 3 berries. Pie 2: 4, 4 and 4 berries. Pie 3: 6, 6 and 6 berries. Choose every pie that is not cut into thirds.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Pie 1"
+          },
+          {
+            "id": "o2",
+            "label": "Pie 2"
+          },
+          {
+            "id": "o3",
+            "label": "Pie 3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "number-entry",
+      "prompt": "Trixie breaks a cracker made of 12 equal squares into thirds. How many squares are in each third?",
+      "data": {
+        "maxDigits": 1,
+        "unit": "squares"
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "Rex breaks a cracker made of 12 equal squares into 3 pieces of 6, 4 and 2 squares, and says each piece is one third. Choose the sentence that is right.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Rex is right: there are 3 pieces, so each is one third."
+          },
+          {
+            "id": "o2",
+            "label": "Rex is right: 6 + 4 + 2 = 12, so they are thirds."
+          },
+          {
+            "id": "o3",
+            "label": "Rex is right: the biggest piece is one third."
+          },
+          {
+            "id": "o4",
+            "label": "Rex is not right: they are fourths."
+          },
+          {
+            "id": "o5",
+            "label": "Rex is not right: the pieces are not the same size."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "number-entry",
+      "prompt": "Trixie cuts a pie into fourths and eats 1 fourth. How many fourths are left?",
+      "data": {
+        "maxDigits": 1,
+        "unit": "fourths"
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "number-entry",
+      "prompt": "A round pie has 12 berries spaced evenly around its edge. Trixie cuts it into halves. Each cut goes straight from the middle of the pie to its edge, halfway between two berries that are next to each other. How many berries are on the edge of each half?",
+      "data": {
+        "maxDigits": 1,
+        "unit": "berries"
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "value-and-written",
+      "prompt": "On paper, use a ruler to draw a rectangle. Draw lines to cut it into 4 parts that are the same size, and shade one part. Then draw a circle and draw one line through its middle to cut it into 2 parts that are the same size. Write the name of the parts inside each figure. How many fourths make the whole rectangle? Tell how you know your parts are equal.",
+      "data": {
+        "maxDigits": 1,
+        "unit": "fourths",
+        "valueLabel": "Fourths in the whole rectangle",
+        "writtenLabel": "How you know your parts are equal. On a screen, type it here."
+      }
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Optional challenge: Fold a sheet of paper into 2 equal parts, then fold another sheet into 4 equal parts. Open them and write the name of the parts on each sheet, and how many of them make the whole sheet. On a screen, type what you found in the box. On the printed page, write it on the lines.",
+      "data": {}
+    },
+    {
+      "id": "play-check",
+      "type": "choose-one",
+      "prompt": "Two pieces of a cracker have 5 and 9 little squares. All squares are the same size. What does the count show?",
+      "hint": "Compare the sizes you have before naming a share.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The pieces are halves."
+          },
+          {
+            "id": "o2",
+            "label": "Both pieces have seven squares."
+          },
+          {
+            "id": "o3",
+            "label": "One piece is larger."
+          }
+        ]
+      }
+    },
+    {
+      "id": "play-strips",
+      "type": "choose-one",
+      "prompt": "A long rectangle is split into 3 equal strips. One strip is blue. What part of the rectangle is blue?",
+      "hint": "Count all the equal strips in the whole rectangle.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "One half"
+          },
+          {
+            "id": "o2",
+            "label": "One third"
+          },
+          {
+            "id": "o3",
+            "label": "One fourth"
+          }
+        ]
+      }
+    },
+    {
+      "id": "play-tray",
+      "type": "number-entry",
+      "prompt": "Three crackers are each broken into halves. How many pieces go on the tray if Trixie puts them all there?",
+      "hint": "Count the pieces from each cracker once.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "play-equal",
+      "type": "choose-one",
+      "prompt": "Trixie compares parts of a cracker made of equal squares. Which list gives three equal pieces?",
+      "hint": "Compare the biggest piece with the smallest.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "5, 5, 5"
+          },
+          {
+            "id": "o2",
+            "label": "5, 6, 5"
+          },
+          {
+            "id": "o3",
+            "label": "4, 5, 6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "play-whole",
+      "type": "number-entry",
+      "prompt": "A snack mat has three equal panels. Trixie covers two panels. How many more thirds must she cover to finish the mat?",
+      "hint": "Count the panels still bare.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "play-piece",
+      "type": "number-entry",
+      "prompt": "A cracker has 20 little squares of equal size. It breaks into four equal pieces. How many squares are in one piece?",
+      "hint": "Try sharing out the squares one at a time among the pieces.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "play-wrong",
+      "type": "choose-one",
+      "prompt": "A strip has 3 pieces. They contain 2, 3 and 4 equal squares. Rex calls them thirds. Which note shows the problem with his claim?",
+      "hint": "Which note tells you about the sizes of two different pieces?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The strip has nine squares altogether."
+          },
+          {
+            "id": "o2",
+            "label": "One piece has 2 squares and one has 4."
+          },
+          {
+            "id": "o3",
+            "label": "The strip has three pieces in all."
+          }
+        ]
+      }
+    },
+    {
+      "id": "play-pairs",
+      "type": "number-entry",
+      "prompt": "A cracker has 18 equal squares. The two pieces are halves. One piece has 9 squares. How many does its partner have?",
+      "hint": "What must be true of partners called halves?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "play-change",
+      "type": "choose-one",
+      "prompt": "A pie has three equal slices. One slice is cut into two smaller pieces. The others stay the same. What does the pie have now?",
+      "hint": "Picture the two slices that stay whole beside the smaller pieces.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Four pieces that do not all match"
+          },
+          {
+            "id": "o2",
+            "label": "Four pieces that are equal in size"
+          },
+          {
+            "id": "o3",
+            "label": "Three pieces that are equal in size"
+          }
+        ]
+      }
+    },
+    {
+      "id": "play-mat",
+      "type": "choose-one",
+      "prompt": "One rectangle has four equal parts. Each part is a row of 6 equal squares. What name fits one row?",
+      "hint": "Check how many rows fill the rectangle. Then think about the squares in one row.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "One third"
+          },
+          {
+            "id": "o2",
+            "label": "One half"
+          },
+          {
+            "id": "o3",
+            "label": "One fourth"
+          }
+        ]
+      }
+    },
+    {
+      "id": "play-small",
+      "type": "number-entry",
+      "prompt": "Four pieces of one cracker cover 4, 6, 4 and 6 little squares of equal size. How many of those pieces have the smallest size?",
+      "hint": "Find the smallest count and see how often it appears.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "play-share",
+      "type": "number-entry",
+      "prompt": "One cracker is split into thirds. Each third contains 6 little squares of equal size. How many squares make the whole cracker?",
+      "hint": "Join all the equal groups.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "play-fair",
+      "type": "choose-one",
+      "prompt": "A bar has 14 equal squares. Which split gives halves?",
+      "hint": "All three pairs use the whole bar. Check the size of each part.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "8 and 6"
+          },
+          {
+            "id": "o2",
+            "label": "7 and 7"
+          },
+          {
+            "id": "o3",
+            "label": "9 and 5"
+          }
+        ]
+      }
+    },
+    {
+      "id": "play-three",
+      "type": "choose-one",
+      "prompt": "Rex has one third of a pie. Trixie has the other two thirds of that same pie. What do they have together?",
+      "hint": "Imagine sliding all the pieces back onto the plate.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Two whole pies"
+          },
+          {
+            "id": "o2",
+            "label": "Only two thirds of a pie"
+          },
+          {
+            "id": "o3",
+            "label": "One whole pie"
+          }
+        ]
+      }
+    },
+    {
+      "id": "play-plates",
+      "type": "number-entry",
+      "prompt": "Two pies are each cut into fourths. Every piece gets its own plate. How many plates are needed?",
+      "hint": "Count pieces across both pies, without joining them.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "play-proof",
+      "type": "choose-one",
+      "prompt": "A cracker made of equal squares has 4 pieces. Two pieces have 5 squares each. The other two are hidden. What else would tell us if the pieces are fourths?",
+      "hint": "Think of two different ways the hidden pieces might look.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The sizes of both hidden pieces"
+          },
+          {
+            "id": "o2",
+            "label": "The color of the two hidden pieces"
+          },
+          {
+            "id": "o3",
+            "label": "The order the pieces were cut"
+          }
+        ]
+      }
+    },
+    {
+      "id": "play-finish",
+      "type": "number-entry",
+      "prompt": "A round pie has 20 berries evenly spaced around its edge. Straight cuts go from the center to the edge halfway between neighboring berries. How many berries are on the edge of each of 2 equal pieces?",
+      "hint": "Find two equal groups that use every berry.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "story-equal-1",
+      "type": "choose-one",
+      "prompt": "A pie is cut into 4 pieces, with 3, 3, 4 and 2 berries. Are all the pieces the same size?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Yes"
+          },
+          {
+            "id": "o2",
+            "label": "No"
+          }
+        ]
+      }
+    },
+    {
+      "id": "story-equal-2",
+      "type": "number-entry",
+      "prompt": "Two pieces have 3 berries. How many pieces do not match them?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "story-name-1",
+      "type": "choose-one",
+      "prompt": "A cracker with 8 squares breaks into pieces of 4 and 4. Which plates do we need?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "halves"
+          },
+          {
+            "id": "o2",
+            "label": "thirds"
+          },
+          {
+            "id": "o3",
+            "label": "fourths"
+          }
+        ]
+      }
+    },
+    {
+      "id": "story-name-2",
+      "type": "choose-one",
+      "prompt": "A cracker with 6 squares breaks into pieces of 2, 2 and 2. Which plates do we need?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "halves"
+          },
+          {
+            "id": "o2",
+            "label": "thirds"
+          },
+          {
+            "id": "o3",
+            "label": "fourths"
+          }
+        ]
+      }
+    },
+    {
+      "id": "story-whole-1",
+      "type": "choose-one",
+      "prompt": "This cracker was cut into fourths. Here is what is in the bag. Are all the fourths here?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Yes"
+          },
+          {
+            "id": "o2",
+            "label": "No"
+          }
+        ]
+      }
+    },
+    {
+      "id": "story-whole-2",
+      "type": "number-entry",
+      "prompt": "How many fourths are missing?",
+      "data": {
+        "maxDigits": 2
+      }
+    }
+  ],
+  "families": [
+    {
+      "id": "name-cracker",
+      "type": "choose-one",
+      "prompt": "Trixie breaks a cracker made of {total} equal squares into {pieces} pieces. The biggest piece has {big} squares and the smallest piece has {small}. What is each piece called?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "{n1}"
+          },
+          {
+            "id": "o2",
+            "label": "{n2}"
+          },
+          {
+            "id": "o3",
+            "label": "{n3}"
+          },
+          {
+            "id": "o4",
+            "label": "{n4}"
+          }
+        ]
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "total": 12,
+            "pieces": 2,
+            "big": 6,
+            "small": 6,
+            "n1": "one third",
+            "n2": "no name: the pieces are not equal",
+            "n3": "one half",
+            "n4": "one fourth"
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "total": 24,
+            "pieces": 3,
+            "big": 8,
+            "small": 8,
+            "n1": "one third",
+            "n2": "no name: the pieces are not equal",
+            "n3": "one fourth",
+            "n4": "one half"
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "total": 12,
+            "pieces": 3,
+            "big": 4,
+            "small": 4,
+            "n1": "no name: the pieces are not equal",
+            "n2": "one half",
+            "n3": "one fourth",
+            "n4": "one third"
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "total": 8,
+            "pieces": 4,
+            "big": 2,
+            "small": 2,
+            "n1": "one third",
+            "n2": "one fourth",
+            "n3": "one half",
+            "n4": "no name: the pieces are not equal"
+          }
+        },
+        {
+          "id": "r5",
+          "values": {
+            "total": 12,
+            "pieces": 3,
+            "big": 6,
+            "small": 2,
+            "n1": "one third",
+            "n2": "one fourth",
+            "n3": "no name: the pieces are not equal",
+            "n4": "one half"
+          }
+        },
+        {
+          "id": "r6",
+          "values": {
+            "total": 24,
+            "pieces": 4,
+            "big": 8,
+            "small": 4,
+            "n1": "one fourth",
+            "n2": "one half",
+            "n3": "one third",
+            "n4": "no name: the pieces are not equal"
+          }
+        }
+      ]
+    },
+    {
+      "id": "every-cracker",
+      "type": "choose-one",
+      "prompt": "Trixie breaks one rectangle cracker made of equal squares into 4 pieces. The pieces have {sizes} squares. Which choice gives a correct conclusion AND the evidence for it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "{n1}"
+          },
+          {
+            "id": "o2",
+            "label": "{n2}"
+          },
+          {
+            "id": "o3",
+            "label": "{n3}"
+          },
+          {
+            "id": "o4",
+            "label": "{n4}"
+          }
+        ]
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "sizes": "7, 7, 7 and 7",
+            "n1": "not fourths: a piece has 7 squares and another has 8.",
+            "n2": "fourths: each of the 4 pieces has 7 squares.",
+            "n3": "not fourths: a piece has 7 squares and another has 9.",
+            "n4": "fourths: each of the 4 pieces has 8 squares."
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "sizes": "8, 8, 8 and 8",
+            "n1": "not fourths: a piece has 7 squares and another has 8.",
+            "n2": "fourths: each of the 4 pieces has 7 squares.",
+            "n3": "not fourths: a piece has 7 squares and another has 9.",
+            "n4": "fourths: each of the 4 pieces has 8 squares."
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "sizes": "8, 7, 7 and 7",
+            "n1": "not fourths: a piece has 7 squares and another has 8.",
+            "n2": "fourths: each of the 4 pieces has 7 squares.",
+            "n3": "not fourths: a piece has 7 squares and another has 9.",
+            "n4": "fourths: each of the 4 pieces has 8 squares."
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "sizes": "7, 9, 7 and 7",
+            "n1": "not fourths: a piece has 7 squares and another has 8.",
+            "n2": "fourths: each of the 4 pieces has 7 squares.",
+            "n3": "not fourths: a piece has 7 squares and another has 9.",
+            "n4": "fourths: each of the 4 pieces has 8 squares."
+          }
+        },
+        {
+          "id": "r5",
+          "values": {
+            "sizes": "9, 9, 9 and 9",
+            "n1": "fourths: each of the 4 pieces has 10 squares.",
+            "n2": "not fourths: a piece has 9 squares and another has 11.",
+            "n3": "fourths: each of the 4 pieces has 9 squares.",
+            "n4": "not fourths: a piece has 9 squares and another has 10."
+          }
+        },
+        {
+          "id": "r6",
+          "values": {
+            "sizes": "10, 10, 10 and 10",
+            "n1": "fourths: each of the 4 pieces has 10 squares.",
+            "n2": "not fourths: a piece has 9 squares and another has 11.",
+            "n3": "fourths: each of the 4 pieces has 9 squares.",
+            "n4": "not fourths: a piece has 9 squares and another has 10."
+          }
+        },
+        {
+          "id": "r7",
+          "values": {
+            "sizes": "9, 9, 10 and 9",
+            "n1": "fourths: each of the 4 pieces has 10 squares.",
+            "n2": "not fourths: a piece has 9 squares and another has 11.",
+            "n3": "fourths: each of the 4 pieces has 9 squares.",
+            "n4": "not fourths: a piece has 9 squares and another has 10."
+          }
+        },
+        {
+          "id": "r8",
+          "values": {
+            "sizes": "9, 9, 9 and 11",
+            "n1": "fourths: each of the 4 pieces has 10 squares.",
+            "n2": "not fourths: a piece has 9 squares and another has 11.",
+            "n3": "fourths: each of the 4 pieces has 9 squares.",
+            "n4": "not fourths: a piece has 9 squares and another has 10."
+          }
+        },
+        {
+          "id": "r9",
+          "values": {
+            "sizes": "11, 11, 11 and 11",
+            "n1": "not fourths: a piece has 11 squares and another has 13.",
+            "n2": "not fourths: a piece has 11 squares and another has 12.",
+            "n3": "fourths: each of the 4 pieces has 12 squares.",
+            "n4": "fourths: each of the 4 pieces has 11 squares."
+          }
+        },
+        {
+          "id": "r10",
+          "values": {
+            "sizes": "12, 12, 12 and 12",
+            "n1": "not fourths: a piece has 11 squares and another has 13.",
+            "n2": "not fourths: a piece has 11 squares and another has 12.",
+            "n3": "fourths: each of the 4 pieces has 12 squares.",
+            "n4": "fourths: each of the 4 pieces has 11 squares."
+          }
+        },
+        {
+          "id": "r11",
+          "values": {
+            "sizes": "12, 11, 11 and 11",
+            "n1": "not fourths: a piece has 11 squares and another has 13.",
+            "n2": "not fourths: a piece has 11 squares and another has 12.",
+            "n3": "fourths: each of the 4 pieces has 12 squares.",
+            "n4": "fourths: each of the 4 pieces has 11 squares."
+          }
+        },
+        {
+          "id": "r12",
+          "values": {
+            "sizes": "11, 13, 11 and 11",
+            "n1": "not fourths: a piece has 11 squares and another has 13.",
+            "n2": "not fourths: a piece has 11 squares and another has 12.",
+            "n3": "fourths: each of the 4 pieces has 12 squares.",
+            "n4": "fourths: each of the 4 pieces has 11 squares."
+          }
+        },
+        {
+          "id": "r13",
+          "values": {
+            "sizes": "13, 13, 13 and 13",
+            "n1": "fourths: each of the 4 pieces has 13 squares.",
+            "n2": "not fourths: a piece has 13 squares and another has 14.",
+            "n3": "fourths: each of the 4 pieces has 14 squares.",
+            "n4": "not fourths: a piece has 13 squares and another has 15."
+          }
+        },
+        {
+          "id": "r14",
+          "values": {
+            "sizes": "14, 14, 14 and 14",
+            "n1": "fourths: each of the 4 pieces has 13 squares.",
+            "n2": "not fourths: a piece has 13 squares and another has 14.",
+            "n3": "fourths: each of the 4 pieces has 14 squares.",
+            "n4": "not fourths: a piece has 13 squares and another has 15."
+          }
+        },
+        {
+          "id": "r15",
+          "values": {
+            "sizes": "13, 13, 14 and 13",
+            "n1": "fourths: each of the 4 pieces has 13 squares.",
+            "n2": "not fourths: a piece has 13 squares and another has 14.",
+            "n3": "fourths: each of the 4 pieces has 14 squares.",
+            "n4": "not fourths: a piece has 13 squares and another has 15."
+          }
+        },
+        {
+          "id": "r16",
+          "values": {
+            "sizes": "13, 13, 13 and 15",
+            "n1": "fourths: each of the 4 pieces has 13 squares.",
+            "n2": "not fourths: a piece has 13 squares and another has 14.",
+            "n3": "fourths: each of the 4 pieces has 14 squares.",
+            "n4": "not fourths: a piece has 13 squares and another has 15."
+          }
+        },
+        {
+          "id": "r17",
+          "values": {
+            "sizes": "15, 15, 15 and 15",
+            "n1": "fourths: each of the 4 pieces has 16 squares.",
+            "n2": "fourths: each of the 4 pieces has 15 squares.",
+            "n3": "not fourths: a piece has 15 squares and another has 17.",
+            "n4": "not fourths: a piece has 15 squares and another has 16."
+          }
+        },
+        {
+          "id": "r18",
+          "values": {
+            "sizes": "16, 16, 16 and 16",
+            "n1": "fourths: each of the 4 pieces has 16 squares.",
+            "n2": "fourths: each of the 4 pieces has 15 squares.",
+            "n3": "not fourths: a piece has 15 squares and another has 17.",
+            "n4": "not fourths: a piece has 15 squares and another has 16."
+          }
+        },
+        {
+          "id": "r19",
+          "values": {
+            "sizes": "16, 15, 15 and 15",
+            "n1": "fourths: each of the 4 pieces has 16 squares.",
+            "n2": "fourths: each of the 4 pieces has 15 squares.",
+            "n3": "not fourths: a piece has 15 squares and another has 17.",
+            "n4": "not fourths: a piece has 15 squares and another has 16."
+          }
+        },
+        {
+          "id": "r20",
+          "values": {
+            "sizes": "15, 17, 15 and 15",
+            "n1": "fourths: each of the 4 pieces has 16 squares.",
+            "n2": "fourths: each of the 4 pieces has 15 squares.",
+            "n3": "not fourths: a piece has 15 squares and another has 17.",
+            "n4": "not fourths: a piece has 15 squares and another has 16."
+          }
+        },
+        {
+          "id": "r21",
+          "values": {
+            "sizes": "17, 17, 17 and 17",
+            "n1": "not fourths: a piece has 17 squares and another has 19.",
+            "n2": "fourths: each of the 4 pieces has 18 squares.",
+            "n3": "not fourths: a piece has 17 squares and another has 18.",
+            "n4": "fourths: each of the 4 pieces has 17 squares."
+          }
+        },
+        {
+          "id": "r22",
+          "values": {
+            "sizes": "18, 18, 18 and 18",
+            "n1": "not fourths: a piece has 17 squares and another has 19.",
+            "n2": "fourths: each of the 4 pieces has 18 squares.",
+            "n3": "not fourths: a piece has 17 squares and another has 18.",
+            "n4": "fourths: each of the 4 pieces has 17 squares."
+          }
+        },
+        {
+          "id": "r23",
+          "values": {
+            "sizes": "17, 17, 18 and 17",
+            "n1": "not fourths: a piece has 17 squares and another has 19.",
+            "n2": "fourths: each of the 4 pieces has 18 squares.",
+            "n3": "not fourths: a piece has 17 squares and another has 18.",
+            "n4": "fourths: each of the 4 pieces has 17 squares."
+          }
+        },
+        {
+          "id": "r24",
+          "values": {
+            "sizes": "17, 17, 17 and 19",
+            "n1": "not fourths: a piece has 17 squares and another has 19.",
+            "n2": "fourths: each of the 4 pieces has 18 squares.",
+            "n3": "not fourths: a piece has 17 squares and another has 18.",
+            "n4": "fourths: each of the 4 pieces has 17 squares."
+          }
+        }
+      ]
+    },
+    {
+      "id": "name-pie",
+      "type": "choose-one",
+      "prompt": "Trixie cuts a round pie into {pieces} pieces. The pie has {total} berries spaced evenly around its edge. Each cut goes straight from the middle of the pie to its edge, halfway between two berries that are next to each other. The biggest piece has {big} berries on its edge and the smallest piece has {small}. What is each piece called?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "{n1}"
+          },
+          {
+            "id": "o2",
+            "label": "{n2}"
+          },
+          {
+            "id": "o3",
+            "label": "{n3}"
+          },
+          {
+            "id": "o4",
+            "label": "{n4}"
+          }
+        ]
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "total": 8,
+            "pieces": 2,
+            "big": 4,
+            "small": 4,
+            "n1": "one third",
+            "n2": "one half",
+            "n3": "one fourth",
+            "n4": "no name: the pieces are not equal"
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "total": 12,
+            "pieces": 4,
+            "big": 3,
+            "small": 3,
+            "n1": "one half",
+            "n2": "one third",
+            "n3": "one fourth",
+            "n4": "no name: the pieces are not equal"
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "total": 24,
+            "pieces": 4,
+            "big": 6,
+            "small": 6,
+            "n1": "one fourth",
+            "n2": "one third",
+            "n3": "no name: the pieces are not equal",
+            "n4": "one half"
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "total": 12,
+            "pieces": 3,
+            "big": 4,
+            "small": 4,
+            "n1": "no name: the pieces are not equal",
+            "n2": "one half",
+            "n3": "one fourth",
+            "n4": "one third"
+          }
+        },
+        {
+          "id": "r5",
+          "values": {
+            "total": 24,
+            "pieces": 2,
+            "big": 16,
+            "small": 8,
+            "n1": "one fourth",
+            "n2": "no name: the pieces are not equal",
+            "n3": "one half",
+            "n4": "one third"
+          }
+        },
+        {
+          "id": "r6",
+          "values": {
+            "total": 12,
+            "pieces": 4,
+            "big": 5,
+            "small": 1,
+            "n1": "one fourth",
+            "n2": "one half",
+            "n3": "no name: the pieces are not equal",
+            "n4": "one third"
+          }
+        }
+      ]
+    },
+    {
+      "id": "every-pie",
+      "type": "choose-one",
+      "prompt": "Trixie cuts one round pie into 3 pieces. The berries are spaced evenly around its edge. Each cut goes straight from the middle of the pie to its edge, halfway between two berries that are next to each other. The pieces have {sizes} berries on their edges. Which choice gives a correct conclusion AND the evidence for it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "{n1}"
+          },
+          {
+            "id": "o2",
+            "label": "{n2}"
+          },
+          {
+            "id": "o3",
+            "label": "{n3}"
+          },
+          {
+            "id": "o4",
+            "label": "{n4}"
+          }
+        ]
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "sizes": "7, 7 and 7",
+            "n1": "not thirds: a piece has 7 berries and another has 8.",
+            "n2": "thirds: each of the 3 pieces has 7 berries.",
+            "n3": "not thirds: a piece has 7 berries and another has 9.",
+            "n4": "thirds: each of the 3 pieces has 8 berries."
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "sizes": "8, 8 and 8",
+            "n1": "not thirds: a piece has 7 berries and another has 8.",
+            "n2": "thirds: each of the 3 pieces has 7 berries.",
+            "n3": "not thirds: a piece has 7 berries and another has 9.",
+            "n4": "thirds: each of the 3 pieces has 8 berries."
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "sizes": "8, 7 and 7",
+            "n1": "not thirds: a piece has 7 berries and another has 8.",
+            "n2": "thirds: each of the 3 pieces has 7 berries.",
+            "n3": "not thirds: a piece has 7 berries and another has 9.",
+            "n4": "thirds: each of the 3 pieces has 8 berries."
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "sizes": "7, 9 and 7",
+            "n1": "not thirds: a piece has 7 berries and another has 8.",
+            "n2": "thirds: each of the 3 pieces has 7 berries.",
+            "n3": "not thirds: a piece has 7 berries and another has 9.",
+            "n4": "thirds: each of the 3 pieces has 8 berries."
+          }
+        },
+        {
+          "id": "r5",
+          "values": {
+            "sizes": "9, 9 and 9",
+            "n1": "thirds: each of the 3 pieces has 10 berries.",
+            "n2": "not thirds: a piece has 9 berries and another has 11.",
+            "n3": "thirds: each of the 3 pieces has 9 berries.",
+            "n4": "not thirds: a piece has 9 berries and another has 10."
+          }
+        },
+        {
+          "id": "r6",
+          "values": {
+            "sizes": "10, 10 and 10",
+            "n1": "thirds: each of the 3 pieces has 10 berries.",
+            "n2": "not thirds: a piece has 9 berries and another has 11.",
+            "n3": "thirds: each of the 3 pieces has 9 berries.",
+            "n4": "not thirds: a piece has 9 berries and another has 10."
+          }
+        },
+        {
+          "id": "r7",
+          "values": {
+            "sizes": "9, 9 and 10",
+            "n1": "thirds: each of the 3 pieces has 10 berries.",
+            "n2": "not thirds: a piece has 9 berries and another has 11.",
+            "n3": "thirds: each of the 3 pieces has 9 berries.",
+            "n4": "not thirds: a piece has 9 berries and another has 10."
+          }
+        },
+        {
+          "id": "r8",
+          "values": {
+            "sizes": "11, 9 and 9",
+            "n1": "thirds: each of the 3 pieces has 10 berries.",
+            "n2": "not thirds: a piece has 9 berries and another has 11.",
+            "n3": "thirds: each of the 3 pieces has 9 berries.",
+            "n4": "not thirds: a piece has 9 berries and another has 10."
+          }
+        },
+        {
+          "id": "r9",
+          "values": {
+            "sizes": "11, 11 and 11",
+            "n1": "not thirds: a piece has 11 berries and another has 13.",
+            "n2": "not thirds: a piece has 11 berries and another has 12.",
+            "n3": "thirds: each of the 3 pieces has 12 berries.",
+            "n4": "thirds: each of the 3 pieces has 11 berries."
+          }
+        },
+        {
+          "id": "r10",
+          "values": {
+            "sizes": "12, 12 and 12",
+            "n1": "not thirds: a piece has 11 berries and another has 13.",
+            "n2": "not thirds: a piece has 11 berries and another has 12.",
+            "n3": "thirds: each of the 3 pieces has 12 berries.",
+            "n4": "thirds: each of the 3 pieces has 11 berries."
+          }
+        },
+        {
+          "id": "r11",
+          "values": {
+            "sizes": "11, 12 and 11",
+            "n1": "not thirds: a piece has 11 berries and another has 13.",
+            "n2": "not thirds: a piece has 11 berries and another has 12.",
+            "n3": "thirds: each of the 3 pieces has 12 berries.",
+            "n4": "thirds: each of the 3 pieces has 11 berries."
+          }
+        },
+        {
+          "id": "r12",
+          "values": {
+            "sizes": "11, 11 and 13",
+            "n1": "not thirds: a piece has 11 berries and another has 13.",
+            "n2": "not thirds: a piece has 11 berries and another has 12.",
+            "n3": "thirds: each of the 3 pieces has 12 berries.",
+            "n4": "thirds: each of the 3 pieces has 11 berries."
+          }
+        },
+        {
+          "id": "r13",
+          "values": {
+            "sizes": "13, 13 and 13",
+            "n1": "thirds: each of the 3 pieces has 13 berries.",
+            "n2": "not thirds: a piece has 13 berries and another has 14.",
+            "n3": "thirds: each of the 3 pieces has 14 berries.",
+            "n4": "not thirds: a piece has 13 berries and another has 15."
+          }
+        },
+        {
+          "id": "r14",
+          "values": {
+            "sizes": "14, 14 and 14",
+            "n1": "thirds: each of the 3 pieces has 13 berries.",
+            "n2": "not thirds: a piece has 13 berries and another has 14.",
+            "n3": "thirds: each of the 3 pieces has 14 berries.",
+            "n4": "not thirds: a piece has 13 berries and another has 15."
+          }
+        },
+        {
+          "id": "r15",
+          "values": {
+            "sizes": "14, 13 and 13",
+            "n1": "thirds: each of the 3 pieces has 13 berries.",
+            "n2": "not thirds: a piece has 13 berries and another has 14.",
+            "n3": "thirds: each of the 3 pieces has 14 berries.",
+            "n4": "not thirds: a piece has 13 berries and another has 15."
+          }
+        },
+        {
+          "id": "r16",
+          "values": {
+            "sizes": "13, 15 and 13",
+            "n1": "thirds: each of the 3 pieces has 13 berries.",
+            "n2": "not thirds: a piece has 13 berries and another has 14.",
+            "n3": "thirds: each of the 3 pieces has 14 berries.",
+            "n4": "not thirds: a piece has 13 berries and another has 15."
+          }
+        },
+        {
+          "id": "r17",
+          "values": {
+            "sizes": "15, 15 and 15",
+            "n1": "thirds: each of the 3 pieces has 16 berries.",
+            "n2": "thirds: each of the 3 pieces has 15 berries.",
+            "n3": "not thirds: a piece has 15 berries and another has 17.",
+            "n4": "not thirds: a piece has 15 berries and another has 16."
+          }
+        },
+        {
+          "id": "r18",
+          "values": {
+            "sizes": "16, 16 and 16",
+            "n1": "thirds: each of the 3 pieces has 16 berries.",
+            "n2": "thirds: each of the 3 pieces has 15 berries.",
+            "n3": "not thirds: a piece has 15 berries and another has 17.",
+            "n4": "not thirds: a piece has 15 berries and another has 16."
+          }
+        },
+        {
+          "id": "r19",
+          "values": {
+            "sizes": "15, 15 and 16",
+            "n1": "thirds: each of the 3 pieces has 16 berries.",
+            "n2": "thirds: each of the 3 pieces has 15 berries.",
+            "n3": "not thirds: a piece has 15 berries and another has 17.",
+            "n4": "not thirds: a piece has 15 berries and another has 16."
+          }
+        },
+        {
+          "id": "r20",
+          "values": {
+            "sizes": "17, 15 and 15",
+            "n1": "thirds: each of the 3 pieces has 16 berries.",
+            "n2": "thirds: each of the 3 pieces has 15 berries.",
+            "n3": "not thirds: a piece has 15 berries and another has 17.",
+            "n4": "not thirds: a piece has 15 berries and another has 16."
+          }
+        },
+        {
+          "id": "r21",
+          "values": {
+            "sizes": "17, 17 and 17",
+            "n1": "not thirds: a piece has 17 berries and another has 19.",
+            "n2": "thirds: each of the 3 pieces has 18 berries.",
+            "n3": "not thirds: a piece has 17 berries and another has 18.",
+            "n4": "thirds: each of the 3 pieces has 17 berries."
+          }
+        },
+        {
+          "id": "r22",
+          "values": {
+            "sizes": "18, 18 and 18",
+            "n1": "not thirds: a piece has 17 berries and another has 19.",
+            "n2": "thirds: each of the 3 pieces has 18 berries.",
+            "n3": "not thirds: a piece has 17 berries and another has 18.",
+            "n4": "thirds: each of the 3 pieces has 17 berries."
+          }
+        },
+        {
+          "id": "r23",
+          "values": {
+            "sizes": "17, 18 and 17",
+            "n1": "not thirds: a piece has 17 berries and another has 19.",
+            "n2": "thirds: each of the 3 pieces has 18 berries.",
+            "n3": "not thirds: a piece has 17 berries and another has 18.",
+            "n4": "thirds: each of the 3 pieces has 17 berries."
+          }
+        },
+        {
+          "id": "r24",
+          "values": {
+            "sizes": "17, 17 and 19",
+            "n1": "not thirds: a piece has 17 berries and another has 19.",
+            "n2": "thirds: each of the 3 pieces has 18 berries.",
+            "n3": "not thirds: a piece has 17 berries and another has 18.",
+            "n4": "thirds: each of the 3 pieces has 17 berries."
+          }
+        }
+      ]
+    }
+  ],
+  "pools": {
+    "name-cracker": [
+      "name-cracker/r1",
+      "name-cracker/r2",
+      "name-cracker/r3",
+      "name-cracker/r4",
+      "name-cracker/r5",
+      "name-cracker/r6"
+    ],
+    "every-cracker": [
+      "every-cracker/r1",
+      "every-cracker/r2",
+      "every-cracker/r3",
+      "every-cracker/r4",
+      "every-cracker/r5",
+      "every-cracker/r6",
+      "every-cracker/r7",
+      "every-cracker/r8",
+      "every-cracker/r9",
+      "every-cracker/r10",
+      "every-cracker/r11",
+      "every-cracker/r12",
+      "every-cracker/r13",
+      "every-cracker/r14",
+      "every-cracker/r15",
+      "every-cracker/r16",
+      "every-cracker/r17",
+      "every-cracker/r18",
+      "every-cracker/r19",
+      "every-cracker/r20",
+      "every-cracker/r21",
+      "every-cracker/r22",
+      "every-cracker/r23",
+      "every-cracker/r24"
+    ],
+    "name-pie": [
+      "name-pie/r1",
+      "name-pie/r2",
+      "name-pie/r3",
+      "name-pie/r4",
+      "name-pie/r5",
+      "name-pie/r6"
+    ],
+    "every-pie": [
+      "every-pie/r1",
+      "every-pie/r2",
+      "every-pie/r3",
+      "every-pie/r4",
+      "every-pie/r5",
+      "every-pie/r6",
+      "every-pie/r7",
+      "every-pie/r8",
+      "every-pie/r9",
+      "every-pie/r10",
+      "every-pie/r11",
+      "every-pie/r12",
+      "every-pie/r13",
+      "every-pie/r14",
+      "every-pie/r15",
+      "every-pie/r16",
+      "every-pie/r17",
+      "every-pie/r18",
+      "every-pie/r19",
+      "every-pie/r20",
+      "every-pie/r21",
+      "every-pie/r22",
+      "every-pie/r23",
+      "every-pie/r24"
+    ],
+    "picnic-pieces-bonus": [
+      "play-share",
+      "play-fair",
+      "play-three",
+      "play-plates"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3",
+      "gp4"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [
+    {
+      "name": "picnic-pieces-1",
+      "segments": [
+        {
+          "role": "tutorial",
+          "draw": {
+            "named": [
+              "play-check"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "play-strips",
+              "play-tray"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "play-equal",
+              "play-whole"
+            ]
+          }
+        },
+        {
+          "role": "boss",
+          "draw": {
+            "named": [
+              "play-piece",
+              "play-wrong"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "picnic-pieces-2",
+      "segments": [
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "play-pairs",
+              "play-change"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "play-mat",
+              "play-small"
+            ]
+          }
+        },
+        {
+          "role": "bonus",
+          "draw": {
+            "pool": "picnic-pieces-bonus",
+            "count": 2
+          }
+        },
+        {
+          "role": "boss",
+          "draw": {
+            "named": [
+              "play-proof",
+              "play-finish"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "name-cracker",
+          "count": 2
+        },
+        {
+          "pool": "every-cracker",
+          "count": 3
+        },
+        {
+          "pool": "name-pie",
+          "count": 2
+        },
+        {
+          "pool": "every-pie",
+          "count": 3
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "name-cracker",
+          "count": 1
+        },
+        {
+          "pool": "every-cracker",
+          "count": 3
+        },
+        {
+          "pool": "name-pie",
+          "count": 1
+        },
+        {
+          "pool": "every-pie",
+          "count": 3
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}
