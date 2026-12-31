@@ -8,6 +8,7 @@ import { hush } from './lesson-pictures.js';
 import { STAGE_NAME, uuid, waitingNote, queueNotes, runSession, quietly } from './lesson-session.js';
 import { worksheetScreen } from './worksheet.js';
 import { printScreen } from './print-view.js';
+import { fetchLessonStories, openStoryLesson } from './story-player.js';
 
 const NOT_SIGNED_OUT = 'Signing out did not work: the server cannot be reached and this computer cannot remember it. Close this window, and tell your grown-up.';
 let leaving = null;   // the "I'm done" under way: a function that says whether this page still waits for it
@@ -273,16 +274,32 @@ function worksheetCard(render, error, sheet) {
         onclick: (e) => { supersede(); return act(e.currentTarget, error, () => openGameStage(sheet, stageName)); },
       }, `Play ${stageName}`))
     : [];
+  const buttonRow = h('div', { class: 'row' },
+    h('button', { class: 'worksheet-open', onclick: (e) => { supersede(); return act(e.currentTarget, error, () => worksheetScreen(render, sheet)); } }, 'Open the worksheet'),
+    // The sheet on paper, as its author laid it out. The server sends a child the student sheet only (docs/LESSON_FORMAT_L4.md).
+    h('button', { class: 'plain worksheet-print', onclick: (e) => { supersede(); return act(e.currentTarget, error, () => printScreen(`/api/student/worksheets/${encodeURIComponent(sheet.lessonId)}/${sheet.version}/print`, render)); } }, 'Print it'),
+    ...openGameButtons,
+    ...playButtons);
+  if (sheet.format !== 1 && sheet.hasStories !== false) {
+    const still = checkpoint();
+    fetchLessonStories(sheet.lessonId, sheet.version).then((data) => {
+      still();
+      if (!data?.stories?.length) return;
+      buttonRow.append(h('button', {
+        class: 'plain story-open-lesson',
+        'data-lesson': sheet.lessonId,
+        onclick: (e) => {
+          supersede();
+          return act(e.currentTarget, error, () => openStoryLesson(sheet, render, { listData: data }));
+        },
+      }, data.stories.length === 1 ? 'Open story' : `Open stories (${data.stories.length})`));
+    }).catch((err) => { if (!isSuperseded(err)) { /* keep Format 1 card untouched */ } });
+  }
   return h('section', { class: 'card worksheet-card', 'data-lesson': sheet.lessonId, 'data-version': String(sheet.version) },
     h('h2', {}, sheet.title),
     // From this tap on, a worksheet asked for earlier is out of date: its slower reply must not
     // replace the one chosen now (audit finding L3a-R1).
-    h('div', { class: 'row' },
-      h('button', { class: 'worksheet-open', onclick: (e) => { supersede(); return act(e.currentTarget, error, () => worksheetScreen(render, sheet)); } }, 'Open the worksheet'),
-      // The sheet on paper, as its author laid it out. The server sends a child the student sheet only (docs/LESSON_FORMAT_L4.md).
-      h('button', { class: 'plain worksheet-print', onclick: (e) => { supersede(); return act(e.currentTarget, error, () => printScreen(`/api/student/worksheets/${encodeURIComponent(sheet.lessonId)}/${sheet.version}/print`, render)); } }, 'Print it'),
-      ...openGameButtons,
-      ...playButtons));
+    buttonRow);
 }
 
 function resumableGameCard(item) {

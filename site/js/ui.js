@@ -24,14 +24,68 @@ export function h(tag, attrs = {}, ...children) {
 }
 const NOT_PUT_AWAY = 'Your lesson is still on this computer. Get your grown-up before anyone else uses it.';
 const isNotPutAway = (node) => node.dataset?.notPutAway !== undefined;
+const ownedCleanups = [];
+const nodeCleanups = [];
+const containsNode = (root, target) => {
+  if (!root || !target) return false;
+  if (root === target) return true;
+  if (typeof root.contains === 'function') return root.contains(target);
+  let cur = target.parentNode;
+  while (cur) {
+    if (cur === root) return true;
+    cur = cur.parentNode;
+  }
+  return false;
+};
+const drainCleanups = (activeOwner, incoming) => {
+  for (let i = ownedCleanups.length - 1; i >= 0; i -= 1) {
+    const entry = ownedCleanups[i];
+    if (entry.owner === null || entry.owner !== activeOwner) {
+      ownedCleanups.splice(i, 1);
+      try { entry.fn(); } catch { /* cleanup must never block screen replacement */ }
+    }
+  }
+  for (let i = nodeCleanups.length - 1; i >= 0; i -= 1) {
+    const entry = nodeCleanups[i];
+    const wasInApp = containsNode(app, entry.node);
+    const stays = incoming.some((n) => containsNode(n, entry.node));
+    if (wasInApp && !stays) {
+      nodeCleanups.splice(i, 1);
+      try { entry.fn(); } catch { /* cleanup must never block screen replacement */ }
+    }
+  }
+};
+/** Register a cleanup hook invoked when show() replaces the screen with a different owner. */
+export function onScreenReplace(fn, owner = null) {
+  const entry = { owner, fn };
+  ownedCleanups.push(entry);
+  return () => {
+    const idx = ownedCleanups.indexOf(entry);
+    if (idx >= 0) ownedCleanups.splice(idx, 1);
+  };
+}
+/** Register a cleanup hook invoked when show() removes `node` (or an ancestor holding it) from `#app`. */
+export function onNodeRemoved(node, fn) {
+  const entry = { node, fn };
+  nodeCleanups.push(entry);
+  return () => {
+    const idx = nodeCleanups.indexOf(entry);
+    if (idx >= 0) nodeCleanups.splice(idx, 1);
+  };
+}
+const renderIntoApp = (activeOwner, nodes) => {
+  const incoming = nodes.flat(Infinity).filter((n) => n !== null && n !== undefined && n !== false && !isNotPutAway(n));
+  drainCleanups(activeOwner, incoming);
+  app.replaceChildren(...incoming);
+  if (isLeftOpen()) app.prepend(h('p', { class: 'error', id: 'page-warning', role: 'alert', 'data-not-put-away': true }, NOT_PUT_AWAY));
+};
 /**
  * Replace the screen. Lists are flattened and empty entries skipped, as in h(). Every screen says so
  * as long as a lesson could not be put away, whichever screen comes next.
  */
-export const show = (...nodes) => {
-  app.replaceChildren(...nodes.flat(Infinity).filter((n) => n !== null && n !== undefined && n !== false && !isNotPutAway(n)));
-  if (isLeftOpen()) app.prepend(h('p', { class: 'error', id: 'page-warning', role: 'alert', 'data-not-put-away': true }, NOT_PUT_AWAY));
-};
+export const show = (...nodes) => renderIntoApp(null, nodes);
+/** Replace the screen while keeping cleanup hooks registered for `owner`. */
+export const showOwned = (owner, ...nodes) => renderIntoApp(owner, nodes);
 /**
  * What stands there while the server is asked what comes next, so that nothing of whoever was here
  * stays on the screen. Returns what it replaced, for a caller that may have to put it back.

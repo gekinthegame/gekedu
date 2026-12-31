@@ -14,14 +14,17 @@ const apiOrigin = () => {
   return found[1];
 };
 
-const connectSources = () => {
+const cspDirectives = () => {
   const html = read('site/index.html');
   const metas = html.match(/<meta http-equiv="Content-Security-Policy" content="[^"]*">/g) ?? [];
   assert.equal(metas.length, 1, 'site/index.html has exactly one Content-Security-Policy');
-  const directives = /content="([^"]*)"/.exec(metas[0])[1].split(';').map((d) => d.trim().split(/\s+/));
-  const connect = directives.filter((d) => d[0] === 'connect-src');
-  assert.equal(connect.length, 1, 'the policy has exactly one connect-src');
-  return connect[0].slice(1);
+  return /content="([^"]*)"/.exec(metas[0])[1].split(';').map((d) => d.trim().split(/\s+/));
+};
+
+const directiveSources = (name) => {
+  const found = cspDirectives().filter((d) => d[0] === name);
+  assert.equal(found.length, 1, `the policy has exactly one ${name}`);
+  return found[0].slice(1);
 };
 
 // The address the owner chose. Stated here on its own, so that both files going back to an old
@@ -37,10 +40,13 @@ test('site/config.js names the intended https API origin', () => {
 });
 
 test('the Content-Security-Policy in site/index.html allows the API host of site/config.js and nothing unexpected', () => {
-  const sources = connectSources();
+  const sources = directiveSources('connect-src');
   assert.ok(sources.includes(apiOrigin()), `connect-src ${JSON.stringify(sources)} must list ${apiOrigin()}`);
   // The whole list, in order: the site itself, the API, and any port of this computer for local use.
   assert.deepEqual(sources, ["'self'", INTENDED_API_ORIGIN, 'http://localhost:*']);
+  // Narration playback (Q5, Ace #4820 Option B): credentialed fetch() + blob: only; img-src stays 'self' data:.
+  assert.deepEqual(directiveSources('media-src'), ['blob:']);
+  assert.deepEqual(directiveSources('img-src'), ["'self'", 'data:']);
 });
 
 test('the API host is on the same domain as the site, so SameSite=Lax cookies are sent', () => {

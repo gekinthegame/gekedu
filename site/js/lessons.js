@@ -11,6 +11,7 @@ import { sheetView } from './sheet-view.js';
 import { childWorkScreen } from './child-work.js';
 import { printScreen } from './print-view.js';
 import { lessonGamesCard, gameChooser, parentPlayLines, savedGameLines } from './games.js';
+import { loadParentStoriesCard, loadChildStoriesCard } from './story-parent-preview.js';
 
 const enc = encodeURIComponent;
 const lessonUrl = (base, lesson) => `${base}/${enc(lesson.lessonId)}/${lesson.version}`;
@@ -136,26 +137,37 @@ function childGame(lesson, child, row, change) {
 }
 
 /** One child's line under a lesson: has it (Stop), had it stopped (Bring back), or a box to tick. */
-function childLine(child, row, withdrawn, change, seeWork, game) {
+function childLine(child, row, withdrawn, change, seeWork, game, seeStories) {
   const path = (action) => `/api/parent/children/${enc(child.id)}/child-lessons/${enc(row.lessonId)}/${row.version}/${action}`;
   const button = (cls, action, label) => h('button', { class: `plain small ${cls}`, 'data-child': child.id, onclick: (e) => change(e.currentTarget, () => api('POST', path(action), {})) }, label);
   const work = h('button', { class: 'plain small child-lesson-work', 'data-child': child.id, onclick: (e) => seeWork(e.currentTarget, child) }, 'See their work');
-  if (row.state === 'approved') return h('li', { 'data-child': child.id, 'data-state': 'approved' }, h('span', {}, `${child.displayName} has this lesson${withdrawn ? ', but cannot open it now.' : '.'}`), withdrawn ? null : game, work, button('child-lesson-stop', 'stop', 'Stop'));
+  const stories = seeStories ? h('button', { class: 'plain small child-lesson-stories', 'data-child': child.id, onclick: (e) => seeStories(e.currentTarget, child) }, 'See stories') : null;
+  if (row.state === 'approved') return h('li', { 'data-child': child.id, 'data-state': 'approved' }, h('span', {}, `${child.displayName} has this lesson${withdrawn ? ', but cannot open it now.' : '.'}`), withdrawn ? null : game, work, stories, button('child-lesson-stop', 'stop', 'Stop'));
   // The game can be chosen while the lesson is stopped: it is what the child meets when it is brought back.
-  return h('li', { 'data-child': child.id, 'data-state': 'stopped' }, h('span', {}, `Stopped for ${child.displayName}.`), withdrawn ? null : game, work, withdrawn ? null : button('child-lesson-back', 'bring-back', 'Bring back'));
+  return h('li', { 'data-child': child.id, 'data-state': 'stopped' }, h('span', {}, `Stopped for ${child.displayName}.`), withdrawn ? null : game, work, stories, withdrawn ? null : button('child-lesson-back', 'bring-back', 'Bring back'));
 }
 
 /**
  * The parent's card under a released lesson's reading sheet: give exactly this version to the
  * children ticked, and stop it or bring it back for a child who has it. `again` draws the lesson afresh.
  */
-async function giveCard(lesson, again) {
+async function giveCard(lesson, again, hasStories = false) {
   const [me, mine] = await Promise.all([api('GET', '/api/parent/me'), api('GET', '/api/parent/child-lessons')]);
   const rows = new Map(mine.lessons.filter((l) => l.lessonId === lesson.lessonId && l.version === lesson.version).map((l) => [l.childId, l]));
   const error = h('p', { class: 'error', id: 'give-lesson-error', role: 'alert' });
   const change = (button, fn) => act(button, error, async () => { await fn(); await again(); });
   // Opening a child's work supersedes what this page asked for before, as opening a lesson does.
   const seeWork = (button, child) => { supersede(); return act(button, error, () => childWorkScreen(child, lesson, again)); };
+  const seeStories = hasStories ? (button, child) => {
+    supersede();
+    return act(button, error, async () => {
+      const storiesCard = await loadChildStoriesCard(child, lesson);
+      show(
+        h('div', { class: 'row spread' }, h('h1', { id: 'child-stories-title' }, `${child.displayName}: ${lesson.title}`), h('button', { class: 'plain', id: 'child-stories-back', onclick: () => again() }, 'Back')),
+        storiesCard ?? h('p', { class: 'muted' }, 'No story progress yet.'),
+      );
+    });
+  } : null;
   const without = me.children.filter((k) => !rows.has(k.id));
   const boxes = without.map((k) => h('input', { type: 'checkbox', class: 'give-to', 'data-child': k.id, id: `give-to-${k.id}` }));
   const picker = lesson.hasGame && without.length ? gameChooser(lesson, 'give-game', undefined) : null;
@@ -176,7 +188,7 @@ async function giveCard(lesson, again) {
       h('p', { class: 'muted', id: 'give-game-note' }, 'This lesson has a game for extra practice. You choose which version a child plays, or no game. The worksheet and the check are the same either way, and you can change the choice later. You can play each version yourself first; that keeps nothing for any child.'),
       parentPlayLines(lesson),
     ] : null,
-    rows.size ? h('ul', { class: 'list', id: 'child-lesson-list' }, me.children.filter((k) => rows.has(k.id)).map((k) => childLine(k, rows.get(k.id), rows.get(k.id).withdrawn, change, seeWork, childGame(lesson, k, rows.get(k.id), change)))) : null,
+    rows.size ? h('ul', { class: 'list', id: 'child-lesson-list' }, me.children.filter((k) => rows.has(k.id)).map((k) => childLine(k, rows.get(k.id), rows.get(k.id).withdrawn, change, seeWork, childGame(lesson, k, rows.get(k.id), change), seeStories))) : null,
     without.length ? [
       h('div', { class: 'child-picker' }, without.map((k, i) => h('label', { for: `give-to-${k.id}` }, boxes[i], k.displayName))),
       picker ? h('p', { id: 'give-game-line' }, h('label', { for: 'give-game' }, 'Game that comes with it '), picker.select) : null,
@@ -190,7 +202,10 @@ async function giveCard(lesson, again) {
  * its print pages and the card that gives it to a child. Back from it goes to `render`.
  */
 export async function showParentLesson(lesson, render) {
-  const data = await api('GET', lessonUrl('/api/parent/lesson-library', lesson));
-  const card = await giveCard(data.lesson, () => showParentLesson(lesson, render));
-  sheetScreen(data, render, 'Released.', [card], { url: `${lessonUrl('/api/parent/lesson-library', lesson)}/print`, again: () => showParentLesson(lesson, render) });
+  const [data, storiesCard] = await Promise.all([
+    api('GET', lessonUrl('/api/parent/lesson-library', lesson)),
+    loadParentStoriesCard(lesson),
+  ]);
+  const card = await giveCard(data.lesson, () => showParentLesson(lesson, render), Boolean(storiesCard));
+  sheetScreen(data, render, 'Released.', storiesCard ? [storiesCard, card] : [card], { url: `${lessonUrl('/api/parent/lesson-library', lesson)}/print`, again: () => showParentLesson(lesson, render) });
 }

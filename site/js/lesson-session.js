@@ -5,6 +5,7 @@ import { h, show, act } from './ui.js';
 import { StorageError, queueState, keepAnswer, keepFinished, flushFor, sendNow, saveLesson, forgetLesson } from './outbox.js';
 import { labelFor } from './queue.js';
 import { canSpeak, say, hush, picture } from './lesson-pictures.js';
+import { runStoryPlayer } from './story-player.js';
 
 export const uuid = () => crypto.randomUUID();
 export const STAGE_NAME = { learn: 'Learn', guided: 'Practice together', practice: 'Practice on your own', mastery: 'Show what you know', review: 'Review' };
@@ -324,6 +325,7 @@ async function step(s) {
  * @param payload { session, items, attempts } from the server, or the copy kept on this computer.
  */
 export async function runSession(payload, render) {
+  if (payload?.kind === 'story') return runStoryPlayer(payload, render);
   const { session, items } = payload;
   // attempts: everything the server has, plus answers still waiting in the outbox for this session.
   const attempts = [...payload.attempts];
