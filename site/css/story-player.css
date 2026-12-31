@@ -492,6 +492,8 @@ body.reduced-motion .ambient-critter {
 }
 
 .story-movable-spot {
+  box-sizing: border-box;
+  min-width: 0;
   min-height: 3.75rem;
   border: 2px dashed var(--navy);
   border-radius: 12px;
@@ -513,6 +515,343 @@ body.reduced-motion .ambient-critter {
   font-size: var(--text-small);
   font-weight: 700;
   color: var(--navy);
+}
+
+.story-movable-ops,
+.story-movable-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.55rem;
+}
+
+.story-player button.story-op-btn[aria-disabled="true"],
+.story-player button.story-spot-btn[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.story-player button.story-op-open-token {
+  min-height: 44px;
+  font-size: 0.875rem;
+  padding: 0.25rem 0.6rem;
+}
+
+/* PP2: Keep Blue & Red scaled comparison rows immediately adjacent on every viewport */
+.story-compare-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-top: 0.65rem;
+  padding: 0.5rem;
+  border: 2px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--page);
+}
+
+.story-compare-rows.is-aligned {
+  border-color: var(--navy);
+}
+
+.story-compare-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.story-compare-row-label {
+  font-size: var(--text-small);
+  font-weight: 700;
+  color: var(--navy);
+}
+
+/* PP2: Common-origin alignment stack (identical left x coordinate across rows) */
+.story-movable-board.is-aligned,
+.story-movable-board[data-aligned="true"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.story-movable-board[data-aligned="true"] .story-movable-spot {
+  align-items: stretch;
+}
+
+.story-bar-track {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 1.75rem;
+  background: var(--card);
+  border: 2px solid var(--line-strong);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.story-scale-ticks {
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent 0,
+    transparent calc(16.6667% - 1px),
+    var(--line-strong) calc(16.6667% - 1px),
+    var(--line-strong) 16.6667%
+  );
+}
+
+/* PP2: a row longer than the scale goes on in a line below it, from the same left edge and at the same width,
+   so a unit is the same size on every line of every row */
+.story-bar-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.story-bar-track.is-continued {
+  border-top-style: dashed;
+}
+
+.story-unit-row {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  min-height: 1.6rem;
+}
+
+.story-unit-seg {
+  display: inline-block;
+  box-sizing: border-box;
+  height: 1.6rem;
+  border-right: 1px solid var(--navy);
+  flex: 0 0 auto;
+}
+
+/* PP2: whole units on a grid of equal columns (the count of columns is set with the row), so the pieces of a
+   line can never reach past the end of its track */
+.story-unit-row.is-grid {
+  display: grid;
+}
+
+.story-unit-row.is-grid .story-unit-seg {
+  display: block;
+  width: auto;
+  min-width: 0;
+}
+
+.story-unit-seg.is-ten {
+  background: var(--brand-soft);
+}
+
+.story-unit-seg.is-one {
+  background: var(--sun);
+}
+
+.story-bar-fill {
+  position: relative;
+  box-sizing: border-box;
+  height: 1.6rem;
+  background: var(--brand-soft);
+  border-right: 2px solid var(--navy);
+}
+
+.story-price-fill {
+  display: flex;
+  align-items: stretch;
+  background: var(--sun-soft);
+}
+
+.story-price-seg {
+  display: inline-block;
+  box-sizing: border-box;
+  height: 100%;
+  border-right: 1px solid var(--navy);
+  flex: 0 0 auto;
+}
+
+.story-price-seg.is-bill {
+  background: var(--brand-soft);
+}
+
+.story-price-seg.is-outline {
+  background: repeating-linear-gradient(45deg, var(--card), var(--card) 4px, var(--sun) 4px, var(--sun) 8px);
+}
+
+.story-bar-bracket {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(45deg, transparent, transparent 4px, var(--sun) 4px, var(--sun) 8px);
+  border-left: 3px solid var(--navy);
+}
+
+.story-bar-unmatched {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(-45deg, transparent, transparent 4px, oklch(0.75 0.14 75 / 0.55) 4px, oklch(0.75 0.14 75 / 0.55) 8px);
+  border-left: 2px dashed var(--navy);
+}
+
+/* PP2: External +29 tag placed as sibling strictly OUTSIDE the cloth-covered base */
+.story-bar-cloth-group {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  width: 100%;
+  min-height: 1.6rem;
+}
+
+.story-bar-cloth {
+  position: relative;
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  height: 1.6rem;
+  background: repeating-linear-gradient(90deg, var(--line), var(--line) 8px, var(--card) 8px, var(--card) 14px);
+  border: 2px dashed var(--navy);
+}
+
+.story-bar-extra-tag {
+  flex: 0 0 auto;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.1rem 0.4rem;
+  background: var(--sun-soft);
+  border: 2px solid var(--navy);
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+/* PP3: Flush vs spaced cracker rectangles with outer borders and subordinate inner squares */
+.story-cracker-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0;
+}
+
+.story-cracker-row[data-layout="apart"] {
+  gap: 0.75rem;
+}
+
+.story-cracker-piece {
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1.5rem;
+  border: 3px solid var(--navy);
+  background: var(--sun-soft);
+}
+
+.story-cracker-row[data-layout="joined"] .story-cracker-piece + .story-cracker-piece {
+  border-left-width: 1px;
+}
+
+.story-cracker-unit {
+  width: 1.5rem;
+  height: 1.5rem;
+  box-sizing: border-box;
+  border-right: 1px dashed oklch(0.35 0.04 250 / 0.45);
+}
+
+.story-cracker-unit:last-child {
+  border-right: 0;
+}
+
+/* PP3: 16 underlying square units arranged inside 4 selectable 2x2 regions */
+.story-area-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.3rem;
+  width: 100%;
+  max-width: 12rem;
+}
+
+.story-grid-region {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2px;
+  padding: 2px;
+  border-radius: 6px;
+  border: 2px dashed var(--navy);
+  background: var(--card);
+}
+
+.story-grid-region.is-filled {
+  border-style: solid;
+  background: var(--sun-soft);
+}
+
+.story-grid-unit {
+  display: block;
+  aspect-ratio: 1 / 1;
+  min-height: 1.15rem;
+  border: 1px dashed oklch(0.35 0.04 250 / 0.45);
+  background: var(--card);
+}
+
+.story-grid-unit.is-filled {
+  border-style: solid;
+  border-color: var(--navy);
+  background: var(--brand-soft);
+}
+
+.story-grid-gap-note {
+  font-size: var(--text-small);
+  font-weight: 600;
+  color: var(--navy);
+}
+
+/* PP1: Real non-zero SVG wedge overlay sharing apex, starting edge & equal radius */
+.story-wedge-overlay {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.story-wedge-svg {
+  width: min(120px, 100%);
+  max-width: 120px;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  display: block;
+  flex: 0 1 auto;
+}
+
+.story-wedge-ring {
+  fill: var(--card);
+  stroke: var(--line-strong);
+  stroke-width: 2;
+}
+
+.story-wedge-base {
+  fill: oklch(0.75 0.12 240 / 0.55);
+  stroke: var(--navy);
+  stroke-width: 2;
+}
+
+.story-wedge-compare {
+  fill: oklch(0.85 0.16 80 / 0.55);
+  stroke: var(--navy);
+  stroke-width: 2.5;
+  stroke-dasharray: 5 3;
+}
+
+/* PP3: Whole-group cover on covered-end container and every piece inside */
+.story-movable-spot.is-covered {
+  background: repeating-linear-gradient(135deg, var(--line), var(--line) 8px, var(--card) 8px, var(--card) 16px);
+  border-style: dashed;
+}
+
+.story-cover-note {
+  font-size: var(--text-small);
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.story-token.is-covered {
+  opacity: 0.45;
+  text-decoration: line-through;
 }
 
 .story-movable-status {

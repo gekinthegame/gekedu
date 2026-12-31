@@ -31,6 +31,22 @@ import {
   applyMotionState,
   buildAmbientLayer,
 } from './story-ambient.js';
+import {
+  MAX_ACTIVE_TOKENS,
+  composeStageDescription,
+  renderedHelpPicture,
+  deriveMovableModel,
+  computeBarGeometry,
+  buildMovableTray,
+} from './story-props.js';
+
+export {
+  MAX_ACTIVE_TOKENS,
+  composeStageDescription,
+  renderedHelpPicture,
+  deriveMovableModel,
+  computeBarGeometry,
+};
 
 export const DEFAULT_VOICE_ID = 'af_heart';
 export const VOICE_PREF_KEY = 'gek_story_voice_v1';
@@ -204,9 +220,10 @@ function buildStageVisual(payload, motionOn, doc) {
   const scene = payload?.scene ?? {};
   const art = scene.help?.art ?? scene.art ?? null;
   const theme = payload?.theme ?? null;
+  const stageDesc = composeStageDescription(scene);
   const stage = doc.createElement('div');
   stage.setAttribute('class', 'story-stage');
-  stage.setAttribute('aria-label', art?.description ?? 'Story scene picture');
+  stage.setAttribute('aria-label', stageDesc || 'Story scene picture');
 
   const backdropUrl = themeAssetUrl(theme, art?.backdrop ?? 'backdrop');
   if (backdropUrl) {
@@ -259,225 +276,13 @@ function buildStageVisual(payload, motionOn, doc) {
     stage.append(guide);
   }
 
-  if (typeof art?.description === 'string' && art.description.trim()) {
+  if (stageDesc) {
     const desc = doc.createElement('p');
     desc.setAttribute('class', 'story-stage-desc');
-    desc.textContent = art.description.trim();
+    desc.textContent = stageDesc;
     stage.append(desc);
   }
-  return stage;
-}
-
-const NUMBER_WORDS = {
-  one: 1, two: 2, three: 3, four: 4, five: 5, six: 6,
-  seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12,
-};
-const parseCount = (raw) => {
-  const k = String(raw ?? '').toLowerCase();
-  if (Object.hasOwn(NUMBER_WORDS, k)) return NUMBER_WORDS[k];
-  const n = Number(k);
-  return Number.isInteger(n) && n >= 1 && n <= 12 ? n : null;
-};
-const titleCase = (word) => (word ? `${word[0].toUpperCase()}${word.slice(1)}` : '');
-const singularize = (word) => {
-  const w = String(word ?? '').toLowerCase();
-  if (w === 'boxes') return 'box';
-  if (w.endsWith('s') && w.length > 1) return w.slice(0, -1);
-  return w;
-};
-const roleLabel = (role) => {
-  const id = kitAssetId(role) ?? role;
-  return id.split('-').map(titleCase).join(' ');
-};
-const GUIDE_OR_BG_ROLES = new Set(['backdrop', 'cardBanner', 'guideIdle', 'guideEncourage', 'guideCelebrate']);
-const CONTAINER_NOUN = /^(?:bins?|box(?:es)?|trays?|columns?|circles?|groups?|baskets?|bags?|jars?|cups?|buckets?|piles?|sides?)$/i;
-
-/**
- * Derive honest movable pieces and destination spots from structured fields, explicit cue counts,
- * or non-guide `art.layers`. Returns null when the cue is text-only with no explicit piece count,
- * so the UI never fabricates unrelated generic buttons (Ace #4921 Option B).
- */
-export function deriveMovableModel(help) {
-  if (!help) return null;
-  if (Array.isArray(help.movableItems) && help.movableItems.length > 0) {
-    const pieces = help.movableItems.map((item, i) => (
-      typeof item === 'string'
-        ? { id: `piece-${i + 1}`, label: item }
-        : { id: String(item.id ?? `piece-${i + 1}`), label: String(item.label ?? `Piece ${i + 1}`) }
-    ));
-    const spots = Array.isArray(help.spots) && help.spots.length > 0
-      ? help.spots.map((spot, i) => {
-        if (typeof spot === 'string') return { id: `spot-${i + 1}`, label: spot, capacity: pieces.length > help.spots.length || CONTAINER_NOUN.test(spot) ? pieces.length : 1 };
-        const rawCap = Number(spot.capacity);
-        const defaultCap = pieces.length > help.spots.length || CONTAINER_NOUN.test(String(spot.label ?? '')) ? pieces.length : 1;
-        return {
-          id: String(spot.id ?? `spot-${i + 1}`),
-          label: String(spot.label ?? `Spot ${i + 1}`),
-          capacity: Number.isInteger(rawCap) && rawCap >= 1 ? rawCap : defaultCap,
-        };
-      })
-      : pieces.map((_, i) => ({ id: `spot-${i + 1}`, label: `Spot ${i + 1}`, capacity: 1 }));
-    return { pieces, spots };
-  }
-  const text = typeof help.movable === 'string' ? help.movable : '';
-  const pieceMatch = /\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\d{1,2})\s+(cards?|pieces?|counters?|tokens?|tiles?|blocks?|bars?|bolts?|events?|dots?|items?|stickers?|numbers?|shapes?|buttons?)\b/i.exec(text);
-  if (pieceMatch) {
-    const count = parseCount(pieceMatch[1]);
-    if (count) {
-      const noun = titleCase(singularize(pieceMatch[2]));
-      const pieces = Array.from({ length: count }, (_, i) => ({ id: `piece-${i + 1}`, label: `${noun} ${i + 1}` }));
-      const spotMatch = /\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\d{1,2})\s+(spots?|slots?|box(?:es)?|bins?|spaces?|places?|circles?|trays?|columns?)\b/i.exec(text);
-      const spotCount = spotMatch ? (parseCount(spotMatch[1]) ?? count) : count;
-      const spotNoun = spotMatch ? titleCase(singularize(spotMatch[2])) : 'Spot';
-      const capacity = spotCount < count || CONTAINER_NOUN.test(spotNoun) ? count : 1;
-      const spots = Array.from({ length: spotCount }, (_, i) => ({ id: `spot-${i + 1}`, label: `${spotNoun} ${i + 1}`, capacity }));
-      return { pieces, spots };
-    }
-  }
-  const layers = Array.isArray(help.art?.layers)
-    ? help.art.layers.filter((r) => typeof r === 'string' && !GUIDE_OR_BG_ROLES.has(r) && Boolean(kitAssetId(r)))
-    : [];
-  if (layers.length > 0) {
-    const counts = new Map();
-    for (const r of layers) counts.set(r, (counts.get(r) ?? 0) + 1);
-    const seen = new Map();
-    const pieces = layers.map((r, i) => {
-      const next = (seen.get(r) ?? 0) + 1;
-      seen.set(r, next);
-      const suffix = counts.get(r) > 1 ? ` ${next}` : '';
-      return { id: `layer-${i + 1}`, label: `${roleLabel(r)}${suffix}` };
-    });
-    const spots = pieces.map((_, i) => ({ id: `spot-${i + 1}`, label: `Spot ${i + 1}`, capacity: 1 }));
-    return { pieces, spots };
-  }
-  return null;
-}
-
-function buildMovableTray(help, doc) {
-  const wrap = doc.createElement('div');
-  wrap.setAttribute('class', 'story-movable');
-  const note = doc.createElement('p');
-  note.setAttribute('class', 'story-help-movable-note');
-  note.textContent = help?.movable || 'You can move things in the picture as you think.';
-  wrap.append(note);
-  const model = deriveMovableModel(help);
-  if (!model) return wrap;
-
-  const status = doc.createElement('p');
-  status.setAttribute('class', 'story-movable-status');
-  status.setAttribute('id', 'story-movable-status');
-  status.setAttribute('role', 'status');
-  const tray = doc.createElement('div');
-  tray.setAttribute('class', 'story-movable-tray');
-  tray.setAttribute('role', 'group');
-  tray.setAttribute('aria-label', 'Moveable pieces');
-  const board = doc.createElement('div');
-  board.setAttribute('class', 'story-movable-board');
-  board.setAttribute('role', 'group');
-  board.setAttribute('aria-label', 'Spots');
-
-  let selectedPieceId = null;
-  const placed = new Map(); // pieceId -> spotId
-  const pieceMap = new Map(model.pieces.map((p) => [p.id, p]));
-  const spotMap = new Map(model.spots.map((s) => [s.id, s]));
-
-  const announce = (msg) => { status.textContent = msg; };
-  const redraw = (focusTarget = null) => {
-    const trayBtns = new Map();
-    const placedBtns = new Map();
-    const openSpotBtns = [];
-    const trayNodes = [];
-    for (const p of model.pieces) {
-      if (placed.has(p.id)) continue;
-      const btn = doc.createElement('button');
-      btn.setAttribute('type', 'button');
-      btn.setAttribute('class', 'plain story-token');
-      btn.setAttribute('data-piece-id', p.id);
-      if (btn.dataset) btn.dataset.pieceId = p.id;
-      btn.setAttribute('aria-pressed', String(selectedPieceId === p.id));
-      btn.textContent = p.label;
-      btn.addEventListener('click', () => {
-        selectedPieceId = selectedPieceId === p.id ? null : p.id;
-        announce(selectedPieceId ? `Selected ${p.label}. Pick a spot to place it.` : `Unselected ${p.label}.`);
-        redraw(selectedPieceId ? { type: 'first-spot' } : { type: 'piece', id: p.id });
-      });
-      trayBtns.set(p.id, btn);
-      trayNodes.push(btn);
-    }
-    tray.replaceChildren(...trayNodes);
-
-    const spotNodes = [];
-    for (const s of model.spots) {
-      const box = doc.createElement('div');
-      box.setAttribute('class', 'story-movable-spot');
-      box.setAttribute('data-spot-id', s.id);
-      if (box.dataset) box.dataset.spotId = s.id;
-      const holders = model.pieces.filter((p) => placed.get(p.id) === s.id);
-      const capacity = Number.isInteger(s.capacity) && s.capacity >= 1 ? s.capacity : 1;
-      if (holders.length > 0) {
-        box.classList.add('has-piece');
-        const lbl = doc.createElement('span');
-        lbl.setAttribute('class', 'story-movable-spot-label');
-        lbl.textContent = s.label;
-        box.append(lbl);
-        for (const piece of holders) {
-          const placedBtn = doc.createElement('button');
-          placedBtn.setAttribute('type', 'button');
-          placedBtn.setAttribute('class', 'plain story-token');
-          placedBtn.setAttribute('data-piece-id', piece.id);
-          placedBtn.setAttribute('data-placed-spot', s.id);
-          if (placedBtn.dataset) { placedBtn.dataset.pieceId = piece.id; placedBtn.dataset.placedSpot = s.id; }
-          placedBtn.setAttribute('aria-label', `${piece.label} in ${s.label}. Activate to put back.`);
-          placedBtn.textContent = piece.label;
-          placedBtn.addEventListener('click', () => {
-            placed.delete(piece.id);
-            selectedPieceId = piece.id;
-            announce(`Returned ${piece.label} from ${s.label}.`);
-            redraw({ type: 'piece', id: piece.id });
-          });
-          placedBtns.set(piece.id, placedBtn);
-          box.append(placedBtn);
-        }
-      }
-      if (holders.length < capacity) {
-        const spotBtn = doc.createElement('button');
-        spotBtn.setAttribute('type', 'button');
-        spotBtn.setAttribute('class', 'plain story-spot-btn');
-        spotBtn.setAttribute('data-spot-id', s.id);
-        if (spotBtn.dataset) spotBtn.dataset.spotId = s.id;
-        const countNote = holders.length > 0 ? ` (${holders.length} here)` : '';
-        spotBtn.setAttribute('aria-label', selectedPieceId
-          ? `Place ${pieceMap.get(selectedPieceId).label} in ${s.label}${countNote}`
-          : `${s.label}${holders.length > 0 ? countNote : ' (empty)'}`);
-        spotBtn.textContent = holders.length > 0 ? `Add to ${s.label}` : s.label;
-        spotBtn.addEventListener('click', () => {
-          if (!selectedPieceId) {
-            announce(`Pick a piece first, then choose ${s.label}.`);
-            return;
-          }
-          const movedId = selectedPieceId;
-          placed.set(movedId, s.id);
-          const moved = pieceMap.get(movedId);
-          selectedPieceId = null;
-          announce(`Placed ${moved.label} in ${spotMap.get(s.id).label}.`);
-          const nextPiece = model.pieces.find((p) => !placed.has(p.id));
-          redraw(nextPiece ? { type: 'piece', id: nextPiece.id } : { type: 'placed', id: movedId });
-        });
-        openSpotBtns.push(spotBtn);
-        box.append(spotBtn);
-      }
-      spotNodes.push(box);
-    }
-    board.replaceChildren(...spotNodes);
-
-    if (focusTarget?.type === 'piece') trayBtns.get(focusTarget.id)?.focus?.();
-    else if (focusTarget?.type === 'placed') placedBtns.get(focusTarget.id)?.focus?.();
-    else if (focusTarget?.type === 'first-spot') openSpotBtns[0]?.focus?.();
-  };
-
-  redraw();
-  wrap.append(tray, board, status);
-  return wrap;
+  return { stage, stageDesc };
 }
 
 function makeHttpTransport(apiOrigin) {
@@ -541,6 +346,8 @@ export function createStoryPlayer(initialPayload, options = {}) {
   let isPaused = false;
   let rootEl = null;
   let destroyed = false;
+  let traySession = { key: null, state: null, initialStatus: '' };
+  let pendingRetryFocus = false;
 
   const currentMotionOn = () => isMotionAllowed({ motionPref: prefs.motionPref, win });
   const canUseSound = (narration) => {
@@ -847,6 +654,7 @@ export function createStoryPlayer(initialPayload, options = {}) {
       feedbackKind = '';
       clipUnavailable = false;
       audioStatus = '';
+      traySession = { key: null, state: null, initialStatus: '' };
     }
     if (state.stale) {
       // Any definitive stale reply retires pendingPress so the next submission uses the new token (#4839).
@@ -866,6 +674,11 @@ export function createStoryPlayer(initialPayload, options = {}) {
         feedbackText = 'Not yet. Take your time and try again.';
         feedbackKind = 'not-yet';
         pendingPress = null;
+        pendingRetryFocus = true;
+        if (state.scene?.help?.canMove && traySession.state) {
+          // §5.2 wrong retry (level >= 3): preserve local piece placements across same-scene retries.
+          traySession.initialStatus = 'Still here — your pieces stayed where you put them.';
+        }
       }
     }
     const line = narrationToPlayOnReply(state, { isAnswerReply });
@@ -1025,7 +838,7 @@ export function createStoryPlayer(initialPayload, options = {}) {
     }
   }
 
-  function buildHelpPanel(scene, controlsSet) {
+  function buildHelpPanel(scene, controlsSet, stageText = '') {
     const help = scene?.help;
     if (!help) return null;
     const panel = doc.createElement('div');
@@ -1047,10 +860,11 @@ export function createStoryPlayer(initialPayload, options = {}) {
       p.textContent = help.calmLine.text;
       panel.append(p);
     }
-    if (help.picture) {
+    const cueText = renderedHelpPicture(scene, stageText);
+    if (cueText) {
       const p = doc.createElement('p');
       p.setAttribute('class', 'story-help-picture');
-      p.textContent = help.picture;
+      p.textContent = cueText;
       panel.append(p);
     }
     if (Array.isArray(help.labels) && help.labels.length > 0) {
@@ -1065,7 +879,11 @@ export function createStoryPlayer(initialPayload, options = {}) {
       panel.append(ul);
     }
     if (help.canMove) {
-      panel.append(buildMovableTray(help, doc));
+      const sessionKey = `${state.lessonId}\0${state.version}\0${state.storyId}\0${scene.id}\0${state.play}`;
+      if (traySession.key !== sessionKey) {
+        traySession = { key: sessionKey, state: null, initialStatus: '' };
+      }
+      panel.append(buildMovableTray(help, doc, traySession));
     }
     if (controlsSet.has('askGrownUp') && grownupOpen && scene.grownupTip) {
       const tip = doc.createElement('div');
@@ -1210,8 +1028,9 @@ export function createStoryPlayer(initialPayload, options = {}) {
     audioNote.hidden = initialAudioText === '';
     root.append(audioNote);
 
-    // Stage picture + ambient layer
-    root.append(buildStageVisual(state, motionOn, doc));
+    // Stage picture + ambient layer (single composed description shared with help-panel dedup)
+    const { stage: stageEl, stageDesc } = buildStageVisual(state, motionOn, doc);
+    root.append(stageEl);
 
     // Scene dots (location only)
     const dots = doc.createElement('div');
@@ -1339,13 +1158,14 @@ export function createStoryPlayer(initialPayload, options = {}) {
         fb.setAttribute('class', 'story-feedback');
         fb.setAttribute('id', 'story-feedback');
         fb.setAttribute('role', 'status');
+        fb.setAttribute('tabindex', '-1');
         const kind = solved ? 'right' : feedbackKind;
         if (fb.dataset) fb.dataset.kind = kind;
         fb.textContent = feedbackText || (solved ? 'Yes, that is right.' : '');
         actionBox.append(fb);
       }
 
-      const helpPanel = buildHelpPanel(scene, controlsSet);
+      const helpPanel = buildHelpPanel(scene, controlsSet, stageDesc);
       if (helpPanel) actionBox.append(helpPanel);
     } else if (state.done) {
       const doneBtn = doc.createElement('button');
@@ -1448,6 +1268,11 @@ export function createStoryPlayer(initialPayload, options = {}) {
     rootEl = root;
     syncAudioNote();
     mount(root);
+    if (pendingRetryFocus) {
+      pendingRetryFocus = false;
+      const focusEl = root.querySelector?.('#story-feedback') ?? root.querySelector?.('#story-number-input') ?? null;
+      focusEl?.focus?.();
+    }
     return root;
   }
 
