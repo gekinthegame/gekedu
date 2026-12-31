@@ -125,6 +125,10 @@ const {
   applyPropsOp,
   propsStateSnapshotKey,
   buildMovableTray,
+  clonePropsState,
+  layoutScaledRow,
+  overlayBaseOnMat,
+  NEEDS_BASE,
   normDesc,
   splitSentences,
   sentenceSet,
@@ -810,4 +814,311 @@ test('PP4 & PP5: non-full accessible names omit computed counts after moves; foc
   t2a.querySelector('#story-movable-undo').click();
   assert.equal(doc.activeElement?.getAttribute?.('data-piece-id'), 'blue-cloth', 'Undo restores focus to blue-cloth, not old note-card selection');
   assert.equal(doc.activeElement?.getAttribute?.('data-placed-spot'), 'bench-blue');
+});
+
+// ---------- #5120: the two cases left open at 767a503b ----------
+
+const pieceBtn = (tray, id) => tray.querySelectorAll('.story-token').find((b) => b.getAttribute('data-piece-id') === id);
+const spotBtnOf = (tray, id) => tray.querySelectorAll('.story-spot-btn').find((b) => b.getAttribute('data-spot-id') === id);
+const statusOf = (tray) => tray.querySelector('#story-movable-status').textContent;
+const pressedRoles = (tray) => tray.querySelectorAll('[data-overlay-role]')
+  .filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => b.getAttribute('id')).sort();
+// The way a child moves a piece: a piece in a spot goes back to the tray first, which also picks it up, and
+// then it is placed. A piece already in the tray is picked up and placed.
+const carry = (tray, id, spot) => {
+  if (pieceBtn(tray, id).getAttribute('data-placed-spot')) pieceBtn(tray, id).click();
+  if (pieceBtn(tray, id).getAttribute('aria-pressed') !== 'true') pieceBtn(tray, id).click();
+  spotBtnOf(tray, spot).click();
+};
+
+test('#5120 PP1: with the base piece gone, Overlay asks for a base and the chosen compare piece keeps its role', () => {
+  const equal2 = map.questions.find((q) => q.questionId === 'story-equal-2');
+  const { doc } = makeDom();
+  const session = {};
+  const tray = buildMovableTray(buildHelp(equal2), doc, session);
+  const svgOf = () => tray.querySelector('.story-wedge-svg');
+
+  // The review's steps: C beside A and B, Base A and Compare B, Overlay.
+  carry(tray, 'slice-c', 'compare-mat');
+  tray.querySelector('#story-ov-base-slice-a').click();
+  tray.querySelector('#story-ov-cmp-slice-b').click();
+  tray.querySelector('#story-op-overlay').click();
+  assert.match(statusOf(tray), /^Piece B \(3 berries\) edges line up with Piece A \(3 berries\)\.$/);
+  // A goes back to the tray. Its role goes with it, and the picture of A and B goes too.
+  pieceBtn(tray, 'slice-a').click();
+  assert.deepEqual(pressedRoles(tray), ['story-ov-cmp-slice-b'], 'B is still the compare piece; no piece is the base');
+  assert.equal(svgOf(), null);
+  // Compare B again. The child is told the base is missing, and B is the compare piece.
+  tray.querySelector('#story-ov-cmp-slice-b').click();
+  assert.equal(statusOf(tray), `Compare piece set to Piece B (3 berries). ${NEEDS_BASE}`);
+  assert.deepEqual(pressedRoles(tray), ['story-ov-cmp-slice-b']);
+  const before = propsStateSnapshotKey(session.state);
+  const steps = session.state.history.length;
+  // Overlay asks. It makes no piece the base, changes no role, draws nothing and adds nothing to Undo.
+  assert.equal(tray.querySelector('#story-op-overlay').getAttribute('aria-disabled'), 'true');
+  tray.querySelector('#story-op-overlay').click();
+  assert.equal(statusOf(tray), NEEDS_BASE);
+  assert.deepEqual(pressedRoles(tray), ['story-ov-cmp-slice-b']);
+  assert.equal(propsStateSnapshotKey(session.state), before);
+  assert.equal(session.state.history.length, steps);
+  assert.equal(svgOf(), null);
+  assert.equal(doc.activeElement?.getAttribute?.('id'), 'story-op-overlay', 'focus stays on Overlay');
+  // The child picks the base. B is compared with it, in the direction that was chosen.
+  tray.querySelector('#story-ov-base-slice-c').click();
+  assert.equal(statusOf(tray), 'Base piece set to Piece C (4 berries).');
+  assert.deepEqual(pressedRoles(tray), ['story-ov-base-slice-c', 'story-ov-cmp-slice-b']);
+  assert.equal(tray.querySelector('#story-op-overlay').getAttribute('aria-disabled'), null);
+  tray.querySelector('#story-op-overlay').click();
+  assert.match(statusOf(tray), /^Piece B \(3 berries\) stops short of Piece C \(4 berries\)\.$/);
+  assert.deepEqual([svgOf().getAttribute('data-base-piece'), svgOf().getAttribute('data-overlay-piece')], ['slice-c', 'slice-b']);
+  assert.match(svgOf().getAttribute('aria-label'), /Piece B .* stops short of Piece C/);
+  // Undo takes the picture away and leaves both chosen roles.
+  tray.querySelector('#story-movable-undo').click();
+  assert.equal(svgOf(), null);
+  assert.deepEqual(pressedRoles(tray), ['story-ov-base-slice-c', 'story-ov-cmp-slice-b']);
+  // Undo again brings A back as it was: the base, with B compared.
+  tray.querySelector('#story-movable-undo').click();
+  assert.deepEqual(pressedRoles(tray), ['story-ov-base-slice-a', 'story-ov-cmp-slice-b']);
+  assert.deepEqual([svgOf().getAttribute('data-base-piece'), svgOf().getAttribute('data-overlay-piece')], ['slice-a', 'slice-b']);
+
+  // The other role. The compare piece leaves: the base stays the base, and Overlay compares another piece with it.
+  carry(tray, 'slice-d', 'compare-mat');
+  tray.querySelector('#story-ov-cmp-slice-c').click();
+  pieceBtn(tray, 'slice-c').click();
+  assert.deepEqual(pressedRoles(tray), ['story-ov-base-slice-a']);
+  tray.querySelector('#story-op-overlay').click();
+  assert.match(statusOf(tray), /^Piece D \(2 berries\) stops short of Piece A \(3 berries\)\.$/);
+  assert.deepEqual(pressedRoles(tray), ['story-ov-base-slice-a', 'story-ov-cmp-slice-d']);
+
+  // A piece placed while the base is missing never turns the compare piece into the base.
+  pieceBtn(tray, 'slice-a').click();
+  pieceBtn(tray, 'slice-b').click();
+  assert.deepEqual(pressedRoles(tray), ['story-ov-cmp-slice-d'], 'only D is on the mat, as the compare piece');
+  carry(tray, 'slice-c', 'compare-mat');
+  assert.deepEqual(pressedRoles(tray), ['story-ov-cmp-slice-c'], 'D is not made the base; the piece just placed is compared');
+  tray.querySelector('#story-op-overlay').click();
+  assert.equal(statusOf(tray), NEEDS_BASE);
+  // A piece on the mat with no role may still take the missing base.
+  carry(tray, 'slice-a', 'compare-mat');
+  assert.deepEqual(pressedRoles(tray), ['story-ov-base-slice-d', 'story-ov-cmp-slice-a']);
+
+  // Reset is the start again.
+  tray.querySelector('#story-movable-reset').click();
+  assert.deepEqual(pressedRoles(tray), ['story-ov-base-slice-a']);
+  assert.equal(svgOf(), null);
+  tray.querySelector('#story-op-overlay').click();
+  assert.match(statusOf(tray), /^Piece B \(3 berries\) edges line up with Piece A \(3 berries\)\.$/);
+
+  // The machine alone: a base that leaves the mat for another spot gives its role up too.
+  const model = deriveMovableModel(buildHelp(equal2));
+  const st = createPropsState(model);
+  applyPropsOp(st, model, { op: 'move', itemId: 'slice-c', to: 'compare-mat' });
+  assert.equal(overlayBaseOnMat(st, model)?.id, 'slice-a');
+  applyPropsOp(st, model, { op: 'move', itemId: 'slice-a', to: 'side-pile' });
+  assert.equal(overlayBaseOnMat(st, model), null);
+  assert.deepEqual([st.overlayBaseId, st.overlayCompareId], [null, 'slice-c']);
+  const asked = applyPropsOp(st, model, { op: 'compare-overlay' });
+  assert.deepEqual([asked.ok, asked.reason, asked.message], [false, 'needs-base', NEEDS_BASE]);
+  assert.deepEqual([st.overlayBaseId, st.overlayCompareId, st.overlays.length], [null, 'slice-c', 0]);
+});
+
+test('#5120 PP1: in every state a child can reach on the two pie scenes, no piece changes role unless the child acts on it', () => {
+  const sizeOf = { 'slice-a': 3, 'slice-b': 3, 'slice-c': 4, 'slice-d': 2 };
+  for (const qid of ['story-equal-1', 'story-equal-2']) {
+    const q = map.questions.find((x) => x.questionId === qid);
+    const help = buildHelp(q);
+    const model = deriveMovableModel(help);
+    const ids = model.pieces.map((piece) => piece.id);
+    const DEPTH = Number(process.env.OVERLAY_DEPTH ?? 1);
+    // A state here is where the pieces are, the roles, and the last comparisons made (DEPTH of them). Undo is left out of
+    // the walk (it only goes back to a state already walked) and so is the piece picked up from the tray.
+    const trimmed = (st) => { const c = clonePropsState(st); c.overlays = c.overlays.slice(-DEPTH); c.selectedPieceId = null; c.history = []; return c; };
+    const start = trimmed(createPropsState(model));
+    const seen = new Set([propsStateSnapshotKey(start)]);
+    const queue = [start];
+    let moves = 0; let refusals = 0; let comparisons = 0; let askedForBase = 0;
+    while (queue.length > 0) {
+      const from = queue.shift();
+      // What can be pressed in this state.
+      const { doc } = makeDom();
+      const probe = buildMovableTray(help, doc, { state: trimmed(from) });
+      const actions = [];
+      for (const b of probe.querySelectorAll('.story-token')) {
+        const id = b.getAttribute('data-piece-id');
+        if (b.getAttribute('data-placed-spot')) actions.push({ kind: 'back', id });
+        else for (const s of model.spots) actions.push({ kind: 'place', id, spot: s.id });
+      }
+      for (const b of probe.querySelectorAll('[data-overlay-role]')) actions.push({ kind: b.getAttribute('data-overlay-role'), id: b.getAttribute('data-wedge-id') });
+      actions.push({ kind: 'overlay' });
+      for (const action of actions) {
+        const dom = makeDom();
+        const session = { state: trimmed(from) };
+        const tray = buildMovableTray(help, dom.doc, session);
+        const st = session.state;
+        const was = { key: propsStateSnapshotKey(st), base: st.overlayBaseId, compare: st.overlayCompareId, baseOnMat: overlayBaseOnMat(st, model)?.id ?? null, pressed: pressedRoles(tray), steps: st.history.length };
+        const overlayOff = tray.querySelector('#story-op-overlay').getAttribute('aria-disabled') === 'true';
+        if (action.kind === 'back') pieceBtn(tray, action.id).click();
+        else if (action.kind === 'place') { pieceBtn(tray, action.id).click(); spotBtnOf(tray, action.spot).click(); }
+        else if (action.kind === 'base') tray.querySelector(`#story-ov-base-${action.id}`).click();
+        else if (action.kind === 'compare') tray.querySelector(`#story-ov-cmp-${action.id}`).click();
+        else tray.querySelector('#story-op-overlay').click();
+        moves += 1;
+        st.selectedPieceId = null;
+        const where = `${qid} ${JSON.stringify(action)} from ${was.key}`;
+        const mat = model.spots.find((s) => s.role === 'overlay-stack').id;
+        const onMat = (id) => st.spotOf.get(id) === mat;
+        // 1. A role is held only by a piece on the mat, and never both roles by one piece.
+        if (st.overlayBaseId) assert(onMat(st.overlayBaseId), `base off the mat: ${where}`);
+        if (st.overlayCompareId) assert(onMat(st.overlayCompareId), `compare off the mat: ${where}`);
+        assert(!st.overlayBaseId || st.overlayBaseId !== st.overlayCompareId, `one piece in both roles: ${where}`);
+        // 2. What is shown as pressed is the state.
+        assert.deepEqual(pressedRoles(tray), [st.overlayBaseId && `story-ov-base-${st.overlayBaseId}`, st.overlayCompareId && `story-ov-cmp-${st.overlayCompareId}`].filter(Boolean).sort(), `pressed controls differ from the roles: ${where}`);
+        // 3. A piece goes from one role to the other only by its own button.
+        for (const id of ids) {
+          if (was.compare === id && st.overlayBaseId === id) assert(action.kind === 'base' && action.id === id, `compare piece made the base: ${where}`);
+          if (was.base === id && st.overlayCompareId === id) assert.fail(`base piece made the compare piece: ${where}`);
+          // A piece that is not acted on gains the base only when it held no role and the base was missing.
+          if (st.overlayBaseId === id && was.base !== id && action.id !== id) assert(action.kind === 'place' && was.baseOnMat === null && was.compare !== id, `base handed to a piece not acted on: ${where}`);
+        }
+        if (action.kind === 'overlay') {
+          const said = statusOf(tray);
+          const svg = tray.querySelector('.story-wedge-svg');
+          if (propsStateSnapshotKey(st) === was.key && st.history.length === was.steps) {
+            // 4. A refusal changes nothing, was shown as not ready, and with no base on the mat it asks for one.
+            refusals += 1;
+            assert(overlayOff, `Overlay refused while shown as ready: ${where}`);
+            if (was.baseOnMat === null && ids.filter(onMat).length >= 2) { askedForBase += 1; assert.equal(said, NEEDS_BASE, where); }
+            assert.deepEqual(pressedRoles(tray), was.pressed, where);
+          } else {
+            // 5. A comparison keeps every role that was held, and shows and says exactly those two pieces.
+            comparisons += 1;
+            assert(!overlayOff, `Overlay worked while shown as not ready: ${where}`);
+            assert.equal(st.overlayBaseId, was.baseOnMat, `Overlay changed the base: ${where}`);
+            assert(was.baseOnMat, `Overlay chose a base itself: ${where}`);
+            if (was.compare) assert.equal(st.overlayCompareId, was.compare, `Overlay changed the compare piece: ${where}`);
+            assert.deepEqual([svg.getAttribute('data-base-piece'), svg.getAttribute('data-overlay-piece')], [st.overlayBaseId, st.overlayCompareId], where);
+            const b = st.tokens.get(st.overlayBaseId); const o = st.tokens.get(st.overlayCompareId);
+            const fit = sizeOf[o.id] > sizeOf[b.id] ? 'extends past' : sizeOf[o.id] < sizeOf[b.id] ? 'stops short of' : 'edges line up with';
+            assert.equal(said, `${o.label} ${fit} ${b.label}.`, where);
+          }
+        } else if (action.kind === 'base' || action.kind === 'compare') {
+          // 6. A role button changes roles only. It moves nothing and adds nothing to Undo.
+          assert.equal(st.history.length, was.steps, where);
+          assert.deepEqual([...st.spotOf], [...trimmed(from).spotOf], where);
+        }
+        const next = trimmed(st);
+        const key = propsStateSnapshotKey(next);
+        if (!seen.has(key)) { seen.add(key); queue.push(next); }
+      }
+    }
+    console.log(`${qid}: ${seen.size} states, ${moves} presses, ${comparisons} comparisons, ${refusals} Overlay refusals, ${askedForBase} of them asking for a base`);
+    assert(seen.size > 500 && comparisons > 100 && askedForBase > 10, 'the walk reached the states it is for');
+  }
+});
+
+test('#5120 PP2: a row longer than the scale goes on in a line below, at the same scale, with nothing cut off', () => {
+  // The layout alone.
+  const total = (line) => line.reduce((sum, seg) => sum + seg.units, 0);
+  const blue = [10, 10, 10, 10, 10, 1, 1, 1, 1, 1, 1, 1];
+  assert.deepEqual(layoutScaledRow([], 60), [[]]);
+  assert.deepEqual(layoutScaledRow(blue, 60).map(total), [57]);
+  assert.deepEqual(layoutScaledRow([...blue, 1, 1, 1], 60).map(total), [60], 'an exact fit is one full line, with no empty line after it');
+  assert.deepEqual(layoutScaledRow([...blue, 1, 1, 1, 1], 60).map(total), [60, 1], 'the first unit past the scale starts the next line');
+  const withTen = layoutScaledRow([...blue, 10], 60);
+  assert.deepEqual(withTen.map(total), [60, 7]);
+  assert.deepEqual([withTen[0].at(-1), withTen[1][0]], [{ index: 12, units: 3, part: 1, parts: 2 }, { index: 12, units: 7, part: 2, parts: 2 }], 'the ten that crosses the end is drawn in two parts');
+  assert.deepEqual(layoutScaledRow([...blue, 10, 10], 60).map(total), [60, 17]);
+  assert.deepEqual(layoutScaledRow([...blue, 10, 10, 10, 1, 1, 1, 1], 60).map(total), [60, 31], 'all 19 pieces on one bench');
+  assert.deepEqual(layoutScaledRow([130], 60).map(total), [60, 60, 10]);
+  // Any order of any of the 19 pieces: every unit is drawn once, and every line but the last is full.
+  let seed = 5120;
+  const rand = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+  for (let run = 0; run < 2000; run += 1) {
+    const pieces = [...blue, 10, 10, 10, 1, 1, 1, 1].filter(() => rand() < 0.7).sort(() => rand() - 0.5);
+    const lines = layoutScaledRow(pieces, 60);
+    const sum = pieces.reduce((a, b) => a + b, 0);
+    assert.equal(lines.map(total).reduce((a, b) => a + b, 0), sum);
+    assert.equal(lines.length, Math.max(1, Math.ceil(sum / 60)));
+    lines.forEach((line, i) => assert.equal(total(line), i < lines.length - 1 ? 60 : sum - 60 * (lines.length - 1)));
+    pieces.forEach((size, index) => assert.equal(lines.flat().filter((seg) => seg.index === index).reduce((a, seg) => a + seg.units, 0), size));
+  }
+
+  // The page. Each line is read as the units drawn on it: every piece spans that many of the 60 equal columns.
+  const more1a = map.questions.find((q) => q.questionId === 'story-more-1a');
+  const { doc } = makeDom();
+  const tray = buildMovableTray(buildHelp(more1a), doc);
+  const rows = () => Object.fromEntries(tray.querySelectorAll('.story-compare-row').map((row) => [row.getAttribute('data-compare-spot'),
+    row.querySelectorAll('.story-bar-track').map((track) => track.querySelectorAll('.story-unit-seg').reduce((sum, seg) => sum + Number(seg.getAttribute('data-seg-units')), 0))]));
+  const check = (blueLines, redLines, why) => {
+    assert.deepEqual(rows(), { 'bench-blue': blueLines, 'bench-red': redLines }, why);
+    for (const track of tray.querySelectorAll('.story-compare-row .story-bar-track')) {
+      const row = track.querySelector('.story-unit-row');
+      assert(row.classes.has('is-grid') && row.style.gridTemplateColumns === 'repeat(60, minmax(0, 1fr))', `${why}: 60 equal columns`);
+      let filled = 0;
+      for (const seg of track.querySelectorAll('.story-unit-seg')) {
+        assert.equal(seg.style.gridColumn, `span ${seg.getAttribute('data-seg-units')}`, why);
+        assert.equal(seg.style.width, undefined, `${why}: no width of its own`);
+        filled += Number(seg.getAttribute('data-seg-units'));
+      }
+      assert(filled <= 60, `${why}: a line is filled past its end (${filled} units)`);
+      assert.equal(track.getAttribute('data-scale-max'), '60');
+      assert(track.classes.has('story-scale-ticks'), `${why}: every line carries the same ticks`);
+    }
+    // Every piece is still a button in a spot or the tray, and the rows print no number.
+    assert.equal(new Set(tray.querySelectorAll('.story-token').map((b) => b.getAttribute('data-piece-id'))).size, 19, why);
+    assert.equal(/\d/.test(tray.querySelector('.story-compare-rows').fullText()), false, why);
+    assert.equal(tray.querySelector('.story-compare-rows').querySelectorAll('.story-token').length, 0);
+  };
+  check([57], [34], 'the start');
+  // The review's step: line up, then Red ten-tray 1 to the Blue bench.
+  tray.querySelector('#story-op-align').click();
+  carry(tray, 'rt-1', 'bench-blue');
+  assert.equal(statusOf(tray), 'Placed Red ten-tray 1 in Blue bench (square).');
+  check([60, 7], [24], 'one red ten on the blue bench');
+  const lines = tray.querySelectorAll('.story-compare-row')[0].querySelectorAll('.story-bar-track');
+  assert.deepEqual(lines.map((t) => [t.getAttribute('data-line'), t.classes.has('is-continued')]), [['1', false], ['2', true]]);
+  assert.deepEqual(tray.querySelectorAll('.story-unit-seg').filter((seg) => seg.getAttribute('data-seg-piece') === 'rt-1').map((seg) => [seg.getAttribute('data-seg-units'), seg.getAttribute('data-seg-part')]), [['3', '1/2'], ['7', '2/2']]);
+  // A second ten.
+  carry(tray, 'rt-2', 'bench-blue');
+  check([60, 17], [14], 'two red tens on the blue bench');
+  // Undo goes back a step at a time: each carry is two steps, back to the tray and into the spot.
+  tray.querySelector('#story-movable-undo').click();
+  tray.querySelector('#story-movable-undo').click();
+  check([60, 7], [24], 'after undoing the second ten');
+  tray.querySelector('#story-movable-undo').click();
+  tray.querySelector('#story-movable-undo').click();
+  check([57], [34], 'after undoing the first ten');
+  // The exact fit and the first unit past it.
+  for (const id of ['rg-1', 'rg-2', 'rg-3']) carry(tray, id, 'bench-blue');
+  check([60], [31], 'exactly 60 units on the blue bench');
+  assert.equal(tray.querySelectorAll('.story-compare-row')[0].querySelector('.story-bar-lines').getAttribute('data-line-count'), '1');
+  carry(tray, 'rg-4', 'bench-blue');
+  check([60, 1], [30], 'the first unit past the scale');
+  // The other way: blue pieces to the red bench, until red is the long row.
+  tray.querySelector('#story-movable-reset').click();
+  check([57], [34], 'after Reset');
+  assert.equal(tray.querySelector('.story-compare-rows').classes.has('is-aligned'), false);
+  carry(tray, 'bt-1', 'bench-red');
+  check([47], [44], 'one blue ten on the red bench');
+  carry(tray, 'bt-2', 'bench-red');
+  carry(tray, 'bt-3', 'bench-red');
+  check([27], [60, 4], 'three blue tens on the red bench');
+  // Everything on one bench.
+  for (const id of more1a.movableItems.map((item) => item.id).filter((id) => id.startsWith('r'))) carry(tray, id, 'bench-blue');
+  for (const id of ['bt-1', 'bt-2', 'bt-3']) carry(tray, id, 'bench-blue');
+  check([60, 31], [0], 'all 19 pieces on the blue bench');
+  tray.querySelector('#story-movable-reset').click();
+  check([57], [34], 'after the last Reset');
+
+  const css = fs.readFileSync(path.join(REPO_ROOT, 'site/css/story-player.css'), 'utf8');
+  assert.match(css, /\.story-bar-lines\s*\{[^}]*flex-direction:\s*column/s);
+  assert.match(css, /\.story-unit-row\.is-grid\s*\{[^}]*display:\s*grid/s);
+  assert.match(css, /\.story-unit-row\.is-grid \.story-unit-seg\s*\{[^}]*min-width:\s*0/s);
+
+  // Sizes that are not whole numbers keep a share of the width, on lines that still end at the scale.
+  const halves = { ...more1a, movableItems: more1a.movableItems.map((item) => (item.id === 'rg-1' ? { ...item, value: 2.5 } : item)) };
+  const odd = buildMovableTray(buildHelp(halves), makeDom().doc);
+  assert.deepEqual(odd.querySelectorAll('.story-compare-row').map((row) => [row.getAttribute('data-compare-spot'), row.querySelector('.story-unit-row').classes.has('is-grid')]),
+    [['bench-blue', true], ['bench-red', false]], 'only the row that holds the odd size leaves the grid');
+  assert.equal(odd.querySelectorAll('.story-unit-seg').find((seg) => seg.getAttribute('data-seg-piece') === 'rg-1').style.width, `${((2.5 / 60) * 100).toFixed(4)}%`);
 });

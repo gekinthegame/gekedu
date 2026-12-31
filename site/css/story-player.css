@@ -596,6 +596,19 @@ body.reduced-motion .ambient-critter {
   );
 }
 
+/* PP2: a row longer than the scale goes on in a line below it, from the same left edge and at the same width,
+   so a unit is the same size on every line of every row */
+.story-bar-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.story-bar-track.is-continued {
+  border-top-style: dashed;
+}
+
 .story-unit-row {
   display: flex;
   align-items: stretch;
@@ -609,6 +622,18 @@ body.reduced-motion .ambient-critter {
   height: 1.6rem;
   border-right: 1px solid var(--navy);
   flex: 0 0 auto;
+}
+
+/* PP2: whole units on a grid of equal columns (the count of columns is set with the row), so the pieces of a
+   line can never reach past the end of its track */
+.story-unit-row.is-grid {
+  display: grid;
+}
+
+.story-unit-row.is-grid .story-unit-seg {
+  display: block;
+  width: auto;
+  min-width: 0;
 }
 
 .story-unit-seg.is-ten {

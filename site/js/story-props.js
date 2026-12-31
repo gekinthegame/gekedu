@@ -433,6 +433,27 @@ function defaultSpotForTemplate(model, tpl) {
   return model.spots[0];
 }
 
+// The two roles on the compare mat, base and compare, belong to pieces that are on it. A piece that leaves
+// the mat gives its role up. Nothing takes the role over for it: the child picks again.
+function dropOverlayRoles(st, itemId) {
+  st.overlays = st.overlays.filter(([a, b]) => a !== itemId && b !== itemId);
+  if (st.overlayBaseId === itemId) st.overlayBaseId = null;
+  if (st.overlayCompareId === itemId) {
+    st.overlayCompareId = null;
+    st.overlayNeedsCompare = false;
+  }
+  if (st.lastMovedToOverlayId === itemId) st.lastMovedToOverlayId = null;
+}
+
+/** The wedge that holds the base role, if it is on the compare mat now. */
+export function overlayBaseOnMat(st, model) {
+  const mat = model.spots.find((s) => s.role === 'overlay-stack');
+  const tok = mat && st.overlayBaseId ? st.tokens.get(st.overlayBaseId) : null;
+  return tok && tok.shape === 'wedge' && st.spotOf.get(tok.id) === mat.id ? tok : null;
+}
+
+export const NEEDS_BASE = 'Pick a base piece first.';
+
 /** Apply one atomic action to `st` (mutates in place, pushing an Undo snapshot on success). */
 export function applyPropsOp(st, model, action) {
   const ops = new Set(model.operations ?? ['move']);
@@ -483,13 +504,7 @@ export function applyPropsOp(st, model, action) {
         st.coverSpotOf.delete(action.itemId);
       }
       st.covered.delete(action.itemId);
-      st.overlays = st.overlays.filter(([a, b]) => a !== action.itemId && b !== action.itemId);
-      if (st.overlayBaseId === action.itemId) st.overlayBaseId = null;
-      if (st.overlayCompareId === action.itemId) {
-        st.overlayCompareId = null;
-        st.overlayNeedsCompare = false;
-      }
-      if (st.lastMovedToOverlayId === action.itemId) st.lastMovedToOverlayId = null;
+      dropOverlayRoles(st, action.itemId);
       st.selectedPieceId = action.itemId;
       st.lastAction = `move ${tok.label}`;
       return { ok: true, message: `Returned ${tok.label} from ${spotMap.get(fromSpot)?.label ?? fromSpot}.`, focus: { type: 'piece', id: action.itemId } };
@@ -516,12 +531,16 @@ export function applyPropsOp(st, model, action) {
       st.coveredSpots.add(action.to);
     }
     st.spotOf.set(action.itemId, action.to);
-    st.overlays = st.overlays.filter(([a, b]) => a !== action.itemId && b !== action.itemId);
+    dropOverlayRoles(st, action.itemId);
     // PP1: Track last-placed wedge on compare mat so Overlay compares the piece the child just moved!
     if (spot.role === 'overlay-stack' && tok.shape === 'wedge') {
-      if (!st.overlayBaseId || st.spotOf.get(st.overlayBaseId) !== spot.id) {
-        const firstOther = spotTokensIn(st, spot.id).find((w) => w.shape === 'wedge' && w.id !== tok.id);
-        st.overlayBaseId = firstOther ? firstOther.id : tok.id;
+      if (!overlayBaseOnMat(st, model)) {
+        // No base is on the mat. It goes to a piece already there that holds no role, or to this piece when the
+        // mat was empty. The piece that holds the compare role is never made the base here: only its own Base
+        // button does that. If it is the only other piece, the base stays open and Overlay asks for one.
+        const others = spotTokensIn(st, spot.id).filter((w) => w.shape === 'wedge' && w.id !== tok.id);
+        const free = others.find((w) => w.id !== st.overlayCompareId);
+        st.overlayBaseId = free ? free.id : (others.length === 0 ? tok.id : null);
       }
       if (tok.id !== st.overlayBaseId) {
         st.lastMovedToOverlayId = tok.id;
@@ -653,7 +672,10 @@ export function applyPropsOp(st, model, action) {
     if (!baseTok || !overTok) {
       if (wedges.length < 2) return { ok: false, message: 'Move two pie pieces onto the compare mat to overlay them.' };
       const validOnMat = (id) => (id && wedges.find((w) => w.id === id)) || null;
-      baseTok = validOnMat(st.overlayBaseId) ?? wedges[0];
+      // PP1: Overlay never hands out the base. When the base piece has left the mat, it asks for one, and the
+      // piece chosen to compare keeps that role.
+      baseTok = validOnMat(st.overlayBaseId);
+      if (!baseTok) return { ok: false, reason: 'needs-base', message: NEEDS_BASE };
       // PP1: Never silently substitute lastMovedToOverlayId after an explicit Base selection cleared Compare.
       if (st.overlayNeedsCompare && !validOnMat(st.overlayCompareId)) {
         return { ok: false, message: 'Pick a different compare piece first.' };
@@ -731,6 +753,34 @@ export function applyPropsOp(st, model, action) {
 }
 
 // ---------- Accessible DOM renderer (CONTRACT.md §2.2, §5.2, #5075) ----------
+
+/**
+ * Lay the pieces of one row end to end on a scale that holds `scaleMax` units to a line. A row longer than
+ * the scale goes on in a line below, from the same left edge and with the same size of unit, so nothing is
+ * cut off and every line can be compared with every other. A piece that crosses the end of a line is drawn
+ * in two parts. Returns the lines, each a list of { index, units, part, parts }: `index` is the piece's place
+ * in `units`, `units` the length of this part. An empty row is one empty line.
+ */
+export function layoutScaledRow(units, scaleMax) {
+  const lines = [[]];
+  if (!isFiniteNum(scaleMax) || scaleMax <= 0) return lines;
+  let room = scaleMax;
+  units.forEach((size, index) => {
+    let left = isFiniteNum(size) && size > 0 ? size : 1;
+    const drawn = [];
+    while (left > 0) {
+      if (room <= 0) { lines.push([]); room = scaleMax; }
+      const take = Math.min(left, room);
+      const seg = { index, units: take, part: drawn.length + 1, parts: 1 };
+      lines[lines.length - 1].push(seg);
+      drawn.push(seg);
+      left -= take;
+      room -= take;
+    }
+    for (const seg of drawn) seg.parts = drawn.length;
+  });
+  return lines;
+}
 
 function setWidth(el, pct) {
   if (el?.style && isFiniteNum(pct)) {
@@ -948,7 +998,7 @@ export function buildMovableTray(help, doc = globalThis.document, session = null
             }
             state.overlayCompareId = w.id;
             state.overlayNeedsCompare = false;
-            announce(`Compare piece set to ${w.label}.`);
+            announce(overlayBaseOnMat(state, model) ? `Compare piece set to ${w.label}.` : `Compare piece set to ${w.label}. ${NEEDS_BASE}`);
             redraw({ type: 'custom', id: cId });
           },
         });
@@ -958,7 +1008,7 @@ export function buildMovableTray(help, doc = globalThis.document, session = null
         opNodes.push(cBtn);
       }
       opNodes.push(makeCtrl('story-op-overlay', 'Overlay on compare mat', {
-        ariaDisabled: !ready || Boolean(state.overlayNeedsCompare && !state.overlayCompareId),
+        ariaDisabled: !ready || !overlayBaseOnMat(state, model) || Boolean(state.overlayNeedsCompare && !state.overlayCompareId),
         onClick: () => {
           const r = applyPropsOp(state, model, { op: 'compare-overlay' });
           announce(r.message);
@@ -1139,21 +1189,39 @@ export function buildMovableTray(help, doc = globalThis.document, session = null
         rowLbl.setAttribute('class', 'story-compare-row-label');
         rowLbl.textContent = s.label;
         rowWrap.append(rowLbl);
-        const track = doc.createElement('div');
-        track.setAttribute('class', `story-bar-track${s.scaleMax === 60 ? ' story-scale-ticks' : ''}`);
-        track.setAttribute('data-scale-max', String(s.scaleMax));
-        const rowFill = doc.createElement('div');
-        rowFill.setAttribute('class', 'story-unit-row');
-        for (const t of holders) {
-          const seg = doc.createElement('span');
-          const u = isFiniteNum(t.value) && t.value > 0 ? t.value : 1;
-          seg.setAttribute('class', `story-unit-seg ${u >= 10 ? 'is-ten' : 'is-one'}`);
-          seg.setAttribute('aria-hidden', 'true');
-          setWidth(seg, (u / s.scaleMax) * 100);
-          rowFill.append(seg);
-        }
-        track.append(rowFill);
-        rowWrap.append(track);
+        // PP2: every piece on the bench is drawn. A row longer than the scale goes on in a line below, from the
+        // same left edge and at the same size of unit, in place of being cut off at the end of the track.
+        const sizes = holders.map((t) => (isFiniteNum(t.value) && t.value > 0 ? t.value : 1));
+        const lines = layoutScaledRow(sizes, s.scaleMax);
+        // Whole units sit on a grid of `scaleMax` equal columns, so a full line ends exactly at the track's end
+        // and a unit is exactly as wide on every line. Sizes that are not whole numbers keep a share of the width.
+        const onGrid = Number.isInteger(s.scaleMax) && sizes.every(Number.isInteger);
+        const stack = doc.createElement('div');
+        stack.setAttribute('class', 'story-bar-lines');
+        stack.setAttribute('data-line-count', String(lines.length));
+        lines.forEach((line, lineIndex) => {
+          const track = doc.createElement('div');
+          track.setAttribute('class', `story-bar-track${s.scaleMax === 60 ? ' story-scale-ticks' : ''}${lineIndex > 0 ? ' is-continued' : ''}`);
+          track.setAttribute('data-scale-max', String(s.scaleMax));
+          track.setAttribute('data-line', String(lineIndex + 1));
+          const rowFill = doc.createElement('div');
+          rowFill.setAttribute('class', `story-unit-row${onGrid ? ' is-grid' : ''}`);
+          if (onGrid && rowFill.style) rowFill.style.gridTemplateColumns = `repeat(${s.scaleMax}, minmax(0, 1fr))`;
+          for (const part of line) {
+            const seg = doc.createElement('span');
+            seg.setAttribute('class', `story-unit-seg ${sizes[part.index] >= 10 ? 'is-ten' : 'is-one'}${part.parts > 1 ? ' is-part' : ''}`);
+            seg.setAttribute('aria-hidden', 'true');
+            seg.setAttribute('data-seg-piece', holders[part.index].id);
+            seg.setAttribute('data-seg-units', String(part.units));
+            if (part.parts > 1) seg.setAttribute('data-seg-part', `${part.part}/${part.parts}`);
+            if (onGrid && seg.style) seg.style.gridColumn = `span ${part.units}`;
+            else setWidth(seg, (part.units / s.scaleMax) * 100);
+            rowFill.append(seg);
+          }
+          track.append(rowFill);
+          stack.append(track);
+        });
+        rowWrap.append(stack);
         compareRowNodes.push(rowWrap);
       } else if (moneyTokens.length > 0) {
         const track = doc.createElement('div');
