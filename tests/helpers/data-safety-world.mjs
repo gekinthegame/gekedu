@@ -174,7 +174,7 @@ export async function buildRichWorld({ stripe = null, includeBilling = false } =
   seedLibrary(db);
 
   const world = await seedPre0016Families(db, clock, envOpts);
-  assert.deepEqual(migrate(db, migDir).applied, ['0016_data_safety.sql', '0017_child_game_sittings.sql']);
+  assert.deepEqual(migrate(db, migDir).applied, ['0016_data_safety.sql', '0017_child_game_sittings.sql', '0018_stories.sql']);
   const reconciled = await reconcileDeletionManifest(dataDir, db);
   envOpts.deletionLedger = createDeletionLedger(dataDir, { expectedManifestId: reconciled.manifestId });
   const parentPreviewId = await seedPost0016Work(db, clock, world, envOpts);

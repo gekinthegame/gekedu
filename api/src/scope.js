@@ -22,6 +22,7 @@ export const LEARNING_TABLES = [
   'learning_session', 'attempt', 'mastery_day', 'mastery', 'review_schedule', 'activity_log', 'session_switch', 'session_switch_refused',
   'child_lesson', 'child_library_lesson', 'child_lesson_game', 'worksheet_try', 'worksheet_draft', 'record_entry',
   'child_game_sitting', 'child_game_start_key', 'child_game_item', 'child_game_hint', 'child_game_try', 'child_game_resume_pass',
+  'story_progress', 'story_scene_tries',
 ];
 /** Why a statement may run without a family. Each is used in exactly one place in app.js. */
 export const CROSS_FAMILY_REASONS = new Set([

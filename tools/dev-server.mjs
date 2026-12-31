@@ -29,10 +29,16 @@ import { backupBefore, pendingMigrations } from './lib/backup.mjs';
 import { loadAllowlist, checkPublishableFile } from './check-publishable.mjs';
 import { wifiFromEnvironment, openWifiLink } from './lib/wifi-listener.mjs';
 import { createAppGameServer } from './lib/game-server.mjs';
+import { localClipStore, takeInInstalled } from './lib/story-media-local.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const HOST = '127.0.0.1'; // loopback only: nothing on the network can reach this server
 const BOUND_SERVERS = [];
+// How long each part of this start took, for the ready line: a test that times out can then say where the time went.
+const startedAt = Date.now();
+const steps = {};
+let stepFrom = startedAt;
+const step = (name) => { const now = Date.now(); steps[name] = now - stepFrom; stepFrom = now; };
 
 function fail(message) {
   for (const s of BOUND_SERVERS) { try { s.close(); } catch { /* closing */ } }
@@ -164,6 +170,8 @@ try {
     STRIPE_SECRET_KEY: process.env.STRIPE_SECRET_KEY,
     STRIPE_WEBHOOK_SECRET: process.env.STRIPE_WEBHOOK_SECRET,
     STRIPE_PRICE: process.env.STRIPE_PRICE,
+    // The public half of the key that story recordings are signed with. Without it no new recording is taken in.
+    STORY_PACK_KEY: process.env.STORY_PACK_KEY,
     // Phase 2a's lesson has no theme yet, so the local server allows test packs unless told not to.
     ALLOW_TEST_PACKS: process.argv.includes('--no-test-packs') ? '0' : (process.env.ALLOW_TEST_PACKS ?? '1'),
   };
@@ -176,6 +184,7 @@ try {
   fail(err instanceof ConfigError ? err.message : String(err));
 }
 
+step('listenMs');
 const db = new LocalD1(path.join(dataDir, 'gek.sqlite'));
 /**
  * True if no other program has this database open. Leaving write-ahead mode needs the database to
@@ -244,6 +253,7 @@ try {
   fail(`${err.message}\n\n${parts.join(' ')} ${backupText(kept)}See docs/RESTORE.md.`);
 }
 
+step('migrateMs');
 // The operator is created with a one-time code shown in this terminal. While there is no operator, a
 // new code is made each time the server starts. It is valid for 15 minutes, works once, and only
 // its hash is stored. (Tests may fix it with OPERATOR_SETUP_CODE.)
@@ -465,6 +475,7 @@ const packFiles = existsSync(packDir)
   : [];
 const packImportProblems = await importLibraryDrafts(db, packFiles, Date.now());
 for (const problem of packImportProblems) console.error(`Lesson file not imported: ${problem}`);
+step('packsMs');
 // Lesson folders in the new format (docs/LESSON_FORMAT.md section 11) are checked here, by the
 // lesson checker, each time the server starts; the ones it accepts become library drafts. Only the
 // operator can release one, and nothing of them reaches a child.
@@ -484,6 +495,20 @@ try {
 } catch (err) {
   lessonImportProblems = [`the lesson checker could not be run, so no lesson folder was read and none can be released: ${err.message}`];
 }
+step('lessonsMs');
+// Story recordings (Lesson Format 2) are kept beside the database, in story-media/. The packs an
+// install step has listed in its inventory are taken in here as drafts, after the lessons they
+// were recorded for. Nothing is released by this, and this server writes nothing in that folder.
+// A problem stops one file, never the start: the operator is told, and the story shows its captions.
+const storyMedia = localClipStore(dataDir);
+let storyPackImportProblems;
+try {
+  storyPackImportProblems = await takeInInstalled(db, config, dataDir, Date.now());
+} catch (err) {
+  storyPackImportProblems = [{ file: 'story-media', problem: `the recordings could not be read, so none was taken in: ${err.message}` }];
+}
+for (const { file, problem } of storyPackImportProblems) console.error(`Story recording not taken in: ${file}: ${problem}`);
+step('storyPacksMs');
 // Game folders (docs/LESSON_FORMAT_L5.md section 3) are checked and stored in the same way. Nothing
 // of them is served yet, and no child can reach one. They too are an addition: without the bundle
 // checker the server starts and no game can be released.
@@ -499,6 +524,7 @@ try {
   gameImportProblems = [`the game folders could not be read, so none can be released: ${err.message}`];
 }
 for (const problem of gameImportProblems) console.error(`Game folder not imported: ${problem}`);
+step('gamesMs');
 // The marking rules for a child's worksheet answers are the lesson checker's own. They too are an
 // addition: without them the server starts, children can read their worksheets, and no answer is taken.
 let lessonMarking = null;
@@ -565,7 +591,7 @@ const apiFor = ({ allowed, origin, settings, testAddress, homeLink, localHome })
     // address so that it can act as several different callers.
     const clientAddress = (testAddress && controlFile && req.headers['x-test-address']) || req.socket.remoteAddress || 'unknown';
     const response = await handle(request, {
-      db, config: settings, clientAddress, now: testControl.now, packImportProblems, lessonImportProblems, lessonChecker, gameImportProblems, gameChecker, lessonMarking, lessonDealing, claimDraftPass, themeFiles: (id, ver) => gameApp.themeFiles(id, ver), stripeFetch, deletionLedger: createDeletionLedger(dataDir, { expectedManifestId: reconciledLedger?.manifestId ?? null }), localHome, homeLink, log: (m) => console.error(m),
+      db, config: settings, clientAddress, now: testControl.now, packImportProblems, lessonImportProblems, lessonChecker, storyMedia, storyPackImportProblems, gameImportProblems, gameChecker, lessonMarking, lessonDealing, claimDraftPass, themeFiles: (id, ver) => gameApp.themeFiles(id, ver), stripeFetch, deletionLedger: createDeletionLedger(dataDir, { expectedManifestId: reconciledLedger?.manifestId ?? null }), localHome, homeLink, log: (m) => console.error(m),
     });
     const out = {};
     response.headers.forEach((value, name) => { if (name !== 'set-cookie') out[name] = value; });
@@ -603,8 +629,9 @@ link?.serve(
   apiFor({ allowed: () => true, origin: link.origin, settings: wifiConfig, testAddress: false, localHome: false, homeLink: link.overLink }),
 );
 
-// Nothing about any family is printed here.
-console.log(`GEK_READY ${JSON.stringify({ siteOrigin, apiOrigin, gameOrigin, ...(link ? { wifiOrigin: link.origin } : {}), dataDir, operatorSetUp: operatorExists, migrationsApplied: migration.applied, backup: backupTaken ? { file: backupTaken.file, kept: backupTaken.kept } : null })}`);
+step('restMs');
+// Nothing about any family is printed here. The step times are of this start only.
+console.log(`GEK_READY ${JSON.stringify({ siteOrigin, apiOrigin, gameOrigin, ...(link ? { wifiOrigin: link.origin } : {}), dataDir, operatorSetUp: operatorExists, migrationsApplied: migration.applied, backup: backupTaken ? { file: backupTaken.file, kept: backupTaken.kept } : null, startMs: Date.now() - startedAt, steps })}`);
 console.log(`\nGEK Education (local development)\n  Site: ${siteOrigin}\n  API:  ${apiOrigin}\n  Game: ${gameOrigin}\n  Data: ${dataDir}`);
 if (link) console.log(`  Home Wi-Fi link (this home network only): ${link.origin}`);
 if (backupTaken) console.log(`  Backup taken before the upgrade: ${backupTaken.file}`);
