@@ -28,6 +28,7 @@ export function itemsOf(lesson) {
     for (const row of family.rows) {
       const identity = `${family.id}/${row.id}`;
       const item = { identity, type: family.type, prompt: fill(family.prompt, row.values), data: fillData(family.data, row.values), family: family.id };
+      if ('passageId' in family) item.passageId = family.passageId;
       if ('hint' in family) item.hint = fill(family.hint, row.values);
       items.set(identity, item);
     }

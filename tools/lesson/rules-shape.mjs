@@ -20,8 +20,13 @@ const idList = (v, min, max) => isList(v, min, max) && v.every((x) => typeof x =
 const idOk = (v) => typeof v === 'string' && ID.test(v);
 
 function lessonFields({ lesson }, bad) {
-  fields(bad, 'lesson.json', lesson, LESSON_FIELDS, ['habits', 'theme', 'themeExempt', 'video']);
-  if (lesson.format !== 1) bad('lesson.json: format must be 1');
+  if (lesson.format === 2 && 'stories' in lesson) {
+    fields(bad, 'lesson.json', lesson, [...LESSON_FIELDS, 'theme', 'stories'], ['habits', 'cartoon', 'accuracyReview']);
+    if ('cartoon' in lesson && lesson.cartoon !== null) bad('lesson.json: cartoon must be empty until Phase 3');
+  } else {
+    fields(bad, 'lesson.json', lesson, LESSON_FIELDS, ['habits', 'theme', 'themeExempt', 'video']);
+    if (lesson.format !== 1) bad('lesson.json: format must be 1 or 2 with stories');
+  }
   const id = typeof lesson.lessonId === 'string' ? LESSON_ID.exec(lesson.lessonId) : null;
   if (!whole(lesson.grade, 0, 5)) bad('lesson.json: grade must be 0 (kindergarten) to 5');
   if (!isText(lesson.subject, 30)) bad('lesson.json: subject is missing');
@@ -75,12 +80,14 @@ function teachingBlocks({ lesson }, bad) {
   if (!fields(bad, 'lesson.json teaching', lesson.teaching, TEACHING_SECTIONS)) return;
   for (const section of TEACHING_SECTIONS) {
     const list = lesson.teaching[section];
+    if (lesson.format === 2 && section === 'worked' && isList(list, 0, 0)) continue;
     if (!isList(list, 1, 40)) { bad(`teaching section "${section}": must list 1 to 40 teaching blocks`); continue; }
     for (const [i, block] of list.entries()) {
       const where = `teaching block ${isObject(block) && idOk(block.id) ? block.id : `${i + 1} of "${section}"`}`;
-      const own = BLOCK_FIELDS[block?.kind];
-      if (!own) { bad(`${where}: kind must be text, list, step or vocabulary`); continue; }
-      fields(bad, where, block, ['id', 'kind', ...own], ['figure']);
+      const own = lesson.format === 2 && block?.kind === 'passage' ? ['text']
+        : typeof block?.kind === 'string' && Object.hasOwn(BLOCK_FIELDS, block.kind) && BLOCK_FIELDS[block.kind];
+      if (!own) { bad(`${where}: kind must be text, list, step or vocabulary${lesson.format === 2 ? ' or passage' : ''}`); continue; }
+      fields(bad, where, block, ['id', 'kind', ...own], lesson.format === 2 ? ['figure', 'covers', 'examples'] : ['figure']);
       if (!idOk(block.id)) bad(`${where}: id must be lower-case letters, digits and dashes`);
       for (const name of own.filter((n) => n !== 'items')) if (!isText(block[name], 800)) bad(`${where}: ${name} is missing`);
       if (block.kind === 'list' && !(isList(block.items, 1, 12) && block.items.every((t) => isText(t, 400)))) bad(`${where}: items must list 1 to 12 texts`);
@@ -105,7 +112,7 @@ function questionFields({ lesson }, bad) {
   if (!isList(lesson.questions, 0, 300)) { bad('lesson.json: questions must be a list of at most 300 questions'); return; }
   for (const [i, q] of lesson.questions.entries()) {
     const where = `question ${isObject(q) && idOk(q.id) ? q.id : i + 1}`;
-    const ok = typedProblems(bad, where, q, { required: [], optional: ['figure'] }, (item) => [item.data]);
+    const ok = typedProblems(bad, where, q, { required: [], optional: lesson.format === 2 ? ['figure', 'passageId', 'optionPictures'] : ['figure'] }, (item) => [item.data]);
     if (ok && 'figure' in q && !isObject(q.figure)) bad(`${where}: figure must be an object`);
   }
 }
@@ -131,7 +138,7 @@ function familyFields({ lesson }, bad) {
   for (const [i, family] of lesson.families.entries()) {
     const where = `family ${isObject(family) && idOk(family.id) ? family.id : i + 1}`;
     const shape = [];
-    const shaped = typedProblems((m) => shape.push(m), where, family, { required: ['rows'], optional: [] }, () => []);
+    const shaped = typedProblems((m) => shape.push(m), where, family, { required: ['rows'], optional: lesson.format === 2 ? ['passageId'] : [] }, () => []);
     shape.forEach(bad);
     if (!shaped || shape.length > 0 || !rowProblems(bad, where, family)) continue;
     for (const row of family.rows) {
@@ -222,7 +229,7 @@ function printFields({ lesson }, bad) {
 
 function keyFields({ lesson, key }, bad) {
   fields(bad, 'key.json', key, ['format', 'lessonId', 'version', 'entries']);
-  if (key.format !== 1) bad('key.json: format must be 1');
+  if ((lesson.format !== 2 || 'stories' in lesson) && key.format !== lesson.format) bad('key.json: format must match lesson.json');
   if (key.lessonId !== lesson.lessonId || key.version !== lesson.version) bad('key.json: lessonId and version must be the same as the lesson\'s');
   if (!isObject(key.entries)) bad('key.json: entries must be an object with one entry for each question');
 }

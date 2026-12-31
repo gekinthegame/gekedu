@@ -2,16 +2,12 @@
 // Checks one lesson version's folder against the lesson format (docs/LESSON_FORMAT_SPEC.md). Read-only.
 //
 //   node tools/lesson-check.mjs <lesson folder> [--bundle <game bundle folder>]
-import path from 'node:path';
+import { lessonArguments } from './lesson/cli.mjs';
 import { checkLesson } from './lesson/check.mjs';
 import { summaryOf } from './lesson/sheet.mjs';
 
-const args = process.argv.slice(2);
-const at = args.indexOf('--bundle');
-const bundle = at >= 0 ? args.splice(at, 2)[1] : null;
-if (args.length !== 1 || (at >= 0 && !bundle)) { console.error('Use: node tools/lesson-check.mjs <lesson folder> [--bundle <game bundle folder>]'); process.exit(2); }
-
-const read = checkLesson(path.resolve(args[0]), bundle ? { bundle: path.resolve(bundle) } : {});
+const { dir, options } = lessonArguments();
+const read = checkLesson(dir, options);
 if (read.problems.length > 0) {
   for (const { rule, message } of read.problems) console.error(`PROBLEM [${rule}]: ${message}`);
   console.error(`\n${read.problems.length} problem(s). This folder is not a valid lesson version.`);

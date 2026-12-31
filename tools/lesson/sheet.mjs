@@ -1,6 +1,7 @@
 // The reading sheet (docs/LESSON_FORMAT.md F10): everything a child could meet in one lesson
 // version, with its answer rule and where it is used, for a person to read. It lists; it does not
 // judge. Whether the questions make sense and teach is decided by the people who read it.
+import { words } from './story-text.mjs';
 import { TYPES } from './marking.mjs';
 import { sittingsOf, reachable, asked } from './draws.mjs';
 import { QUESTION_SECTIONS, TEACHING_SECTIONS } from './rules-shape.mjs';
@@ -19,6 +20,9 @@ export function usesOf(lesson) {
   for (const sitting of sittingsOf(lesson)) {
     for (const draw of sitting.draws) for (const identity of draw.named ?? []) add(identity, `${sitting.kind} ${sitting.name} (by name)`);
   }
+  for (const story of lesson.stories ?? []) for (const scene of story.scenes) {
+    if (scene.action.kind === 'question') add(scene.action.questionId, `story ${story.id} / ${scene.id} (practice only)`);
+  }
   return uses;
 }
 
@@ -30,6 +34,11 @@ export function summaryOf({ lesson, items }) {
   for (const sitting of sittingsOf(lesson)) {
     const reach = [...reachable(lesson, sitting)];
     lines.push(`${sitting.kind} ${sitting.name}: asks ${asked(sitting)} of ${reach.length} (${tally(count(reach.map(typeOf)))})`);
+  }
+  for (const story of lesson.stories ?? []) {
+    const counts = story.scenes.map(s => words(s.narration.text));
+    const combined = story.scenes.map((s, i) => counts[i] + (s.miss ? words(s.miss.narration.text) : 0));
+    lines.push(`story ${story.id}: ${counts.reduce((a, b) => a + b, 0)}/250 main words. Per scene [${counts.join(', ')}], with hint [${combined.join(', ')}].`);
   }
   return lines;
 }
@@ -68,10 +77,41 @@ function answerLines(item, entry) {
   return lines;
 }
 
+function storyLines({ lesson, items, key, audio }) {
+  const lines = ['', 'STORIES · PARENT REVIEW ONLY', 'Practice stays on the question until right. Replay and direct test-out stay available.'];
+  for (const story of lesson.stories) {
+    lines.push('', `${story.title} [${story.id}]  Skill: ${story.skill}  Final idea: ${story.namedIdea}`);
+    if (story.grownupTip) lines.push(`  Grown-up tip: ${story.grownupTip}`);
+    for (const scene of story.scenes) {
+      lines.push(`  ${scene.id} · ${scene.action.kind} ${scene.action.label ?? scene.action.questionId}`);
+      for (const part of [scene, scene.miss].filter(Boolean)) {
+        const n = part.narration;
+        lines.push(`    ${n.clip} [${n.speaker}] ${n.text}`, `    Picture: ${JSON.stringify(part.art)}`);
+        if (n.spoken) lines.push(`    Spoken: ${n.spoken}`);
+      }
+      if (scene.miss) {
+        const q = items.get(scene.action.questionId);
+        const m = scene.miss;
+        lines.push(`    ${q.prompt}`, ...answerLines(q, key.entries[q.id]).map(l => '    ' + l),
+          `    Miss 1: ${m.pictureAfterMiss}`, `    Miss 2: ${m.pictureThatStays} · ${m.labels?.join(', ') ?? 'retain existing labels'}`,
+          `    Miss 3 and later: ${m.childCanMove}`);
+      }
+    }
+    lines.push(story.calmLine ? `  Third miss only [${story.calmLine.clip}]: ${story.calmLine.text}` : '  Third miss unlocks pieces silently.');
+  }
+  for (const { manifest: m, sha256 } of audio.packs) {
+    lines.push(`  ${m.storyId} · Kokoro ${m.kokoroVersion ?? 'pending'} · default ${m.defaultVoice} · manifest ${sha256}`);
+    for (const v of m.voices) lines.push(`    ${v.displayName} (${v.voiceId}) · revision ${v.revision ?? 'pending'} · speed ${v.speed ?? 'pending'} · ${v.listenedBy ?? 'unheard'} ${v.listenedOn ?? ''}`);
+  }
+  return lines;
+}
+
 function questionLines(item, entry, uses) {
   const lines = [`${item.identity}   [${item.type}]${item.family ? `   row of family ${item.family}` : ''}`, `  prompt: ${item.prompt}`];
   if ('hint' in item) lines.push(`  hint: ${item.hint}`);
   if (Object.keys(item.data).length > 0) lines.push(`  data: ${JSON.stringify(item.data)}`);
+  if (item.passageId) lines.push(`  Independent reading only: ${item.passageId}`);
+  if (item.optionPictures) lines.push(`  Option pictures in order: ${item.optionPictures.join(', ')}`);
   if (item.figure) lines.push(`  figure: ${JSON.stringify(item.figure)}`);
   lines.push(...answerLines(item, entry).map((l) => `  ${l}`), `  used in: ${(uses.get(item.identity) ?? ['nowhere']).join('; ')}`);
   return lines;
@@ -97,6 +137,14 @@ export function readingSheet(read, standard) {
     '', 'TEACHING BLOCKS',
   ];
   for (const section of TEACHING_SECTIONS) for (const b of lesson.teaching[section]) out.push(`  ${section} / ${b.id} [${b.kind}]: ${b.text ?? b.items?.join(' | ') ?? `${b.term}: ${b.meaning}`}${b.figure ? `   figure: ${JSON.stringify(b.figure)}` : ''}`);
+  if (lesson.format === 2) {
+    for (const b of Object.values(lesson.teaching).flat()) {
+      if (b.kind === 'passage') out.push(`  Silent passage: ${b.id}`);
+      if (b.covers) out.push(`  ${b.id} covers ${b.covers.join(', ')}`);
+      if (b.examples) out.push(`  ${b.id} examples: ${JSON.stringify(b.examples)}`);
+    }
+    out.push(...storyLines(read));
+  }
   out.push('', 'EVERY QUESTION A CHILD COULD MEET');
   for (const item of items.values()) out.push(...questionLines(item, key.entries[item.identity], uses), '');
   out.push('POOLS');
