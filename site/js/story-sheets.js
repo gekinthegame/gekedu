@@ -437,17 +437,24 @@ export function buildSheetsBlock({ art = null, helpArt = null, marks = null, mod
   /** The pieces in one spot, in the tray's order, as that state (or a step of its history) has them. */
   const holdersOf = (state, spotId) => (state.order ?? []).filter((id) => state.tokens?.has(id) && state.spotOf.get(id) === spotId);
   const lastOf = (list) => (list.length > 0 ? list[list.length - 1].spot.id : null);
-  /**
-   * Of the spots that differ between two tellings of the tray, the one to show: the last that took
-   * a piece in, so a piece moved from one spot to another is found where it went; or, when none
-   * did (a piece went back to the tray), the last that changed.
-   */
-  const lastMoved = (before, now) => {
-    const changed = plan.filter((entry) => before(entry.spot.id) !== now.get(entry.spot.id));
+  /** What each spot of the plan holds, as one state of the tray (or one step of its history) has it. */
+  const tellingOf = (state) => new Map(plan.map((entry) => [entry.spot.id, holdersOf(state, entry.spot.id).join(' ')]));
+  /** The spots that differ between two tellings of the tray, and those of them that took a piece in. */
+  const movedBetween = (before, now) => {
+    const changed = plan.filter((entry) => before.get(entry.spot.id) !== now.get(entry.spot.id));
     const gained = changed.filter((entry) => {
-      const had = new Set(before(entry.spot.id).split(' '));
+      const had = new Set(before.get(entry.spot.id).split(' '));
       return now.get(entry.spot.id).split(' ').some((id) => id !== '' && !had.has(id));
     });
+    return { changed, gained };
+  };
+  /**
+   * Of the spots that differ between two tellings, the one to show: the last that took a piece in,
+   * so a piece moved from one spot to another is found where it went; or, when none did (a piece
+   * went back to the tray), the last that changed.
+   */
+  const lastMoved = (before, now) => {
+    const { changed, gained } = movedBetween(before, now);
     return lastOf(gained) ?? lastOf(changed);
   };
   let held = null;
@@ -465,15 +472,24 @@ export function buildSheetsBlock({ art = null, helpArt = null, marks = null, mod
       });
     }
     if (held) {
-      const was = held;
-      lastChanged = lastMoved((spotId) => was.get(spotId), now) ?? lastChanged;
+      // On the block that is on screen the visit follows the move just made, a piece taken back
+      // included: the child sees the place it left.
+      lastChanged = lastMoved(held, now) ?? lastChanged;
     } else {
       // The sheets were drawn again over a tray already in use (a further wrong answer in the same
-      // scene). The tray's own Undo history says which spot the last move changed; with no history,
-      // a spot that holds a piece is the one to show.
-      const before = Array.isArray(state.history) ? state.history[state.history.length - 1] : null;
-      lastChanged = (before?.spotOf ? lastMoved((spotId) => holdersOf(before, spotId).join(' '), now) : null)
-        ?? lastOf(plan.filter((entry) => now.get(entry.spot.id) !== ''));
+      // scene). Now the child is taken to a place that holds a piece whenever one does, never to
+      // an empty sheet while a piece stands on another. In order: the spot the last move changed,
+      // if it still holds a piece; the newest destination in the tray's own Undo history that
+      // still holds one; any spot that holds one. Only with nothing down at all is an empty place
+      // shown: the one the last move emptied.
+      const steps = [...(Array.isArray(state.history) ? state.history.filter((step) => step?.spotOf).map(tellingOf) : []), now];
+      const filled = (spotId) => spotId !== null && now.get(spotId) !== '';
+      const last = steps.length > 1 ? lastMoved(steps[steps.length - 2], now) : null;
+      let shown = filled(last) ? last : null;
+      for (let at = steps.length - 1; at > 0 && shown === null; at -= 1) {
+        shown = lastOf(movedBetween(steps[at - 1], steps[at]).gained.filter((entry) => filled(entry.spot.id)));
+      }
+      lastChanged = shown ?? lastOf(plan.filter((entry) => filled(entry.spot.id))) ?? last;
     }
     held = now;
   };

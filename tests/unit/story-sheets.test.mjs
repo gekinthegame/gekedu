@@ -655,10 +655,50 @@ test('sheets drawn again over a tray in use: the visit goes to the spot the last
   // Several pieces on several sheets: the one the last move put down.
   assert.deepEqual(visitAfterRedraw(stateWith(model, [['counter-1', 'moss-row'], ['note-a', 'map-head'], ['note-b', 'gloss-line']])), ['glossary', ['gloss-line/0'], 1]);
   assert.deepEqual(visitAfterRedraw(stateWith(model, [['note-b', 'gloss-line'], ['note-a', 'map-head'], ['counter-1', 'moss-row'], ['counter-2', 'moss-row']])), ['graph', ['moss-row/0'], 1]);
-  // The last move took a piece back: its place, now empty, is what changed.
-  const back = stateWith(model, [['counter-1', 'moss-row'], ['note-b', 'gloss-line'], ['counter-3', 'map-whole']]);
-  applyPropsOp(back, model, { op: 'move', itemId: 'note-b', to: null });
-  assert.deepEqual(visitAfterRedraw(back), ['glossary', ['gloss-line/0'], 1]);
+  // The last move took a piece back (S4P-1, #5335). Drawn again, the visit never goes to the sheet that was emptied
+  // while a piece stands on another: it goes to the newest destination that still holds one.
+  const after = (moves, ...ops) => {
+    const state = stateWith(model, moves);
+    for (const op of ops) assert.equal(applyPropsOp(state, model, op).ok, true, JSON.stringify(op));
+    return state;
+  };
+  const takeBack = (itemId) => ({ op: 'move', itemId, to: null });
+  //   Both orders of two sheets, and either piece taken back: the one that is left.
+  assert.deepEqual(visitAfterRedraw(after([['counter-1', 'scale'], ['note-b', 'gloss-line']], takeBack('note-b'))), ['graph', ['scale/0'], 1]);
+  assert.deepEqual(visitAfterRedraw(after([['note-b', 'gloss-line'], ['counter-1', 'scale']], takeBack('counter-1'))), ['glossary', ['gloss-line/0'], 1]);
+  assert.deepEqual(visitAfterRedraw(after([['counter-1', 'scale'], ['note-b', 'gloss-line']], takeBack('counter-1'))), ['glossary', ['gloss-line/0'], 1]);
+  assert.deepEqual(visitAfterRedraw(after([['note-b', 'gloss-line'], ['counter-1', 'scale']], takeBack('note-b'))), ['graph', ['scale/0'], 1]);
+  //   Several left: the newest of their moves (the map), which is neither the first spot that holds a piece
+  //   in the tray's order (also the map's heading here, so a second case) nor the last (the graph).
+  assert.deepEqual(visitAfterRedraw(after([['counter-1', 'moss-row'], ['note-b', 'gloss-line'], ['counter-3', 'map-whole']], takeBack('note-b'))), ['map', ['map-whole/0'], 1]);
+  assert.deepEqual(visitAfterRedraw(after([['counter-1', 'scale'], ['note-a', 'map-head'], ['counter-3', 'map-caption'], ['note-b', 'gloss-line']], takeBack('note-b'))), ['map', ['map-caption/0'], 1]);
+  assert.deepEqual(visitAfterRedraw(after([['note-a', 'map-head'], ['counter-1', 'moss-row'], ['note-b', 'gloss-line'], ['counter-5', 'scale']], takeBack('counter-5'), takeBack('note-b'))), ['graph', ['moss-row/0'], 1]);
+  //   Two taken back, one after the other: still the one that is left, three moves back.
+  assert.deepEqual(visitAfterRedraw(after([['note-a', 'map-head'], ['note-b', 'gloss-line'], ['counter-5', 'scale']], takeBack('counter-5'), takeBack('note-b'))), ['map', ['map-head/0'], 1]);
+  //   One of two in a row taken back: the row still holds a piece, so it is the row, not an older move elsewhere.
+  assert.deepEqual(visitAfterRedraw(after([['note-a', 'map-head'], ['counter-1', 'moss-row'], ['counter-2', 'moss-row']], takeBack('counter-2'))), ['graph', ['moss-row/0'], 1]);
+  assert.deepEqual(visitAfterRedraw(after([['counter-1', 'moss-row'], ['counter-2', 'moss-row'], ['note-a', 'map-head']], takeBack('counter-2'))), ['graph', ['moss-row/0'], 1]);
+  //   A piece that was moved on and then taken back leaves two empty places behind it; neither is shown.
+  assert.deepEqual(visitAfterRedraw(after([['counter-1', 'scale'], ['note-b', 'gloss-line']], { op: 'move', itemId: 'note-b', to: 'map-head' }, takeBack('note-b'))), ['graph', ['scale/0'], 1]);
+  //   A place emptied and filled again by another piece counts as filled.
+  assert.deepEqual(visitAfterRedraw(after([['counter-1', 'scale'], ['counter-2', 'map-whole']], takeBack('counter-1'), { op: 'move', itemId: 'counter-3', to: 'scale' }, takeBack('counter-2'))), ['graph', ['scale/0'], 1]);
+  //   Nothing left at all: the place the last move emptied, as on the block that was on screen.
+  assert.deepEqual(visitAfterRedraw(after([['note-b', 'gloss-line']], takeBack('note-b'))), ['glossary', ['gloss-line/0'], 1]);
+  assert.deepEqual(visitAfterRedraw(after([['counter-5', 'scale'], ['note-b', 'gloss-line']], takeBack('note-b'), takeBack('counter-5'))), ['graph', ['scale/0'], 1]);
+  //   Undo of taking a piece back puts it down again: that is the last move standing.
+  assert.deepEqual(visitAfterRedraw(after([['counter-1', 'scale'], ['note-b', 'gloss-line']], takeBack('note-b'), { op: 'undo' })), ['glossary', ['gloss-line/0'], 1]);
+  //   Undo of the move that followed taking a piece back: the taking back is the last move again.
+  assert.deepEqual(visitAfterRedraw(after([['counter-1', 'scale'], ['note-b', 'gloss-line']], takeBack('note-b'), { op: 'move', itemId: 'note-a', to: 'map-head' }, { op: 'undo' })), ['graph', ['scale/0'], 1]);
+  //   A step of the history that cannot be read is passed over, not trusted.
+  //   (Read as an empty tray, the last step would make every piece look newly put down, and the graph would win.)
+  const holed = after([['counter-1', 'scale'], ['note-b', 'gloss-line'], ['note-a', 'map-head']], takeBack('note-a'));
+  holed.history.push(null, { order: [] });
+  assert.deepEqual(visitAfterRedraw(holed), ['glossary', ['gloss-line/0'], 1]);
+  //   The history is read, never written.
+  const kept = after([['counter-1', 'scale'], ['note-b', 'gloss-line']], takeBack('note-b'));
+  const [steps, first] = [kept.history.length, kept.history[0]];
+  visitAfterRedraw(kept);
+  assert.deepEqual([kept.history.length, kept.history[0] === first, [...kept.spotOf].filter(([, spot]) => spot)], [steps, true, [['counter-1', 'scale']]]);
   // A piece moved from one spot to another: the visit goes where it went (the map), not where it came from (the graph,
   // whose place is later in the tray's order and is now empty).
   const moved = stateWith(model, [['note-b', 'gloss-line'], ['counter-5', 'scale']]);
@@ -700,6 +740,18 @@ test('sheets drawn again over a tray in use: the visit goes to the spot the last
   applyPropsOp(live, model, { op: 'move', itemId: 'counter-5', to: null });
   view.sync(live);
   assert.equal(visitLive(), 'map', 'taken back to the tray: the place it left');
+  // That holds on the live block even when the place is left empty and a piece stands on another sheet: the
+  // child has just seen the piece go, and asks at once. (Drawn again, the same tray leads to the piece that is left.)
+  assert.deepEqual([...live.spotOf].filter(([, spot]) => spot), [['note-b', 'gloss-line']]);
+  applyPropsOp(live, model, { op: 'move', itemId: 'counter-4', to: 'scale' });
+  view.sync(live);
+  applyPropsOp(live, model, { op: 'move', itemId: 'counter-4', to: null });
+  view.sync(live);
+  assert.equal(visitLive(), 'graph', 'the empty place on the graph, though the glossary holds the only piece');
+  const again = draw({ marks: clone(MARKS), model });
+  again.view.sync(live);
+  again.view.visitButton(again.page.doc.createElement('div')).querySelector('button').click();
+  assert.equal(again.page.doc.activeElement.dataset.sheet, 'glossary', 'drawn again over the same tray: the sheet that holds the piece');
   // Two pieces put down between one telling and the next.
   applyPropsOp(live, model, { op: 'move', itemId: 'counter-1', to: 'moss-row' });
   applyPropsOp(live, model, { op: 'move', itemId: 'note-a', to: 'map-head' });
@@ -979,7 +1031,47 @@ test('the player: after a further wrong answer the visit goes to the sheet of th
   assert.equal(page.doc.activeElement.dataset.sheet, 'glossary');
   root().querySelector('.story-sheet-return').click();
   assert.equal(page.doc.activeElement.dataset.pieceId, 'note-b', 'and the way back leads to the piece that moved');
-  assert.equal(sent.length, from[0], 'none of this sends anything');
+  // S4P-1 (#5335): a piece goes back to the tray, then a further wrong answer. The visit goes to a sheet that still
+  // holds a piece, never to the one just emptied: in both orders, with either piece taken back, and through Undo.
+  const takeBack = (piece) => root().querySelector(`.story-movable button[data-piece-id="${piece}"][data-placed-spot]`).click();
+  const visitNow = () => {
+    root().querySelector('#sheets-visit').click();
+    const seen = [page.doc.activeElement.dataset.sheet, page.doc.scrolls[page.doc.scrolls.length - 1].el.dataset.pieceId ?? null];
+    root().querySelector('.story-sheet-return').click();
+    return seen;
+  };
+  for (const [moves, back, sheet, left] of [
+    [[['counter-1', 'scale'], ['counter-2', 'gloss-line']], 'counter-2', 'graph', 'counter-1'],
+    [[['counter-1', 'gloss-line'], ['counter-2', 'scale']], 'counter-2', 'glossary', 'counter-1'],
+    [[['counter-1', 'scale'], ['counter-2', 'gloss-line']], 'counter-1', 'glossary', 'counter-2'],
+    [[['counter-1', 'gloss-line'], ['counter-2', 'scale']], 'counter-1', 'graph', 'counter-2'],
+  ]) {
+    root().querySelector('#story-movable-reset').click();
+    for (const [piece, spot] of moves) place(piece, spot);
+    takeBack(back);
+    // Asked at once, on the block that saw the piece go: the place it left.
+    assert.deepEqual(visitNow(), [sheet === 'graph' ? 'glossary' : 'graph', null], `${back} taken back, asked at once`);
+    await answer(73);
+    assert.deepEqual(Object.values(shownOnSheets(root())), [left]);
+    assert.deepEqual(visitNow(), [sheet, left], `${back} taken back, then a further wrong answer: the sheet that holds ${left}, at its filled place`);
+    // Undo on the new block puts the piece down again, and leads.
+    root().querySelector('#story-movable-undo').click();
+    assert.deepEqual(visitNow(), [sheet === 'graph' ? 'glossary' : 'graph', back], 'Undo puts the piece back where it was');
+  }
+  // Every piece taken back, then a further wrong answer: the place the last one left (nothing holds a piece).
+  root().querySelector('#story-movable-reset').click();
+  place('counter-1', 'scale');
+  place('counter-2', 'gloss-line');
+  takeBack('counter-1');
+  takeBack('counter-2');
+  await answer(73);
+  assert.deepEqual([shownOnSheets(root()), visitNow()], [{}, ['glossary', null]]);
+  // Reset, then a further wrong answer: the first sheet.
+  place('counter-1', 'scale');
+  root().querySelector('#story-movable-reset').click();
+  await answer(73);
+  assert.deepEqual(visitNow(), ['map', null]);
+  assert.deepEqual(sent.slice(from[0]).map((one) => one.op), Array(6).fill('answer'), 'none of this sends anything but the six answers');
 
   // The covered picture: no heading, so a plain spoken name, before help and when the focus is taken to it.
   await answer(83);

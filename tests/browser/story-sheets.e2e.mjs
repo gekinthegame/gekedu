@@ -726,6 +726,99 @@ try {
     await markersMatchTray('after the visits that followed the redraw');
   });
 
+  await step('a piece taken back, then a further wrong answer: the visit goes to a sheet that still holds a piece, never to the one just emptied', async () => {
+    // S4P-1 (#5335). At 320 x 568 with 32 px text the sheets are far apart: the wrong one leaves the only marker off the screen.
+    const from = fixture.requests.length;
+    /** Where the visit went: the sheet, the focus, and the place brought into view (is it filled, and on screen?). */
+    const visit = async (spot) => {
+      await page.eval("document.querySelector('#sheets-visit').focus()");
+      await key('Enter', 'Enter', 13, '\r');
+      const seen = await visitSeen(spot, 0);
+      const marks = await page.eval(`[...document.querySelectorAll('.story-mark.is-filled')].map((m) => { const b = m.getBoundingClientRect(); return { spot: m.dataset.markSpot, piece: m.dataset.pieceId, onScreen: b.top >= 0 && b.bottom <= innerHeight && b.left >= 0 && b.right <= innerWidth }; })`);
+      return { seen, marks };
+    };
+    const leave = async () => {
+      await key('Tab', 'Tab', 9);
+      assert.equal(await page.eval("document.activeElement.classList.contains('story-sheet-return')"), true, 'Tab reaches the way back');
+      await key('Enter', 'Enter', 13, '\r');
+      assert.equal(await page.eval("document.querySelectorAll('.story-sheet-return').length"), 0);
+    };
+    const sheetOf = Object.fromEntries(SPOTS_2.map((spot) => [spot.id, spot.mark.sheet]));
+    const CASES = [
+      // [the two moves, the piece taken back, the spot that still holds a piece]
+      [[['counter-1', 'scale'], ['counter-2', 'gloss-line']], 'counter-2', 'scale'],
+      [[['counter-1', 'gloss-line'], ['counter-2', 'scale']], 'counter-2', 'gloss-line'],
+      [[['counter-1', 'scale'], ['counter-2', 'gloss-line']], 'counter-1', 'gloss-line'],
+      [[['counter-1', 'gloss-line'], ['counter-2', 'scale']], 'counter-1', 'scale'],
+    ];
+    for (const [width, height, px] of [[320, 568, 32], [1040, 800, 16]]) {
+      await size(width, height); await textSize(px);
+      for (const [moves, back, left] of CASES) {
+        const label = `${width} x ${height}, ${px} px text, ${moves.map((m) => m.join(' on ')).join(', ')}, ${back} taken back`;
+        const emptied = moves.find(([piece]) => piece === back)[1];
+        await page.click('#story-movable-reset');
+        for (const [piece, spot] of moves) await place(piece, spot);
+        await putBack(back);
+        // Asked at once, the child is shown the place the piece left: they have just seen it go.
+        const atOnce = await visit(emptied);
+        assert.deepEqual([atOnce.seen.sheet, atOnce.seen.focus], [sheetOf[emptied], sheetOf[emptied]], `${label}: asked at once, the place it left`);
+        checkWayBack(atOnce.seen, `${label}, asked at once`);
+        await leave();
+        // After a further wrong answer the sheets are drawn again: now the sheet that holds the piece that is left.
+        await press(73);
+        assert.equal(await status(), 'Still here — your pieces stayed where you put them.');
+        await markersMatchTray(`${label}: after the wrong answer`);
+        const { seen, marks } = await visit(left);
+        assert.deepEqual([seen.sheet, seen.focus], [sheetOf[left], sheetOf[left]], `${label}: the focus is on the sheet that still holds a piece (before: ${sheetOf[emptied]}, which is empty)`);
+        assert.deepEqual(marks, [{ spot: left, piece: moves.find(([piece]) => piece !== back)[0], onScreen: true }], `${label}: the one marker there is, on screen`);
+        checkWayBack(seen, label);
+        if (width === 320 && back === 'counter-2') await page.shot(`10c-piece-taken-back-then-wrong-answer-${left}-320-text-32`);
+        await leave();
+        // Undo on the new block puts the piece down again, and the visit follows it.
+        await page.click('#story-movable-undo');
+        const undone = await visit(emptied);
+        assert.deepEqual([undone.seen.sheet, undone.marks.length, undone.marks.find((m) => m.spot === emptied)?.onScreen], [sheetOf[emptied], 2, true], `${label}: after Undo, the piece that came back`);
+        await leave();
+      }
+    }
+    await size(320, 568); await textSize(32);
+    // Three pieces on three sheets, the newest taken back: the newest that is left (the glossary), not the last spot in the tray's order (the graph).
+    await page.click('#story-movable-reset');
+    for (const [piece, spot] of [['counter-1', 'scale'], ['note-b', 'gloss-line'], ['note-a', 'map-head']]) await place(piece, spot);
+    await putBack('note-a');
+    await press(73);
+    let got = await visit('gloss-line');
+    assert.deepEqual([got.seen.sheet, got.seen.focus, got.marks.filter((m) => m.onScreen).map((m) => m.spot)], ['glossary', 'glossary', ['gloss-line']], 'several left: the newest destination that still holds a piece');
+    await leave();
+    // One of two in a row taken back: the row still holds a piece, and is shown (not the map, where a later piece went).
+    await page.click('#story-movable-reset');
+    for (const [piece, spot] of [['counter-1', 'moss-row'], ['counter-2', 'moss-row'], ['note-a', 'map-head']]) await place(piece, spot);
+    await putBack('counter-2');
+    await press(73);
+    got = await visit('moss-row');
+    assert.deepEqual([got.seen.sheet, got.marks.find((m) => m.spot === 'moss-row')?.onScreen], ['graph', true], 'a row that still holds a piece is shown');
+    await leave();
+    // Every piece taken back: nothing holds a piece, so the place the last one left.
+    await page.click('#story-movable-reset');
+    for (const [piece, spot] of [['counter-1', 'scale'], ['counter-2', 'gloss-line']]) await place(piece, spot);
+    await putBack('counter-1'); await putBack('counter-2');
+    await press(73);
+    got = await visit('gloss-line');
+    assert.deepEqual([got.seen.sheet, got.seen.focus, got.marks], ['glossary', 'glossary', []], 'nothing left: the place the last piece left');
+    checkWayBack(got.seen, 'nothing left');
+    await leave();
+    // Reset, then a further wrong answer: the first sheet, and the way back works from there.
+    await place('counter-1', 'scale');
+    await page.click('#story-movable-reset');
+    await press(73);
+    got = await visit('map-head');
+    assert.deepEqual([got.seen.sheet, got.marks], ['map', []], 'after Reset: the first sheet');
+    await leave();
+    assert.deepEqual([...new Set(since(from, () => true).map((r) => r.path))], ['/bridge answer'], 'nothing is sent but the answers');
+    assert.equal(await level(), 3);
+    await textSize(0); await size(1040);
+  });
+
   await step('a picture that cannot be drawn: its words stand in, the other places work, and each point gets a row — fallback, movement not proved', async () => {
     fixture.blocked.add('trips.svg');
     await reopen('gears');
