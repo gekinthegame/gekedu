@@ -284,3 +284,109 @@ test('VP13 (#5242 hardened): rejects decimals, lowercase extras, compact "=" dup
     assert.ok(verifyScenePicturePack(dir).errors.some((e) => e.includes('VP13 trips-print alt/mode')));
   });
 });
+
+test('S1-1 (#5253): VP13 empty/blank/malformed pairs fail fast in both partner directions; rejects 4½, 4x, "For pine, 2.", and "Grass has only 1 block."', { timeout: 2000 }, () => {
+  // Direct classifier guards
+  for (const badPairs of [null, undefined, [], [['', 1]], [['  ', 2]], [['May']], [['May', NaN]], [['May', '6']]]) {
+    const r = classifyPairsInText('May, 6.', badPairs);
+    assert.equal(r.ok, false);
+    assert.equal(r.mode, 'invalid');
+  }
+  // Empty/malformed pairs on screen partner AND on print partner (must return normal VP13 error quickly)
+  for (const key of ['trips', 'trips-print']) {
+    for (const badPairs of [[], [['', 1]], [['Grass']]]) {
+      withTempPack((dir) => {
+        const m = JSON.parse(fs.readFileSync(path.join(dir, 'manifest.json'), 'utf8'));
+        m.pictures[key].data.pairs = badPairs;
+        writeManifest(dir, m);
+        const errs = verifyScenePicturePack(dir).errors;
+        assert.ok(errs.some((e) => e.includes('VP13')), `${key} ${JSON.stringify(badPairs)} -> ${JSON.stringify(errs)}`);
+      });
+    }
+  }
+  // Partial numeric tokens, extra data, and competing numeric interpretation
+  const tripPairs = [['Grass', 4], ['Moss', 2], ['Bark', 3]];
+  for (const [name, badText] of [
+    ['fraction suffix 4½', 'Trips to the arch. Grass has 4½ blocks, Moss has 2 blocks, and Bark has 3 blocks.'],
+    ['letter suffix 4x', 'Trips to the arch. Grass has 4x blocks, Moss has 2 blocks, and Bark has 3 blocks.'],
+    ['extra after preposition', 'Trips to the arch. Grass has 4 blocks, Moss has 2 blocks, and Bark has 3 blocks. For pine, 2.'],
+    ['second value with modifier', 'Trips to the arch. Grass has 4 blocks, Moss has 2 blocks, and Bark has 3 blocks. Grass has only 1 block.'],
+  ]) {
+    const r = classifyPairsInText(badText, tripPairs);
+    assert.equal(r.ok, false, `expected reject for [${name}], got ${JSON.stringify(r)}`);
+  }
+});
+
+test('S1-2 (#5253): VP12 catches inline CSS transform scale, font shorthand, last font-size decl, and exact 17.92/17.91 boundary', () => {
+  for (const [name, snippet] of [
+    ['group inline style transform scale(0.5)', '<g style="transform: scale(0.5)"><text x="10" y="10" font-size="24">Sample</text></g>'],
+    ['inline font shorthand 10px over attr 24', '<text x="10" y="10" font-size="24" style="font: 10px sans-serif">Sample</text>'],
+    ['two inline font-size declarations ending 10px', '<text x="10" y="10" style="font-size: 24px; font-size: 10px">Sample</text>'],
+    ['below threshold 17.91 on 320', '<text x="10" y="10" font-size="17.91">Sample</text>'],
+    ['indeterminate em unit', '<text x="10" y="10" font-size="2em">Sample</text>'],
+  ]) {
+    withTempPack((dir) => {
+      const f = path.join(dir, 'paths.svg');
+      fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace('</svg>', `${snippet}</svg>`));
+      const m = JSON.parse(fs.readFileSync(path.join(dir, 'manifest.json'), 'utf8'));
+      writeManifest(dir, m, ['paths']);
+      assert.ok(verifyScenePicturePack(dir).errors.some((e) => e.includes('VP12 paths')), `expected VP12 for [${name}]`);
+    });
+  }
+  // Exact threshold 17.92 on 320 passes
+  withTempPack((dir) => {
+    const f = path.join(dir, 'paths.svg');
+    fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace('</svg>', '<text x="10" y="10" font-size="17.92">Sample</text></svg>'));
+    const m = JSON.parse(fs.readFileSync(path.join(dir, 'manifest.json'), 'utf8'));
+    writeManifest(dir, m, ['paths']);
+    assert.deepEqual(verifyScenePicturePack(dir).errors, []);
+  });
+});
+
+test('S1-3 (#5253): VP8 catches relative href/xlink:href file refs, allows #fragment & xmlns, and allows prose "Data:"', () => {
+  for (const [name, snippet] of [
+    ['relative href', '<use href="palette.svg#patch"/>'],
+    ['relative xlink:href', '<use xlink:href="palette.svg#patch"/>'],
+    ['relative url() fill', '<rect width="4" height="4" fill="url(palette.svg#patch)"/>'],
+  ]) {
+    withTempPack((dir) => {
+      const f = path.join(dir, 'paths.svg');
+      fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace('</svg>', `${snippet}</svg>`));
+      const m = JSON.parse(fs.readFileSync(path.join(dir, 'manifest.json'), 'utf8'));
+      writeManifest(dir, m, ['paths']);
+      assert.ok(verifyScenePicturePack(dir).errors.some((e) => e.includes('VP8 paths')), `expected VP8 for [${name}]`);
+    });
+  }
+  // Same-document #fragment and prose containing "Data:" pass cleanly
+  withTempPack((dir) => {
+    const f = path.join(dir, 'paths.svg');
+    fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace('</svg>', '<use href="#paths-title"/></svg>'));
+    const m = JSON.parse(fs.readFileSync(path.join(dir, 'manifest.json'), 'utf8'));
+    m.pictures.paths.alt = 'Data: count the stops on the map.';
+    writeManifest(dir, m, ['paths']);
+    assert.deepEqual(verifyScenePicturePack(dir).errors, []);
+  });
+});
+
+test('S1-4 (#5253): VP3 catches hidden dot-files; VP4 catches truncated header-only WebP and concatenated SVG roots', () => {
+  withTempPack((dir) => {
+    fs.writeFileSync(path.join(dir, '.second-map.svg'), '<svg xmlns="http://www.w3.org/2000/svg" width="4" height="4" viewBox="0 0 4 4"/>');
+    assert.ok(verifyScenePicturePack(dir).errors.some((e) => e.includes('VP3 unindexed extra file: .second-map.svg')));
+  });
+  withTempPack((dir) => {
+    const f = path.join(dir, 'bird-perch.webp');
+    const full = fs.readFileSync(f);
+    fs.writeFileSync(f, full.subarray(0, 30));
+    const m = JSON.parse(fs.readFileSync(path.join(dir, 'manifest.json'), 'utf8'));
+    writeManifest(dir, m, ['bird-perch']);
+    assert.ok(verifyScenePicturePack(dir).errors.some((e) => e.includes('VP4 bird-perch invalid WebP')));
+  });
+  withTempPack((dir) => {
+    const f = path.join(dir, 'icon-map.svg');
+    const single = fs.readFileSync(f, 'utf8');
+    fs.writeFileSync(f, `${single}\n${single}`);
+    const m = JSON.parse(fs.readFileSync(path.join(dir, 'manifest.json'), 'utf8'));
+    writeManifest(dir, m, ['icon-map']);
+    assert.ok(verifyScenePicturePack(dir).errors.some((e) => e.includes('VP4 icon-map must contain exactly one <svg>')));
+  });
+});
