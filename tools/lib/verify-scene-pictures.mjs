@@ -31,13 +31,11 @@ const NON_CATEGORY_WORDS = new Set([
 const sha256 = (buf) => crypto.createHash('sha256').update(buf).digest('hex');
 const isPlainObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 
-let pilWebpAvailable = null;
 const verifiedWebpDigests = new Set();
 
 function decodeWebpWithPil(buf, expectedW, expectedH) {
-  if (pilWebpAvailable === false) return true;
   const digest = sha256(buf);
-  if (verifiedWebpDigests.has(digest)) return true;
+  if (verifiedWebpDigests.has(digest)) return { ok: true };
   const py = [
     'import io, sys',
     'try:',
@@ -54,21 +52,21 @@ function decodeWebpWithPil(buf, expectedW, expectedH) {
   ].join('\n');
   try {
     const out = execFileSync('python3', ['-c', py], { input: buf, encoding: 'utf8', stdio: ['pipe', 'pipe', 'ignore'] }).trim();
-    pilWebpAvailable = true;
-    if (out !== `${expectedW}x${expectedH}`) return false;
-    verifiedWebpDigests.add(digest);
-    return true;
-  } catch (err) {
-    if (err.status === 42 || err.code === 'ENOENT') {
-      pilWebpAvailable = false;
-      return true;
+    if (out !== `${expectedW}x${expectedH}`) {
+      return { ok: false, reason: 'WebP full decode failed or dimensions mismatch' };
     }
-    pilWebpAvailable = true;
-    return false;
+    verifiedWebpDigests.add(digest);
+    return { ok: true };
+  } catch (err) {
+    // Fail closed: never pass header-only checks when the full decoder is absent.
+    if (err.status === 42 || err.code === 'ENOENT') {
+      return { ok: false, reason: 'cannot fully decode WebP: python3/Pillow decoder unavailable' };
+    }
+    return { ok: false, reason: 'WebP full decode failed or dimensions mismatch' };
   }
 }
 
-export function parseWebpSize(buf) {
+function parseWebpHeader(buf) {
   if (!Buffer.isBuffer(buf) || buf.length < 20) return null;
   if (buf.toString('ascii', 0, 4) !== 'RIFF' || buf.toString('ascii', 8, 12) !== 'WEBP') return null;
   const riffSize = buf.readUInt32LE(4);
@@ -120,20 +118,40 @@ export function parseWebpSize(buf) {
   }
 
   if (!hasImagePayload || !width || !height) return null;
-  if (!decodeWebpWithPil(buf, width, height)) return null;
   return { width, height };
 }
 
+export function parseWebpSize(buf) {
+  const size = parseWebpHeader(buf);
+  if (!size) return null;
+  if (!decodeWebpWithPil(buf, size.width, size.height).ok) return null;
+  return size;
+}
+
+function isValidXmlCharCode(cp) {
+  return cp === 0x9 || cp === 0xa || cp === 0xd
+    || (cp >= 0x20 && cp <= 0xd7ff)
+    || (cp >= 0xe000 && cp <= 0xfffd)
+    || (cp >= 0x10000 && cp <= 0x10ffff);
+}
+
 function checkXmlEntities(str, where) {
-  // Reject bare '&' not starting a well-formed XML entity reference, and reject raw '<' or ']]>'.
+  // Reject bare '&' not starting a well-formed XML entity reference, invalid XML 1.0 Char refs, raw '<', or ']]>'.
   if (str.includes('<')) throw new Error(`XML raw "<" in ${where}`);
   if (str.includes(']]>')) throw new Error(`XML forbidden "]]>" in ${where}`);
   const ampRe = /&/g;
   let m;
   while ((m = ampRe.exec(str)) !== null) {
     const rest = str.slice(m.index);
-    if (!/^&(?:amp|lt|gt|quot|apos|#[0-9]+|#x[0-9a-fA-F]+);/.test(rest)) {
+    const em = rest.match(/^&(?:amp|lt|gt|quot|apos|#([0-9]+)|#x([0-9a-fA-F]+));/);
+    if (!em) {
       throw new Error(`XML unescaped "&" in ${where}`);
+    }
+    if (em[1] !== undefined || em[2] !== undefined) {
+      const cp = em[1] !== undefined ? Number.parseInt(em[1], 10) : Number.parseInt(em[2], 16);
+      if (!Number.isSafeInteger(cp) || !isValidXmlCharCode(cp)) {
+        throw new Error(`XML invalid character reference "${em[0]}" in ${where}`);
+      }
     }
   }
 }
@@ -305,8 +323,10 @@ function parseInlineDecls(styleStr) {
     const prop = rawDecl.slice(0, colon).trim().toLowerCase();
     const rawVal = rawDecl.slice(colon + 1).trim();
     if (!prop || !rawVal) continue;
-    const isImportant = /!important\s*$/i.test(rawVal);
-    const val = isImportant ? rawVal.replace(/\s*!important\s*$/i, '').trim() : rawVal;
+    // CSS Cascade §6.3 allows optional whitespace between '!' and 'important'.
+    const isImportant = /\s*!\s*important\s*$/i.test(rawVal);
+    const val = isImportant ? rawVal.replace(/\s*!\s*important\s*$/i, '').trim() : rawVal;
+    if (!val) continue;
     if (prop === 'font-size') applyDecl(fsSlot, parseFontSize(val), isImportant);
     else if (prop === 'font') applyDecl(fsSlot, parseFontShorthandSize(val), isImportant);
     else if (prop === 'transform') applyDecl(tfSlot, val, isImportant);
@@ -326,7 +346,7 @@ const CSS_UNESCAPE = (s) => s.replace(/\\([0-9a-f]{1,6})[ \t\n\r\f]?|\\([^\n\r\f
   return code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : '\ufffd';
 });
 
-const EXTERNAL_SCHEME_RE = /(?:https?:\/\/|wss?:\/\/|ftp:\/\/|file:\/\/|javascript:|mailto:|tel:|blob:|urn:|data:[a-z0-9.+-]+\/[a-z0-9.+-]+[;,]|data:base64|\/\/[a-z0-9.-]+)/gi;
+const EXTERNAL_SCHEME_RE = /(?:^|[\s"'(<\[=,:;])((?:https?:\/\/|wss?:\/\/|ftp:\/\/|file:\/\/|javascript:|mailto:|tel:|blob:|urn:|data:[a-z0-9.+-]+\/[a-z0-9.+-]+[;,]|data:base64|\/\/[a-z0-9.-]+))/gi;
 const MANIFEST_REL_REF_RE = /(?:\.\.\/|\.\/|\b[a-z0-9_-]+\.(?:svg|webp|png|jpg|jpeg|gif|html|htm|js|css|json)(?:#[^\s"'.,)]*)?)/gi;
 const REF_ATTRS = new Set(['href', 'xlink:href', 'src', 'action', 'formaction', 'poster', 'cite', 'longdesc']);
 
@@ -337,7 +357,7 @@ function findExternalUrls(text, allowSvgNs = false, checkRelativeFiles = false) 
   const decoded = CSS_UNESCAPE(stripped);
   const hits = [];
   for (const hay of [stripped, decoded]) {
-    for (const m of hay.matchAll(EXTERNAL_SCHEME_RE)) hits.push(m[0]);
+    for (const m of hay.matchAll(EXTERNAL_SCHEME_RE)) hits.push(m[1]);
     for (const m of hay.matchAll(/url\(\s*["']?([^"')]+)/gi)) {
       if (!m[1].trim().startsWith('#')) hits.push(`url(${m[1]})`);
     }
@@ -443,11 +463,15 @@ export function classifyPairsInText(text, pairs) {
       const hit = localHits[i];
       const nextStart = i + 1 < localHits.length ? localHits[i + 1].start : sentText.length;
       const tail = sentText.slice(hit.end, nextStart);
-      // Require separator (incl. "(" and ")"). Allow optional linking/modifier words. Capture optional sign.
-      const bind = tail.match(/^([\s,:=()]+)(?:(?:has|had|is|was|with|only|about|almost|nearly|just|roughly|around)[\s,:=()]+)*([+\-\u2212\u00B1]?\d+(?:\.\d+)?)([^\s,.;:!?)]*)(.*)/iu);
+      // Require separator (incl. "(" and ")"). Allow optional linking/modifier words. Capture optional sign (incl. spaced sign).
+      const bind = tail.match(/^([\s,:=()]+)(?:(?:has|had|is|was|with|only|about|almost|nearly|just|roughly|around)[\s,:=()]+)*([+\-\u2212\u00B1]?\s*\d+(?:\.\d+)?)([^\s,.;:!?)]*)(.*)/iu);
       if (!bind) {
-        if (/^[\s,:=()]*?(?:or|\/)\s*[+\-\u2212\u00B1]?\d/iu.test(tail)) {
+        if (/^[\s,:=()]*?(?:or|\/)\s*[+\-\u2212\u00B1]?\s*\d/iu.test(tail)) {
           return { mode: 'invalid', ok: false, reason: `ambiguous value clause after "${hit.label}": "${tail.trim()}"` };
+        }
+        // Reject any other numeric claim attached to a known label (e.g. "Grass count: 1.", "Grass value: 1.").
+        if (/\d/.test(tail)) {
+          return { mode: 'invalid', ok: false, reason: `unaccounted numeric claim after "${hit.label}": "${tail.trim()}"` };
         }
         continue;
       }
@@ -485,8 +509,8 @@ export function classifyPairsInText(text, pairs) {
     }
   }
 
-  // Catch extra unexpected numeric pairs anywhere (incl. "(Pine, 2.)", lowercase "august, 2.", "pine=5.", "For pine, 2.").
-  const extraPairRe = /(?:^|[\s,.;:!?()])([A-Za-z]+)([\s,:=()]+(?:(?:has|had|is|was|only|with|about|almost|nearly|just|roughly|around)[\s,:=()]+)*)([+\-\u2212\u00B1]?\d+(?:\.\d+)?)([^\s,.;:!?)]*)/giu;
+  // Catch extra unexpected numeric pairs anywhere (incl. "(Pine, 2.)", "Pine count: 2.", "Pine, − 2.", "august, 2.", "pine=5.").
+  const extraPairRe = /(?:^|[\s,.;:!?()])([A-Za-z]+)([\s,:=()]+(?:(?:has|had|is|was|only|with|about|almost|nearly|just|roughly|around|count|counts|value|values|total|totals)[\s,:=()]+)*)([+\-\u2212\u00B1]?\s*\d+(?:\.\d+)?)([^\s,.;:!?)]*)/giu;
   for (const s of sentences) {
     extraPairRe.lastIndex = 0;
     let em;
@@ -684,15 +708,19 @@ export function verifyScenePicturePack(packDir, { label = packDir } = {}) {
 
     // VP4 format + VP5 dims + VP7/VP8/VP12
     if (pic.type === 'webp') {
-      const size = parseWebpSize(buf);
+      const size = parseWebpHeader(buf);
       if (!size) errors.push(`${label}: VP4 ${key} invalid WebP magic/header`);
-      else if (size.width !== pic.width || size.height !== pic.height) {
-        errors.push(`${label}: VP5 ${key} WebP size ${size.width}x${size.height} != manifest ${pic.width}x${pic.height}`);
+      else {
+        const full = decodeWebpWithPil(buf, size.width, size.height);
+        if (!full.ok) errors.push(`${label}: VP4 ${key} ${full.reason}`);
+        else if (size.width !== pic.width || size.height !== pic.height) {
+          errors.push(`${label}: VP5 ${key} WebP size ${size.width}x${size.height} != manifest ${pic.width}x${pic.height}`);
+        }
       }
     } else {
       const text = buf.toString('utf8');
       if (!text.trim().startsWith('<svg')) errors.push(`${label}: VP4 ${key} does not start with <svg`);
-      const extUrls = findExternalUrls(text, true);
+      const extUrls = findExternalUrls(text, true, true);
       if (extUrls.length) errors.push(`${label}: VP8 ${key} external URLs in SVG: ${extUrls.join(', ')}`);
       let tree;
       try {
@@ -722,7 +750,7 @@ export function verifyScenePicturePack(packDir, { label = packDir } = {}) {
         }
         // VP8: inspect address-bearing attributes and text nodes directly
         if (node.text && node.text.trim()) {
-          const textUrls = findExternalUrls(node.text, false);
+          const textUrls = findExternalUrls(node.text, false, true);
           if (textUrls.length) errors.push(`${label}: VP8 ${key} external URL in <${node.tag}> text: ${textUrls.join(', ')}`);
         }
         for (const [ak, av] of Object.entries(node.attrs)) {
@@ -738,7 +766,7 @@ export function verifyScenePicturePack(packDir, { label = packDir } = {}) {
               errors.push(`${label}: VP8 ${key} external or non-fragment ${ak}="${av}"`);
             }
           } else if (akLower !== 'xmlns' && akLower !== 'xmlns:xlink') {
-            const attrUrls = findExternalUrls(av, false);
+            const attrUrls = findExternalUrls(av, false, true);
             if (attrUrls.length) errors.push(`${label}: VP8 ${key} external URL in ${ak}: ${attrUrls.join(', ')}`);
           }
         }
