@@ -37,22 +37,50 @@ function passage(b, passages) {
     h('h3', { id: nameId }, PASSAGE_NAME),
     b.text.split(/\r?\n/).map((line) => h('p', {}, line)),
     h('div', { class: 'ws-passage-return' }, back));
+  // On a wide screen the save bar stays at the top of the window, over the page. The passage stops this far below it.
+  const GAP = 8;
+  const stuckBar = () => { const bar = document.getElementById('worksheet-bar'); return bar && getComputedStyle(bar).position === 'sticky' ? bar : null; };
+  /** Bring the top of the region to just below the save bar. Returns where in the window it is then. */
+  const place = () => {
+    const bar = stuckBar();
+    region.style.scrollMarginTop = `${(bar ? Math.ceil(bar.getBoundingClientRect().height) : 0) + GAP}px`;
+    region.scrollIntoView({ block: 'start' });
+    return region.getBoundingClientRect().top;
+  };
+  // The save bar grows when it has more to say: a save that failed adds a line and a button. The
+  // browser keeps the words on show where they are, so the taller bar covers the passage's name.
+  // While the passage is still where the button put it, it is moved down to below the bar again.
+  // Once the child has scrolled, the view is theirs and is left alone.
+  let barWatch = null;
+  const unwatch = () => { barWatch?.disconnect(); barWatch = null; };
+  const watchBar = (putAt) => {
+    unwatch();
+    const bar = document.getElementById('worksheet-bar');
+    if (!bar || typeof ResizeObserver !== 'function') return;
+    let at = putAt;
+    barWatch = new ResizeObserver(() => {
+      if (!region.isConnected || asked === null) { unwatch(); return; }
+      const stuck = stuckBar();
+      const top = region.getBoundingClientRect().top;
+      if (!stuck || top >= stuck.getBoundingClientRect().bottom + GAP - 1) return;
+      if (Math.abs(top - at) > 1) { unwatch(); return; }
+      at = place();
+    });
+    barWatch.observe(bar);
+  };
   // Back goes to the button that was pressed last. Until one is pressed there is no question to go back to.
   back.addEventListener('click', () => {
     const to = asked;
     asked = null;
+    unwatch();
     if (to?.isConnected) { to.focus({ preventScroll: true }); to.scrollIntoView({ block: 'center' }); }
     back.hidden = true;
   });
   passages.set(b.id, (from) => {
     asked = from;
     back.hidden = false;
-    // On a wide screen the save bar stays at the top of the window. The passage stops below it.
-    const bar = document.getElementById('worksheet-bar');
-    const covered = bar && getComputedStyle(bar).position === 'sticky' ? Math.ceil(bar.getBoundingClientRect().height) : 0;
-    region.style.scrollMarginTop = `${covered + 8}px`;
     region.focus({ preventScroll: true });
-    region.scrollIntoView({ block: 'start' });
+    watchBar(place());
   });
   return [region, figureOf(b.figure)];
 }

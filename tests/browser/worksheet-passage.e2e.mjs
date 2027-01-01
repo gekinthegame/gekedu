@@ -8,6 +8,9 @@
 //     them to the button that was pressed, by mouse and by keyboard;
 //   * neither button changes the page's address or sends anything, and what was typed stays;
 //   * the worksheet's own delayed save still happens, and is told apart from the buttons;
+//   * on the wide screen, a save that fails while the child is at the passage makes the save bar
+//     taller: the passage's name stays clear of it, unless the child has scrolled, whose view is
+//     then left alone (review finding S7-1);
 //   * the passage offers nothing to listen to;
 //   * the two buttons are not printed, and the ten lines are;
 //   * the same holds on a worksheet that can only be read.
@@ -98,7 +101,9 @@ try {
   let kids;
 
   // The reply that carries the worksheet is changed on its way to the page; every other request passes untouched.
-  const swap = { count: 0, readOnly: false, problems: [] };
+  // `failSaves`: the worksheet's own save is answered 503 without reaching the server, as a server in trouble would.
+  const swap = { count: 0, readOnly: false, failSaves: false, failed: 0, problems: [] };
+  const DRAFTS_URL = /\/api\/student\/worksheets\/[^/]+\/1\/drafts$/;
   const SHEET_URL = /\/api\/student\/worksheets\/[^/]+\/1$/;
   // Every request the child's page makes, as Chrome reports it. Nothing in the page is changed to count them.
   const requests = [];
@@ -191,6 +196,12 @@ try {
       if (msg.method !== 'Fetch.requestPaused') return;
       const { requestId, request, responseStatusCode, responseHeaders } = msg.params;
       (async () => {
+        if (responseStatusCode === undefined && swap.failSaves && request.method === 'POST' && DRAFTS_URL.test(request.url)) {
+          swap.failed += 1;
+          const headers = [['content-type', 'application/json'], ['access-control-allow-origin', server.siteOrigin], ['access-control-allow-credentials', 'true']].map(([name, value]) => ({ name, value }));
+          await kids.send('Fetch.fulfillRequest', { requestId, responseCode: 503, responseHeaders: headers, body: Buffer.from(JSON.stringify({ error: 'unavailable' })).toString('base64') });
+          return;
+        }
         if (request.method !== 'GET' || responseStatusCode !== 200 || !SHEET_URL.test(request.url)) { await kids.send('Fetch.continueRequest', { requestId }); return; }
         const got = await kids.send('Fetch.getResponseBody', { requestId });
         const real = JSON.parse(Buffer.from(got.body, got.base64Encoded ? 'base64' : 'utf8').toString('utf8'));
@@ -199,7 +210,7 @@ try {
         await kids.send('Fetch.fulfillRequest', { requestId, responseCode: 200, responseHeaders: responseHeaders.filter((h) => !/^content-(length|encoding)$/i.test(h.name)), body: Buffer.from(JSON.stringify(body)).toString('base64') });
       })().catch((err) => swap.problems.push(err.message));
     });
-    await kids.send('Fetch.enable', { patterns: [{ urlPattern: '*/api/student/worksheets/*', requestStage: 'Response' }] });
+    await kids.send('Fetch.enable', { patterns: [{ urlPattern: '*/api/student/worksheets/*', requestStage: 'Response' }, { urlPattern: '*/api/student/worksheets/*/drafts', requestStage: 'Request' }] });
     await kids.goto(`${server.siteOrigin}/`);
     // With one child in the family, the page may go straight to that child's pictures.
     await kids.waitFor('.child-choice, .pictures');
@@ -292,6 +303,82 @@ try {
     assert.ok(sent.length >= 1, 'the typing was saved');
     for (const r of sent) assert.ok(r.method === 'POST' && /\/api\/student\/worksheets\/[^/]+\/1\/drafts$/.test(r.url), `only the worksheet's own save was sent: ${r.method} ${r.url}`);
     assert.deepEqual(await address(), before);
+  });
+
+  await step('1040 px: a save that fails or succeeds while the child is at the passage leaves its name clear of the save bar; a child who has scrolled is not moved (S7-1)', async () => {
+    await width(1040);
+    const box = 'w-ae1';
+    const state = () => kids.eval("document.querySelector('#worksheet-save').dataset.state");
+    /** Where the passage's name is against the save bar, and where the window is. */
+    const clearance = () => kids.eval(`(() => { const name = document.querySelector(${JSON.stringify(`${REGION} h3`)}).getBoundingClientRect(); const bar = document.querySelector('#worksheet-bar').getBoundingClientRect();
+      return { gap: name.top - bar.bottom, top: name.top, barTall: bar.height, y: scrollY, retry: !document.querySelector('#worksheet-save-retry').hidden }; })()`);
+    /** Type, go to the passage before the save is sent, do `meanwhile`, and wait for the save to be answered. */
+    const typeThenLook = async (text, fail, meanwhile = async () => {}) => {
+      await saved();
+      swap.failSaves = fail;
+      const failedBefore = swap.failed;
+      const mark = requests.length;
+      await kids.type(`${Q(box)} textarea`, text);
+      await kids.click(`${Q(box)} .ws-passage-look`);
+      const arrived = await clearance();
+      assert.equal((await view(box)).focus, 'region');
+      assert.ok(arrived.gap >= 0, `on arrival the name is below the bar (${arrived.gap})`);
+      await meanwhile();
+      const moved = await clearance();
+      await sleep(SAVE_WAIT_MS + 700);
+      assert.equal(await state(), fail ? 'unsaved' : 'saved', 'the save was answered');
+      await sleep(250);   // for the bar to be drawn at its new height, and the page to answer it
+      const settled = await clearance();
+      const drafts = since(mark).filter((r) => r.method === 'POST' && DRAFTS_URL.test(r.url));
+      assert.equal(drafts.length, 1, 'one ordinary save was sent');
+      assert.deepEqual(since(mark).filter((r) => !DRAFTS_URL.test(r.url)), [], 'and nothing else');
+      assert.equal(swap.failed - failedBefore, fail ? 1 : 0);
+      return { arrived, moved, settled };
+    };
+    /** Leave the passage, with the typing saved and the bar back to one line. */
+    const settle = async (text) => {
+      if (swap.failSaves) { swap.failSaves = false; await kids.click('#worksheet-save-retry'); }
+      await saved();
+      await kids.click(`${REGION} .ws-passage-back`);
+      assert.equal((await view(box)).focus, 'look', 'the way back still returns to the question');
+      assert.equal(await kids.eval(`document.querySelector(${JSON.stringify(`${Q(box)} textarea`)}).value`), text, 'the typing is still in its box');
+    };
+
+    // The save succeeds: the bar keeps its height and nothing moves.
+    const fine = await typeThenLook('TEST TYPED ANSWER: saved while at the passage.', false);
+    assert.equal(fine.settled.barTall, fine.arrived.barTall, 'a successful save leaves the bar as tall as it was');
+    assert.deepEqual([fine.settled.gap, fine.settled.y], [fine.arrived.gap, fine.arrived.y], 'and the passage where it was');
+    await settle('TEST TYPED ANSWER: saved while at the passage.');
+
+    // The save fails: the bar grows by a line, and the name is moved down with it.
+    const failed = await typeThenLook('TEST TYPED ANSWER: not saved while at the passage.', true);
+    assert.ok(failed.settled.retry && failed.settled.barTall > failed.arrived.barTall + 10, `the failed save made the bar taller (${failed.arrived.barTall} to ${failed.settled.barTall})`);
+    assert.ok(failed.settled.gap >= 0, `after the failed save the name is still below the bar (${failed.settled.gap})`);
+    assert.ok(failed.settled.gap < 40, `and not far below it (${failed.settled.gap})`);
+    assert.equal((await view(box)).focus, 'region', 'the focus has not moved');
+    assert.match(await kids.text('#worksheet-save'), /^Not saved yet: /);
+    await kids.shot('passage-1040-save-failed-at-passage');
+    await settle('TEST TYPED ANSWER: not saved while at the passage.');
+
+    // The child scrolls on through the passage before the save fails: the view is theirs and stays where they put it.
+    const reading = await typeThenLook('TEST TYPED ANSWER: not saved while reading on.', true, () => kids.eval('window.scrollBy(0, 160); true'));
+    assert.ok(Math.abs(reading.moved.top - (reading.arrived.top - 160)) <= 1, 'the child scrolled down by 160');
+    assert.ok(reading.settled.barTall > reading.arrived.barTall + 10, 'the bar grew here too');
+    assert.ok(Math.abs(reading.settled.top - reading.moved.top) <= 1, `the passage is where the child left it (${reading.moved.top} then ${reading.settled.top})`);
+    await settle('TEST TYPED ANSWER: not saved while reading on.');
+
+    // After going back, a later failed save moves nothing: the watch on the bar has ended.
+    await saved();
+    swap.failSaves = true;
+    const boxTop = () => kids.eval(`document.querySelector(${JSON.stringify(`${Q(box)} textarea`)}).getBoundingClientRect().top`);
+    await kids.type(`${Q(box)} textarea`, 'TEST TYPED ANSWER: not saved at the question.');
+    const before = await boxTop();
+    await sleep(SAVE_WAIT_MS + 900);
+    assert.equal(await state(), 'unsaved');
+    assert.ok(Math.abs(await boxTop() - before) <= 1, 'a failed save at the question does not move the question');
+    swap.failSaves = false;
+    await kids.click('#worksheet-save-retry');
+    await saved();
   });
 
   await step('in print the two buttons are gone and the ten lines stay', async () => {
