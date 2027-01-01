@@ -2,6 +2,7 @@
 // Implements rules P-M1 to P-M5. Intentionally excludes `marks` (separate A3/S2 slice).
 import { isList, isObject, isText, distinct } from './shapes.mjs';
 import { childCopy } from './story-text.mjs';
+import { numberRuleAccepts } from './marking.mjs';
 
 export const MISS_OPTIONAL = Object.freeze([
   'stageMode',
@@ -56,7 +57,22 @@ const MOST_ITEMS = 24;
 const MOST_SPOTS = 8;
 
 const isNonEmptyStr = (v) => typeof v === 'string' && v.trim().length > 0;
-const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const WHOLE_NUMBER_RE = /(?<!\d[./])(?<![\d.])\d+(?!\d|[./]\d)/g;
+
+function acceptsNumber(rule, n) {
+  if (!isObject(rule)) return false;
+  if ('is' in rule) return typeof rule.is === 'number' && Number.isFinite(rule.is) && numberRuleAccepts(rule, n);
+  if ('oneOf' in rule) return Array.isArray(rule.oneOf) && numberRuleAccepts(rule, n);
+  if ('from' in rule && 'to' in rule) return Number.isFinite(rule.from) && Number.isFinite(rule.to) && numberRuleAccepts(rule, n);
+  return false;
+}
+
+function hostLenOf(it) {
+  if (!isObject(it) || it.kind !== 'bar' || it.masked === true || it.additive === false) return null;
+  if (Number.isFinite(it.unitSize) && it.unitSize > 0) return it.unitSize;
+  if (Number.isFinite(it.value) && it.value > 0) return it.value;
+  return null;
+}
 
 export const hasStructuredProps = (miss) => isObject(miss) && ('movableItems' in miss || 'spots' in miss);
 
@@ -198,27 +214,6 @@ export function checkMissPropsShape(lesson, miss, clip, fail) {
     }
   }
 
-  // Bracket-inside-bar numeric bound (#5075): explicit numeric span must fit inside host bar.
-  const hostBars = miss.movableItems
-    .filter((it) => isObject(it) && it.kind === 'bar' && it.masked !== true && it.additive !== false)
-    .map((it) => {
-      if (Number.isFinite(it.unitSize) && it.unitSize > 0) return it.unitSize;
-      if (Number.isFinite(it.value) && it.value > 0) return it.value;
-      return null;
-    })
-    .filter((n) => n !== null);
-  const maxHostBar = hostBars.length > 0 ? Math.max(...hostBars) : null;
-  for (const [i, it] of miss.movableItems.entries()) {
-    if (!isObject(it) || it.overlayMode !== 'bracket-inside-bar') continue;
-    const span = 'unitSize' in it ? it.unitSize : ('value' in it ? it.value : undefined);
-    if (span === undefined) continue;
-    if (!Number.isFinite(span) || span <= 0) {
-      fail('P-M1', `${where}.movableItems[${i}]: bracket-inside-bar span must be a positive finite number`);
-    } else if (maxHostBar !== null && span > maxHostBar) {
-      fail('P-M1', `${where}.movableItems[${i}]: bracket-inside-bar span ${span} exceeds host bar ${maxHostBar}`);
-    }
-  }
-
   // Spots (P-M1 / P-M2)
   const hasOpen = Array.isArray(miss.operations) && miss.operations.includes('open-ten-to-ones');
   const minUnit = Math.min(
@@ -262,6 +257,7 @@ export function checkMissPropsShape(lesson, miss, clip, fail) {
   }
 
   // initialPlacements (P-M1)
+  const initialSpotOf = new Map();
   if ('initialPlacements' in miss) {
     if (!isList(miss.initialPlacements, 0, MOST_ITEMS)) {
       fail('P-M1', `${where}: initialPlacements must be an array of at most ${MOST_ITEMS} entries`);
@@ -278,6 +274,9 @@ export function checkMissPropsShape(lesson, miss, clip, fail) {
           fail('P-M1', `${pw}: duplicate initial placement for itemId "${pl.itemId}"`);
         }
         placedItems.add(pl.itemId);
+        if (itemIds.has(pl.itemId) && spotCap.has(pl.spotId) && !initialSpotOf.has(pl.itemId)) {
+          initialSpotOf.set(pl.itemId, pl.spotId);
+        }
         if (spotCap.has(pl.spotId)) {
           const next = (occ.get(pl.spotId) ?? 0) + 1;
           occ.set(pl.spotId, next);
@@ -285,6 +284,34 @@ export function checkMissPropsShape(lesson, miss, clip, fail) {
             fail('P-M1', `${pw}: initialPlacements exceeds capacity on spot "${pl.spotId}"`);
           }
         }
+      }
+    }
+  }
+
+  // Bracket-inside-bar numeric bound (#5075, PC-2): prefer co-located host bars on the
+  // bracket's initial spot so an unrelated spare or other-bench bar cannot mask a mismatch.
+  const sceneHostLens = miss.movableItems.map(hostLenOf).filter((n) => n !== null);
+  for (const [i, it] of miss.movableItems.entries()) {
+    if (!isObject(it) || it.overlayMode !== 'bracket-inside-bar') continue;
+    const span = 'unitSize' in it ? it.unitSize : ('value' in it ? it.value : undefined);
+    if (span === undefined) continue;
+    if (!Number.isFinite(span) || span <= 0) {
+      fail('P-M1', `${where}.movableItems[${i}]: bracket-inside-bar span must be a positive finite number`);
+      continue;
+    }
+    const initialSpot = initialSpotOf.get(it.id);
+    const coLocatedHostLens = initialSpot
+      ? miss.movableItems
+        .filter((bar) => isObject(bar) && initialSpotOf.get(bar.id) === initialSpot)
+        .map(hostLenOf)
+        .filter((n) => n !== null)
+      : [];
+    const candidateLens = coLocatedHostLens.length > 0 ? coLocatedHostLens : sceneHostLens;
+    if (candidateLens.length > 0) {
+      const maxHost = Math.max(...candidateLens);
+      if (span > maxHost) {
+        const scope = coLocatedHostLens.length > 0 ? `co-located host bar on "${initialSpot}"` : 'host bar';
+        fail('P-M1', `${where}.movableItems[${i}]: bracket-inside-bar span ${span} exceeds ${scope} ${maxHost}`);
       }
     }
   }
@@ -315,24 +342,27 @@ export function checkPropsCopy(ctx, scene, clip, fail) {
   if (!hasStructuredProps(miss)) return;
   const qid = scene.action?.questionId;
   const q = ctx.items.get(qid);
-  const ans = ctx.key.entries[qid]?.answer?.is;
-  const leakRe = q?.type === 'number-entry' && Number.isFinite(ans) && ans >= 10
-    ? new RegExp(`(?<![\\d.])${escRe(String(ans))}(?![\\d.])`)
-    : null;
+  const rule = q?.type === 'number-entry' ? ctx.key.entries[qid]?.answer : null;
 
-  if (leakRe && leakRe.test(miss.art.description)) {
-    fail('P-M3', `${clip} miss.art.description: leaks literal keyed answer ${ans}`);
-  }
+  const checkAnswerLeak = (text, where) => {
+    if (!rule || typeof text !== 'string') return;
+    WHOLE_NUMBER_RE.lastIndex = 0;
+    for (const m of text.matchAll(WHOLE_NUMBER_RE)) {
+      const n = Number(m[0]);
+      if (Number.isSafeInteger(n) && n >= 10 && acceptsNumber(rule, n)) {
+        fail('P-M3', `${where}: leaks literal keyed answer ${n}`);
+        return;
+      }
+    }
+  };
+
+  checkAnswerLeak(miss.art.description, `${clip} miss.art.description`);
   for (const it of miss.movableItems) {
     childCopy(it.label, `${clip} miss.movableItems.${it.id}`, fail);
-    if (leakRe && leakRe.test(it.label)) {
-      fail('P-M3', `${clip} miss.movableItems.${it.id}: leaks literal keyed answer ${ans}`);
-    }
+    checkAnswerLeak(it.label, `${clip} miss.movableItems.${it.id}`);
   }
   for (const sp of miss.spots) {
     childCopy(sp.label, `${clip} miss.spots.${sp.id}`, fail);
-    if (leakRe && leakRe.test(sp.label)) {
-      fail('P-M3', `${clip} miss.spots.${sp.id}: leaks literal keyed answer ${ans}`);
-    }
+    checkAnswerLeak(sp.label, `${clip} miss.spots.${sp.id}`);
   }
 }

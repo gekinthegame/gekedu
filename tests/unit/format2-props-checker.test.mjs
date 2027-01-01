@@ -307,6 +307,111 @@ test('P-M3 & S14: literal keyed answer leakage (>= 10) and adult terms in prop l
   pass(fixture(t, ({ scene }) => { scene.miss.art.description = 'The number 83 is not shown.'; }, { answer: 83, withProps: false }).check());
 });
 
+test('PC-1 (#5329): P-M3 catches sentence punctuation, alternate grading rules (oneOf, from/to), and keeps decimal/fraction/superstring controls', (t) => {
+  // Sentence-final period, period + next sentence, and punctuation variants across all 3 fields (83 and 63)
+  for (const ans of [83, 63]) {
+    for (const [artText, labelText] of [
+      [`The tray shows this number: ${ans}.`, `Gear count ${ans}.`],
+      [`The tray holds a total of ${ans}. Next move the gears.`, `Tray holds ${ans}. Next move.`],
+      [`The tray shows gear count ${ans}?`, `Gear count ${ans}?`],
+      [`The tray shows gear count ${ans}, ready.`, `Gear count ${ans}, ready.`],
+      [`The tray shows gear count (${ans}) here.`, `Gear count (${ans})`],
+      [`The tray shows gear count ${ans}!`, `Gear count ${ans}!`],
+      [`The tray shows gear count ${ans}; wait.`, `Gear count ${ans}; wait.`],
+      [`The tray shows gear count: ${ans}:`, `Gear count: ${ans}:`],
+    ]) {
+      refused(
+        fixture(t, ({ scene }) => { scene.miss.art.description = artText; }, { answer: ans }).check(),
+        'P-M3',
+        new RegExp(`leaks literal keyed answer ${ans}`),
+      );
+      refused(
+        fixture(t, ({ scene }) => { scene.miss.movableItems[0].label = labelText; }, { answer: ans }).check(),
+        'P-M3',
+        new RegExp(`leaks literal keyed answer ${ans}`),
+      );
+      refused(
+        fixture(t, ({ scene }) => { scene.miss.spots[0].label = labelText; }, { answer: ans }).check(),
+        'P-M3',
+        new RegExp(`leaks literal keyed answer ${ans}`),
+      );
+    }
+  }
+  // Alternate number rules: oneOf and from/to
+  for (const [label, rule] of [
+    ['oneOf', { oneOf: [82, 83] }],
+    ['from/to', { from: 82, to: 84 }],
+  ]) {
+    for (const hit of ['The tray holds a total of 83 gears.', 'The tray shows a total count 83.']) {
+      refused(
+        fixture(t, ({ k, scene }) => {
+          k.entries['story-gears'].answer = rule;
+          scene.miss.art.description = hit;
+        }).check(),
+        'P-M3',
+        /leaks literal keyed answer 83/,
+      );
+    }
+    pass(fixture(t, ({ k, scene }) => {
+      k.entries['story-gears'].answer = rule;
+      scene.miss.art.description = `The tray holds 85 gears for ${label}.`;
+    }).check());
+  }
+  // Controls: longer integers, decimals, and fractions must pass
+  for (const [safeArt, safeLabel] of [
+    ['The tray shows code 183 here.', 'Code 183 on tray.'],
+    ['The tray shows length 83.5 units.', 'Length 83.5 units.'],
+    ['The tray shows ratio 0.83 here.', 'Ratio 0.83 here.'],
+    ['The tray shows value .83 here.', 'Value .83 here.'],
+    ['The tray shows part 1/83 here.', 'Part 1/83 shown.'],
+    ['The tray shows part 83/100 here.', 'Part 83/100 shown.'],
+  ]) {
+    pass(fixture(t, ({ scene }) => { scene.miss.art.description = safeArt; }, { answer: 83 }).check());
+    pass(fixture(t, ({ scene }) => { scene.miss.movableItems[0].label = safeLabel; }, { answer: 83 }).check());
+    pass(fixture(t, ({ scene }) => { scene.miss.spots[0].label = safeLabel; }, { answer: 83 }).check());
+  }
+});
+
+test('PC-2 (#5329): P-M1 compares bracket-inside-bar against co-located host bar on initial spot', (t) => {
+  const mkPlaced = ({ markerSpan, extraBar }) => ({ scene }) => {
+    scene.miss.interactionMode = 'scaled-bar-compare';
+    scene.miss.movableItems = [
+      { id: 'red-bar', label: 'Red bar', kind: 'bar', unitSize: 62 },
+      { id: 'masked-bar', label: 'Covered bar', kind: 'bar', unitSize: 100, masked: true },
+      { id: 'nonadd-bar', label: 'Note bar', kind: 'bar', unitSize: 100, additive: false },
+      { id: 'extra-marker', label: 'Extra marker', kind: 'cover', overlayMode: 'bracket-inside-bar', additive: false, unitSize: markerSpan },
+      extraBar,
+    ];
+    scene.miss.spots = [
+      { id: 'bench-red', label: 'Red bench', capacity: 4 },
+      { id: 'bench-blue', label: 'Blue bench', capacity: 4 },
+    ];
+    scene.miss.initialPlacements = [
+      { itemId: 'red-bar', spotId: 'bench-red' },
+      { itemId: 'masked-bar', spotId: 'bench-red' },
+      { itemId: 'nonadd-bar', spotId: 'bench-red' },
+      { itemId: 'extra-marker', spotId: 'bench-red' },
+      ...(extraBar.placeOn ? [{ itemId: extraBar.id, spotId: extraBar.placeOn }] : []),
+    ];
+    delete extraBar.placeOn;
+  };
+  // Unplaced 100-unit spare cannot validate 80 inside 62 on bench-red
+  refused(
+    fixture(t, mkPlaced({ markerSpan: 80, extraBar: { id: 'spare-bar', label: 'Spare bar', kind: 'bar', unitSize: 100 } })).check(),
+    'P-M1',
+    /co-located host bar on "bench-red" 62/,
+  );
+  // 90-unit bar on bench-blue cannot validate 80 inside 62 on bench-red
+  refused(
+    fixture(t, mkPlaced({ markerSpan: 80, extraBar: { id: 'blue-bar', label: 'Blue bar', kind: 'bar', unitSize: 90, placeOn: 'bench-blue' } })).check(),
+    'P-M1',
+    /co-located host bar on "bench-red" 62/,
+  );
+  // Valid 25/62 and boundary 62/62 pass cleanly
+  pass(fixture(t, mkPlaced({ markerSpan: 25, extraBar: { id: 'blue-bar', label: 'Blue bar', kind: 'bar', unitSize: 90, placeOn: 'bench-blue' } })).check());
+  pass(fixture(t, mkPlaced({ markerSpan: 62, extraBar: { id: 'blue-bar', label: 'Blue bar', kind: 'bar', unitSize: 90, placeOn: 'bench-blue' } })).check());
+});
+
 test('P-M4: stageMode validation works with and without structured props', (t) => {
   pass(fixture(t, ({ scene }) => { scene.miss.stageMode = 'preserve-givens'; }, { withProps: false }).check());
   pass(fixture(t, ({ scene }) => { scene.miss.stageMode = 'replace-after-trade'; }, { withProps: false }).check());
