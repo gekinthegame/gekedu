@@ -292,6 +292,11 @@ export function checkMissPropsShape(lesson, miss, clip, fail) {
   // site/js/story-props.js:253 — pick the FIRST token on initialSpot in movableItems order
   // with masked !== true, additive !== false, and positive finite unitSize (regardless of kind).
   // Fall back to co-located value-only host bars, then scene-wide eligible host bars if none exist.
+  //
+  // A reusable item is a template, not a token: the player starts with no copy of it and ignores
+  // any initial placement that names it (site/js/story-props.js createPropsState, spotTokensIn).
+  // So a template starts on no spot, whether it would be the host or is itself the bracket (#5350).
+  const startsOn = (x) => (isObject(x) && x.reusable !== true ? initialSpotOf.get(x.id) : undefined);
   const sceneHostLens = miss.movableItems.map(hostLenOf).filter((n) => n !== null);
   for (const [i, it] of miss.movableItems.entries()) {
     if (!isObject(it) || it.overlayMode !== 'bracket-inside-bar') continue;
@@ -301,11 +306,10 @@ export function checkMissPropsShape(lesson, miss, clip, fail) {
       fail('P-M1', `${where}.movableItems[${i}]: bracket-inside-bar span must be a positive finite number`);
       continue;
     }
-    const initialSpot = initialSpotOf.get(it.id);
+    const initialSpot = startsOn(it);
     if (initialSpot) {
       const playerHost = miss.movableItems.find((h) => (
-        isObject(h) &&
-        initialSpotOf.get(h.id) === initialSpot &&
+        startsOn(h) === initialSpot &&
         h.masked !== true &&
         h.additive !== false &&
         Number.isFinite(h.unitSize) &&
@@ -318,7 +322,7 @@ export function checkMissPropsShape(lesson, miss, clip, fail) {
         continue;
       }
       const coLocatedValueBarLens = miss.movableItems
-        .filter((bar) => isObject(bar) && initialSpotOf.get(bar.id) === initialSpot)
+        .filter((bar) => startsOn(bar) === initialSpot)
         .map(hostLenOf)
         .filter((n) => n !== null);
       if (coLocatedValueBarLens.length > 0) {

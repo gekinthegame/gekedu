@@ -9,6 +9,8 @@ import { fileURLToPath } from 'node:url';
 import { baseLesson, renderPages } from '../helpers/lesson-fixture.mjs';
 import { checkLesson, loadStandards } from '../../tools/lesson/check.mjs';
 import { CALM } from '../../tools/lesson/stories.mjs';
+import { projectMovableProps } from '../../api/src/stories.js';
+import { computeBarGeometry, createPropsState, deriveMovableModel } from '../../site/js/story-props.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const sha = (bytes) => createHash('sha256').update(bytes).digest('hex');
@@ -465,6 +467,137 @@ test('PC-2 v3 (#5340): P-M1 selects FIRST eligible positive unitSize token in mo
     'P-M1',
     /co-located host "small-piece" on "bench-red" \(20\)/,
   );
+});
+
+test('PC-2 v4 (#5350): a reusable template starts on no spot, so it is never the host of an initially placed bracket', (t) => {
+  // What the player itself starts with on a spot: the tokens there in order, the host it picks, what it draws.
+  const playerOn = (miss, spotId) => {
+    const model = deriveMovableModel(projectMovableProps(miss));
+    const state = createPropsState(model);
+    const there = state.order.filter((id) => state.spotOf.get(id) === spotId).map((id) => state.tokens.get(id));
+    const geo = computeBarGeometry(there, model.spots.find((spot) => spot.id === spotId));
+    return { there: there.map((token) => token.id), host: geo.hostUnits, drawn: geo.brackets.map((b) => b.itemId), errors: geo.errors };
+  };
+  const probe = ({ items, placements, operations = ['move'], capacity = 3 }) => {
+    let miss;
+    const read = fixture(t, ({ scene }) => {
+      Object.assign(scene.miss, {
+        interactionMode: 'scaled-bar-compare',
+        movableItems: items,
+        spots: [
+          { id: 'bench-red', label: 'Red bench', capacity, scaleMax: 90 },
+          { id: 'bench-blue', label: 'Blue bench', capacity: 3, scaleMax: 90 },
+        ],
+        initialPlacements: placements,
+        operations,
+      });
+      miss = structuredClone(scene.miss);
+    }).check();
+    return { read, player: playerOn(miss, 'bench-red') };
+  };
+  const onRed = (...ids) => ids.map((itemId) => ({ itemId, spotId: 'bench-red' }));
+  const TEMPLATE = { reusable: true, maxCopies: 2 };
+  const COPY_OPS = ['move', 'add-copy', 'remove-copy'];
+  const redBar = (units) => ({ id: 'red-bar', kind: 'bar', label: `Red bar (${units})`, value: units, unitSize: units });
+  const spare = (kind, units, more = {}) => ({ id: 'spare', kind, label: `Spare (${units})`, unitSize: units, ...more });
+  const marker = (span, more = {}) => ({ id: 'extra-marker', kind: 'cover', label: `Extra marker (${span})`, overlayMode: 'bracket-inside-bar', additive: false, unitSize: span, ...more });
+  const hostNamed = (id, units) => new RegExp(`span \\d+ exceeds co-located host "${id}" on "bench-red" \\(${units}\\)`);
+
+  // The spare, the red bar and the bracket are all declared on the red bench. [red bar, spare, bracket span]
+  const SIZES = [[20, 62, 25], [62, 20, 25], [62, 90, 80], [62, 90, 62]];
+  let count = 0;
+  for (const kind of ['piece', 'bar']) {
+    for (const spareFirst of [true, false]) {
+      for (const reversed of [false, true]) {
+        for (const [hostUnits, spareUnits, span] of SIZES) {
+          const build = (more) => {
+            const bars = spareFirst ? [spare(kind, spareUnits, more), redBar(hostUnits)] : [redBar(hostUnits), spare(kind, spareUnits, more)];
+            const placements = onRed('red-bar', 'extra-marker', 'spare');
+            return { items: [...bars, marker(span)], placements: reversed ? placements.reverse() : placements };
+          };
+          const label = `${kind} spare ${spareUnits} ${spareFirst ? 'before' : 'after'} red bar ${hostUnits}, bracket ${span}, placements ${reversed ? 'reversed' : 'as listed'}`;
+
+          // A template: the player starts with the red bar and the bracket only, so the red bar is the host.
+          for (const operations of [['move'], COPY_OPS]) {
+            const { read, player } = probe({ ...build(TEMPLATE), operations });
+            const where = `template, ${label}, ${operations.length > 1 ? 'with' : 'without'} copy operations`;
+            assert.deepEqual([player.there, player.host], [['red-bar', 'extra-marker'], hostUnits], `${where}: what the player starts with`);
+            if (span > hostUnits) {
+              assert.deepEqual([player.drawn, player.errors], [[], [`bracket-exceeds-host:extra-marker:${span}>${hostUnits}`]], where);
+              refused(read, 'P-M1', hostNamed('red-bar', hostUnits));
+              assert.equal(read.problems.length, 1, `${where}: that one problem only`);
+            } else {
+              assert.deepEqual([player.drawn, player.errors], [['extra-marker'], []], where);
+              assert.deepEqual(read.problems, [], where);
+            }
+            count += 1;
+          }
+
+          // The same item as an ordinary token is really there: the first of the two in item order is the host.
+          for (const more of [{}, { reusable: false }]) {
+            const { read, player } = probe(build(more));
+            const [first, firstUnits] = spareFirst ? ['spare', spareUnits] : ['red-bar', hostUnits];
+            const where = `ordinary${'reusable' in more ? ' (reusable: false)' : ''}, ${label}`;
+            assert.deepEqual([player.there, player.host], [spareFirst ? ['spare', 'red-bar', 'extra-marker'] : ['red-bar', 'spare', 'extra-marker'], firstUnits], where);
+            assert.equal(player.errors.length === 0, span <= firstUnits, where);
+            if (span > firstUnits) refused(read, 'P-M1', hostNamed(first, firstUnits));
+            else assert.deepEqual(read.problems, [], where);
+            count += 1;
+          }
+        }
+      }
+    }
+  }
+  assert.equal(count, 128);
+
+  // Chad's four rows (#5350), by name. Template 62 + red 20 + bracket 25: refused. Template 20 + red 62: accepted.
+  refused(probe({ items: [spare('piece', 62, TEMPLATE), redBar(20), marker(25)], placements: onRed('red-bar', 'extra-marker', 'spare') }).read, 'P-M1', hostNamed('red-bar', 20));
+  pass(probe({ items: [spare('piece', 20, TEMPLATE), redBar(62), marker(25)], placements: onRed('red-bar', 'extra-marker', 'spare') }).read);
+  refused(probe({ items: [spare('piece', 90, TEMPLATE), redBar(62), marker(80)], placements: onRed('red-bar', 'extra-marker', 'spare'), operations: COPY_OPS }).read, 'P-M1', hostNamed('red-bar', 62));
+  pass(probe({ items: [spare('piece', 62), redBar(20), marker(25)], placements: onRed('red-bar', 'extra-marker', 'spare') }).read);
+
+  // A template and no real bar on the bench: the bracket has no host there. The loose rule applies
+  // (the longest bar in the scene), as for a bracket that starts in the tray; the template is not a host.
+  for (const kind of ['piece', 'bar']) {
+    const alone = (span) => probe({ items: [spare(kind, 20, TEMPLATE), redBar(62), marker(span)], placements: onRed('extra-marker', 'spare') });
+    const { read, player } = alone(25);
+    assert.deepEqual([player.there, player.host, player.errors], [['extra-marker'], null, []]);
+    pass(read);
+    refused(alone(63).read, 'P-M1', /span 63 exceeds host bar 62$/);
+  }
+
+  // The bracket itself a template: the player puts no copy of it on the bench, so it is not initially placed.
+  // An ordinary bracket of 80 on the red bench is held to the red bar (62); a template bracket to the loose rule.
+  const longBar = { id: 'long-bar', kind: 'bar', label: 'Long bar (100)', unitSize: 100 };
+  const bracketCase = (span, more) => probe({ items: [redBar(62), longBar, marker(span, more)], placements: onRed('red-bar', 'extra-marker'), operations: COPY_OPS });
+  refused(bracketCase(80, {}).read, 'P-M1', hostNamed('red-bar', 62));
+  const templateBracket = bracketCase(80, TEMPLATE);
+  assert.deepEqual([templateBracket.player.there, templateBracket.player.errors], [['red-bar'], []]);
+  pass(templateBracket.read);
+  refused(bracketCase(101, TEMPLATE).read, 'P-M1', /span 101 exceeds host bar 100$/);
+
+  // Bars that give a length as value only (#5337): the template is not among the bars on the bench either.
+  const valueBar = (id, units, more = {}) => ({ id, kind: 'bar', label: `Bar (${units})`, value: units, ...more });
+  const valueCase = (span, more) => probe({ items: [valueBar('spare', 90, more), valueBar('red-bar', 62), marker(span)], placements: onRed('red-bar', 'extra-marker', 'spare') }).read;
+  pass(valueCase(80, {}));
+  refused(valueCase(80, TEMPLATE), 'P-M1', /span 80 exceeds co-located host bar on "bench-red" 62$/);
+  pass(valueCase(62, TEMPLATE));
+  // A template value-only bar and no real bar on the bench: the loose rule again, where a template bar counts.
+  pass(probe({ items: [valueBar('spare', 90, TEMPLATE), valueBar('red-bar', 62), marker(80)], placements: onRed('extra-marker', 'spare') }).read);
+
+  // Two templates ahead of a covered bar and the real host: still the real host.
+  const crowd = (span, capacity = 5) => probe({
+    items: [spare('piece', 90, TEMPLATE), { id: 'spare-2', kind: 'bar', label: 'Spare 2 (80)', unitSize: 80, reusable: true, maxCopies: 1 }, { id: 'covered', kind: 'bar', label: 'Covered bar', unitSize: 70, masked: true }, redBar(62), marker(span)],
+    placements: onRed('spare', 'spare-2', 'covered', 'red-bar', 'extra-marker'),
+    capacity,
+  });
+  assert.deepEqual([crowd(70).player.there, crowd(70).player.host], [['covered', 'red-bar', 'extra-marker'], 62]);
+  refused(crowd(70).read, 'P-M1', hostNamed('red-bar', 62));
+  pass(crowd(62).read);
+  // Not changed here, and the same on both sides: a placement that names a template still takes a place in the
+  // count against the spot's capacity, in the player's model and in the checker, so one place too few is refused.
+  assert.deepEqual(crowd(62, 4).player.there, ['covered', 'red-bar'], 'the player drops the placement past the capacity: the bracket');
+  refused(crowd(62, 4).read, 'P-M1', /initialPlacements exceeds capacity on spot "bench-red"/);
 });
 
 test('P-M4: stageMode validation works with and without structured props', (t) => {
