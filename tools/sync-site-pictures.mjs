@@ -274,6 +274,9 @@ export function compareSitePictures(root, plan) {
 export function syncSitePictures(root = ROOT, { check = false, allowEmptySite = false } = {}) {
   const plan = planSitePictures(root);
   const base = { folders: plan.folders, planned: plan.files.length, missing: [], different: [], extra: [], copied: [], replaced: [], removed: [] };
+  if (typeof allowEmptySite !== 'boolean') {
+    return { ...base, ok: false, problems: [`allowEmptySite must be a boolean (true or false), got ${JSON.stringify(allowEmptySite)}`] };
+  }
   if (plan.problems.length) return { ...base, ok: false, problems: plan.problems };
   const before = compareSitePictures(root, plan);
   if (before.blocked.length) return { ...base, ok: false, problems: before.blocked };
@@ -281,8 +284,8 @@ export function syncSitePictures(root = ROOT, { check = false, allowEmptySite = 
   const clean = before.missing.length + before.different.length + before.extra.length === 0;
   if (check || clean) return { ...result, ok: clean };
 
-  // Wipe-guard: never silently empty an already-populated public root unless explicitly allowed.
-  if (!allowEmptySite) {
+  // Wipe-guard: never silently empty an already-populated public root unless literal true is passed.
+  if (allowEmptySite !== true) {
     const presentFiles = [...walkSite(root).files.keys()];
     const wipeProblems = [];
     for (const relRoot of SITE_PICTURE_ROOTS) {

@@ -455,4 +455,36 @@ test('wipe-guard (#5234/#5235): refuses emptying populated site root without --a
     assert.equal(allowed.removed.length, 14);
     assert.equal(existsSync(path.join(rootB, 'site', 'themes')), false);
   } finally { rmSync(rootB, { recursive: true, force: true }); }
+
+  // Case C (S5b-1): non-boolean allowEmptySite values must fail explicitly with zero mutations across BOTH roots
+  // even when the other root has a pending copy, and unrelated sibling files remain untouched.
+  const rootC = scratch((r) => {
+    writeKit(r, 'test-kit', 1);
+    mkdirSync(path.join(r, 'site', 'themes', 'stale', 'v1'), { recursive: true });
+    writeFileSync(path.join(r, 'site', 'themes', 'stale', 'v1', 'old.svg'), SVG('stale-theme'));
+    mkdirSync(path.join(r, 'site', 'scene-pictures', 'stale', 'v1'), { recursive: true });
+    writeFileSync(path.join(r, 'site', 'scene-pictures', 'stale', 'v1', 'old.svg'), SVG('stale-pack'));
+    writeFileSync(path.join(r, 'site', 'sibling.txt'), 'keep me');
+  });
+  try {
+    const beforeC = listing(rootC);
+    for (const bad of ['false', '0', 1, {}, null]) {
+      const res = syncSitePictures(rootC, { allowEmptySite: bad });
+      assert.equal(res.ok, false, `expected reject for ${JSON.stringify(bad)}`);
+      assert.ok(res.problems.some((p) => /allowEmptySite must be a boolean/.test(p)), `${JSON.stringify(bad)}: ${JSON.stringify(res.problems)}`);
+      assert.deepEqual([res.copied, res.replaced, res.removed], [[], [], []], JSON.stringify(bad));
+      assert.equal(listing(rootC), beforeC, `zero mutations across both roots and sibling for ${JSON.stringify(bad)}`);
+    }
+    const cliBad = spawnSync(process.execPath, [TOOL, '--allow-empty-site=false', '--root', rootC], { encoding: 'utf8' });
+    assert.equal(cliBad.status, 2);
+    assert.equal(listing(rootC), beforeC);
+
+    // Literal boolean true succeeds (copies test-kit/v1 into site/themes and clears stale site/scene-pictures)
+    const ok = syncSitePictures(rootC, { allowEmptySite: true });
+    assert.equal(ok.ok, true);
+    assert.equal(ok.copied.length, 7);
+    assert.equal(ok.removed.length, 2);
+    assert.equal(existsSync(path.join(rootC, 'site', 'scene-pictures')), false);
+    assert.equal(readFileSync(path.join(rootC, 'site', 'sibling.txt'), 'utf8'), 'keep me');
+  } finally { rmSync(rootC, { recursive: true, force: true }); }
 });
