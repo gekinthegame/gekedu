@@ -39,6 +39,7 @@ import {
   computeBarGeometry,
   buildMovableTray,
 } from './story-props.js';
+import { buildSheetsBlock } from './story-sheets.js';
 
 export {
   MAX_ACTIVE_TOKENS,
@@ -221,14 +222,17 @@ function buildStageVisual(payload, motionOn, doc) {
   const art = scene.help?.art ?? scene.art ?? null;
   const theme = payload?.theme ?? null;
   const stageDesc = composeStageDescription(scene);
+  // A plain stage belongs to the scene, not to whichever art is on screen: it is read from the
+  // scene's own art and holds while help shows. Nothing from the theme kit is drawn on it.
+  const plain = scene.art?.stage === 'plain';
   const stage = doc.createElement('div');
-  stage.setAttribute('class', 'story-stage');
+  stage.setAttribute('class', plain ? 'story-stage is-plain' : 'story-stage');
   // The description is printed below as a paragraph inside the stage. Setting it as the
   // stage's label too would give the same words twice, so only a stage with no description
   // keeps a label.
   if (!stageDesc) stage.setAttribute('aria-label', 'Story scene picture');
 
-  const backdropUrl = themeAssetUrl(theme, art?.backdrop ?? 'backdrop');
+  const backdropUrl = plain ? null : themeAssetUrl(theme, art?.backdrop ?? 'backdrop');
   if (backdropUrl) {
     const bg = doc.createElement('img');
     bg.setAttribute('src', backdropUrl);
@@ -239,16 +243,18 @@ function buildStageVisual(payload, motionOn, doc) {
     stage.append(bg);
   }
 
-  const scrim = doc.createElement('div');
-  scrim.setAttribute('class', 'story-stage-scrim');
-  scrim.setAttribute('aria-hidden', 'true');
-  stage.append(scrim);
+  if (!plain) {
+    const scrim = doc.createElement('div');
+    scrim.setAttribute('class', 'story-stage-scrim');
+    scrim.setAttribute('aria-hidden', 'true');
+    stage.append(scrim);
 
-  stage.append(buildAmbientLayer({ art, theme, motionOn, doc }));
+    stage.append(buildAmbientLayer({ art, theme, motionOn, doc }));
+  }
 
   const guideRole = guideRoleFor(payload);
-  const guideUrl = themeAssetUrl(theme, guideRole);
-  const layers = Array.isArray(art?.layers) ? art.layers : [];
+  const guideUrl = plain ? null : themeAssetUrl(theme, guideRole);
+  const layers = !plain && Array.isArray(art?.layers) ? art.layers : [];
   if (layers.length > 0) {
     const layerWrap = doc.createElement('div');
     layerWrap.setAttribute('class', 'story-art-layers');
@@ -350,6 +356,8 @@ export function createStoryPlayer(initialPayload, options = {}) {
   let rootEl = null;
   let destroyed = false;
   let traySession = { key: null, state: null, initialStatus: '' };
+  /** Which sheets' words are showing. Emptied whenever the scene or the reading changes. */
+  let sheetWordsShown = new Set();
   let pendingRetryFocus = false;
 
   const currentMotionOn = () => isMotionAllowed({ motionPref: prefs.motionPref, win });
@@ -658,6 +666,7 @@ export function createStoryPlayer(initialPayload, options = {}) {
       clipUnavailable = false;
       audioStatus = '';
       traySession = { key: null, state: null, initialStatus: '' };
+      sheetWordsShown = new Set();
     }
     if (state.stale) {
       // Any definitive stale reply retires pendingPress so the next submission uses the new token (#4839).
@@ -841,7 +850,16 @@ export function createStoryPlayer(initialPayload, options = {}) {
     }
   }
 
-  function buildHelpPanel(scene, controlsSet, stageText = '') {
+  /** The tray of movable pieces for this scene. Its placements last for one visit to the scene. */
+  function buildTray(scene) {
+    const sessionKey = `${state.lessonId}\0${state.version}\0${state.storyId}\0${scene.id}\0${state.play}`;
+    if (traySession.key !== sessionKey) {
+      traySession = { key: sessionKey, state: null, initialStatus: '' };
+    }
+    return buildMovableTray(scene.help, doc, traySession);
+  }
+
+  function buildHelpPanel(scene, controlsSet, stageText = '', { trayShownAbove = false } = {}) {
     const help = scene?.help;
     if (!help) return null;
     const panel = doc.createElement('div');
@@ -881,13 +899,7 @@ export function createStoryPlayer(initialPayload, options = {}) {
       }
       panel.append(ul);
     }
-    if (help.canMove) {
-      const sessionKey = `${state.lessonId}\0${state.version}\0${state.storyId}\0${scene.id}\0${state.play}`;
-      if (traySession.key !== sessionKey) {
-        traySession = { key: sessionKey, state: null, initialStatus: '' };
-      }
-      panel.append(buildMovableTray(help, doc, traySession));
-    }
+    if (help.canMove && !trayShownAbove) panel.append(buildTray(scene));
     if (controlsSet.has('askGrownUp') && grownupOpen && scene.grownupTip) {
       const tip = doc.createElement('div');
       tip.setAttribute('class', 'story-grownup-tip');
@@ -1035,6 +1047,36 @@ export function createStoryPlayer(initialPayload, options = {}) {
     const { stage: stageEl, stageDesc } = buildStageVisual(state, motionOn, doc);
     root.append(stageEl);
 
+    // The scene's sheets, directly under the stage and above the question. They are built again
+    // from the payload each time; only which words are showing is kept, and only for this scene.
+    const help = scene.help ?? null;
+    const sheetsView = buildSheetsBlock({
+      art: scene.art ?? null,
+      helpArt: help?.art ?? null,
+      marks: help?.canMove ? help.marks : null,
+      model: help?.canMove ? deriveMovableModel(help) : null,
+      scenePictures: state.scenePictures ?? null,
+      shown: sheetWordsShown,
+      doc,
+    });
+    if (sheetsView) root.append(sheetsView.block);
+    // With marks, the pieces show on the sheets, so the tray that works them comes next. The
+    // markers are drawn from the tray's state after each of its redraws, and from nothing else.
+    const trayShownAbove = Boolean(sheetsView?.usable);
+    traySession.onChange = null;
+    if (trayShownAbove) {
+      const trayBox = doc.createElement('div');
+      trayBox.setAttribute('class', 'story-sheet-tray');
+      trayBox.setAttribute('id', 'story-sheet-tray');
+      const tray = buildTray(scene);
+      traySession.onChange = () => sheetsView.sync(traySession.state);
+      sheetsView.sync(traySession.state);
+      trayBox.append(tray);
+      const visit = sheetsView.visitButton(tray);
+      if (visit) trayBox.append(visit);
+      root.append(trayBox);
+    }
+
     // Scene dots (location only)
     const dots = doc.createElement('div');
     dots.setAttribute('class', 'story-dots');
@@ -1168,7 +1210,7 @@ export function createStoryPlayer(initialPayload, options = {}) {
         actionBox.append(fb);
       }
 
-      const helpPanel = buildHelpPanel(scene, controlsSet, stageDesc);
+      const helpPanel = buildHelpPanel(scene, controlsSet, stageDesc, { trayShownAbove });
       if (helpPanel) actionBox.append(helpPanel);
     } else if (state.done) {
       const doneBtn = doc.createElement('button');

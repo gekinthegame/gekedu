@@ -5,7 +5,8 @@ import { api, ApiError, checkpoint, isSuperseded } from './api.js';
 import { signInChangedElsewhere } from './identity.js';
 import { when, onNodeRemoved } from './ui.js';
 import { resolveClipUrl } from './story-ambient.js';
-import { joinOptionsWithPictures, createChoicePictureElement, VOICE_OFF_TEXT } from './story-player.js';
+import { joinOptionsWithPictures, createChoicePictureElement, deriveMovableModel, VOICE_OFF_TEXT } from './story-player.js';
+import { buildSheetsBlock, readSheets } from './story-sheets.js';
 
 const enc = encodeURIComponent;
 
@@ -86,6 +87,25 @@ export function buildParentStoriesCard(data, { apiOrigin = API_ORIGIN, doc = glo
   const pinBits = [];
   if (theme) pinBits.push(`Theme kit: ${theme.themeId} v${theme.version}`);
   if (pack) pinBits.push(`Choice pictures: ${pack.packId} v${pack.version}`);
+  const scenePack = data.scenePictures && typeof data.scenePictures.packId === 'string' && Number.isInteger(data.scenePictures.version) ? data.scenePictures : null;
+  if (scenePack) pinBits.push(`Scene pictures: ${scenePack.packId} v${scenePack.version}`);
+  let sheetBlocks = 0;
+  /** A scene's sheets, drawn by the module the child's page uses, with a line saying what shows when. */
+  const sheetsPreview = (options, notes) => {
+    const view = buildSheetsBlock({ ...options, scenePictures: scenePack, idBase: `pv${sheetBlocks}-sheet`, doc });
+    if (!view) return null;
+    sheetBlocks += 1;
+    const wrap = doc.createElement('div');
+    wrap.setAttribute('class', 'parent-story-sheets');
+    const said = [...notes];
+    if (view.hasIcons) said.push('The small helper pictures show from the second miss.');
+    if (view.usable) said.push('The empty places for pieces show from the third miss.');
+    const note = doc.createElement('p');
+    note.setAttribute('class', 'muted');
+    note.textContent = said.join(' ');
+    wrap.append(note, view.block);
+    return wrap;
+  };
 
   const section = doc.createElement('section');
   section.setAttribute('class', 'card');
@@ -169,6 +189,20 @@ export function buildParentStoriesCard(data, { apiOrigin = API_ORIGIN, doc = glo
 
       const audio = previewAudio(scene.narration?.clipUrl, audioOpts);
       if (audio) sc.append(audio);
+
+      if (scene.art?.stage === 'plain') {
+        const plainNote = doc.createElement('p');
+        plainNote.setAttribute('class', 'muted');
+        plainNote.textContent = 'Plain stage: no backdrop, moving layer or guide picture in this scene.';
+        sc.append(plainNote);
+      }
+      // Help that brings sheets of its own shows them in place of the scene's, so they are drawn apart.
+      const helpHasSheets = readSheets(scene.miss?.art, scenePack).length > 0;
+      const helpParts = scene.miss ? { helpArt: scene.miss.art ?? null, marks: scene.miss.marks ?? null, model: deriveMovableModel(scene.miss) } : {};
+      const ownSheets = sheetsPreview({ art: scene.art ?? null, ...(helpHasSheets ? {} : helpParts) }, ['Sheets the child sees:']);
+      if (ownSheets) sc.append(ownSheets);
+      const helpSheets = helpHasSheets ? sheetsPreview({ art: null, ...helpParts }, ['Sheets while help shows:']) : null;
+      if (helpSheets) sc.append(helpSheets);
 
       if (scene.action?.kind === 'question' && scene.action.question) {
         const q = scene.action.question;

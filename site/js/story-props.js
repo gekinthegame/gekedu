@@ -1478,6 +1478,7 @@ export function buildMovableTray(help, doc = globalThis.document, session = null
       if (focused && !focused.disabled) focused.focus?.();
       else resolveFallback();
     }
+    session?.onChange?.();
   };
 
   redraw();

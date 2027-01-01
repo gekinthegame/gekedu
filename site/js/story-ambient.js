@@ -50,6 +50,25 @@ export function choicePictureUrl(picture, choicePictures, theme) {
   return null;
 }
 
+/** The two kinds of file a scene-picture pack may hold. */
+const SCENE_PICTURE_TYPES = new Set(['svg', 'webp']);
+/** The highest pack version: the version folder has at most six digits (tools/sync-site-pictures.mjs). */
+export const MOST_SCENE_PICTURE_VERSION = 999999;
+
+/**
+ * Same-origin relative URL for one picture of a lesson's pinned scene-picture pack, or null.
+ * Every part is held to a pattern, and nothing from the lesson is used as a free path.
+ */
+export function scenePictureUrl(picture, scenePictures) {
+  if (!picture || typeof picture !== 'object' || !scenePictures || typeof scenePictures !== 'object') return null;
+  const { packId, version } = scenePictures;
+  if (typeof packId !== 'string' || !SAFE_PACK_ID.test(packId)) return null;
+  if (!Number.isInteger(version) || version < 1 || version > MOST_SCENE_PICTURE_VERSION) return null;
+  if (typeof picture.key !== 'string' || !SAFE_KEY.test(picture.key)) return null;
+  if (typeof picture.type !== 'string' || !SCENE_PICTURE_TYPES.has(picture.type)) return null;
+  return `scene-pictures/${packId}/v${version}/${picture.key}.${picture.type}`;
+}
+
 /** Resolve a server-provided relative story media clip URL against API_ORIGIN. */
 export function resolveClipUrl(clipUrl, apiOrigin = '') {
   if (typeof clipUrl !== 'string' || !SAFE_STORY_MEDIA.test(clipUrl)) return null;

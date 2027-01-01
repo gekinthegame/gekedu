@@ -50,12 +50,16 @@
   flex-wrap: wrap;
   gap: 0.45rem;
   align-items: center;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .story-voice-wrap {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.4rem;
+  min-width: 0;
   max-width: 100%;
 }
 
@@ -74,7 +78,8 @@
   background: var(--card);
   color: var(--ink);
   padding: 0.35rem 0.6rem;
-  max-width: 14rem;
+  /* Never wider than the screen, at any text size: the page does not scroll sideways. */
+  max-width: min(14rem, 100%);
 }
 
 .story-player button {
@@ -937,6 +942,290 @@ body.reduced-motion .ambient-critter {
   margin: 0;
   font-family: var(--font-round);
   color: var(--navy);
+}
+
+/* Picture sheets of a scene (site/js/story-sheets.js): directly under the stage, on the card
+   surface, never over the backdrop. The class names are this block's own: the sign-in picture grid
+   (.pictures in style.css) caps its width, and a sheet must never take that cap. */
+.story-stage.is-plain {
+  min-height: 0;
+  background: var(--card);
+  padding: 0.75rem;
+}
+
+.story-sheets {
+  container-type: inline-size;
+  container-name: story-sheets;
+  margin: 0 0 1rem;
+}
+
+/* Two layouts only: one column, or side by side once the block itself is 688 px wide. The switch is
+   on the block's own width in pixels, so it does not move with the text size: three across, a
+   picture is never under 220 px. */
+.story-sheets-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  align-items: start;
+}
+
+@container story-sheets (min-width: 688px) {
+  .story-sheets-grid[data-count="2"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .story-sheets-grid[data-count="3"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* A sheet is its card and 30 px of room above it, where the tab of a whole-picture place stands.
+   The card's border is the picture's frame: a picture is 4 px narrower than its card. */
+.story-sheet {
+  position: relative;
+  box-sizing: border-box;
+  min-width: 0;
+  padding-top: 30px;
+  color: var(--ink);
+}
+
+.story-sheet:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.story-sheet-card {
+  box-sizing: border-box;
+  background: var(--card);
+  border: 2px solid var(--navy);
+  border-radius: 0 0 6px 6px;
+}
+
+/* The heading's row keeps room for a marker (24 px) and a helper icon (40 px) from the start, so a
+   sheet is the same size before help and with it. */
+.story-sheet-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 8px;
+}
+
+.story-sheet-heading {
+  flex: 1 1 auto;
+  margin: 0;
+  min-width: 0;
+  font-family: var(--font-round);
+  font-size: 1.125rem;
+  line-height: 1.25;
+  color: var(--navy);
+  overflow-wrap: anywhere;
+}
+
+.story-sheet-slot {
+  flex: 0 0 auto;
+  display: block;
+  line-height: 0;
+}
+
+.story-sheet-slot.is-mark {
+  width: 24px;
+  height: 24px;
+}
+
+.story-sheet-slot.is-icon {
+  width: 40px;
+  height: 40px;
+}
+
+.story-sheet-icon {
+  display: block;
+  width: 40px;
+  height: 40px;
+}
+
+.story-sheet-head + .story-sheet-picture {
+  border-top: 2px solid var(--navy);
+}
+
+.story-sheet-picture {
+  position: relative;
+  line-height: 0;
+}
+
+.story-sheet-picture > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* A caption, and each line of a text card, keeps a margin at its start for a marker. */
+.story-sheet-caption,
+.story-sheet-line {
+  position: relative;
+  box-sizing: border-box;
+  margin: 0;
+  min-height: 32px;
+  padding: 4px 8px 4px 40px;
+  overflow-wrap: anywhere;
+}
+
+.story-sheet-caption {
+  border-top: 2px solid var(--navy);
+  font-weight: 650;
+}
+
+.story-sheet-line + .story-sheet-line {
+  border-top: 1px solid var(--line);
+}
+
+.story-sheet-head + .story-sheet-line {
+  border-top: 2px solid var(--navy);
+}
+
+/* Where a caption would sit, covered: a blank strip with no words behind it. */
+.story-sheet-cover {
+  box-sizing: border-box;
+  height: 32px;
+  border-top: 2px solid var(--navy);
+  background: var(--line);
+}
+
+.story-player button.story-sheet-words-btn,
+.story-sheet-words-btn {
+  display: block;
+  box-sizing: border-box;
+  min-height: 48px;
+  max-width: calc(100% - 16px);
+  margin: 8px;
+  font-size: 0.9375rem;
+  white-space: normal;
+  text-align: left;
+}
+
+.story-sheet-words-btn[aria-expanded="true"] {
+  background: var(--sun-soft);
+}
+
+.story-sheet-words {
+  margin: 0 8px 8px;
+  font-size: var(--text-small);
+  overflow-wrap: anywhere;
+}
+
+.story-sheet-words[hidden],
+.story-sheet-words-btn[hidden],
+.story-sheet-picture[hidden] {
+  display: none;
+}
+
+/* A place for a moved piece. Every place is the same 24 px box, empty or filled, wherever it sits;
+   none is set apart. Markers are pictures of what the tray says and are hidden from assistive
+   technology in the markup. */
+.story-mark {
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  border: 2px dashed var(--navy);
+  border-radius: 50%;
+  background: var(--card);
+  box-shadow: 0 0 0 1px var(--card);
+  color: var(--navy);
+  font: 700 13px/20px var(--font-round);
+  text-align: center;
+  vertical-align: middle;
+  pointer-events: none;
+  user-select: none;
+}
+
+.story-mark.is-filled {
+  border-style: solid;
+  border-color: var(--card);
+  background: var(--navy);
+  box-shadow: 0 0 0 1px var(--navy);
+  color: var(--card);
+}
+
+.story-mark.is-filled.is-note {
+  border-color: var(--navy);
+  border-radius: 4px;
+  background: var(--sun);
+  box-shadow: 0 0 0 1px var(--card);
+  color: var(--navy);
+}
+
+/* On a picture: the anchor's point is the middle of the place. */
+.story-mark[data-mark-at="picture"] {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+
+.story-sheet-caption > .story-mark,
+.story-sheet-line > .story-mark {
+  position: absolute;
+  left: 8px;
+  top: 4px;
+}
+
+/* The whole picture's place: a tab standing on the top corner of the frame, outside the artwork. */
+.story-mark-tab {
+  position: absolute;
+  top: 0;
+  right: 0;
+  box-sizing: border-box;
+  width: 36px;
+  height: 30px;
+  padding: 4px 4px 0;
+  border: 2px solid var(--navy);
+  border-bottom: 0;
+  border-radius: 6px 6px 0 0;
+  background: var(--card);
+  line-height: 0;
+}
+
+/* The picture could not be drawn: each anchored spot has a row of its own under the words. */
+.story-mark-rows {
+  list-style: none;
+  margin: 0 8px 8px;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.story-mark-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+}
+
+.story-mark-row-label {
+  font-size: var(--text-small);
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.story-sheet-tray {
+  margin: 0 0 1rem;
+}
+
+.story-sheet-tray > .story-movable {
+  margin-top: 0;
+}
+
+.story-visit {
+  margin: 0.5rem 0 0;
+}
+
+.story-player button.story-sheet-return,
+.story-sheet-return {
+  display: block;
+  margin: 8px;
+}
+
+.parent-story-sheets {
+  margin: 0.5rem 0;
 }
 
 /* Parent preview cards */
