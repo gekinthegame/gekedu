@@ -305,11 +305,11 @@ test('a made-up project: anything wrong under assets/ stops the run before a sin
     ['an unsafe theme folder name', (root) => { goodProject(root); mkdirSync(path.join(root, 'assets', 'themes', 'Bad_Name', 'v1'), { recursive: true }); }, /assets\/themes\/Bad_Name: is not a safe theme id/],
     ['a folder that is not a version', (root) => { goodProject(root); mkdirSync(path.join(root, 'assets', 'themes', 'test-kit', 'latest')); }, /test-kit\/latest: is not a version folder/],
     ['an SVG with a script', (root) => { writeKit(root, 'test-kit', 1); const bytes = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>'); writeFileSync(kitFile(root, 'badge.svg'), bytes); const file = kitFile(root, 'theme.json'); const m = JSON.parse(readFileSync(file, 'utf8')); m.assets.badge = { path: 'badge.svg', bytes: bytes.length, sha256: sha(bytes) }; writeFileSync(file, JSON.stringify(m)); }, /badge\.svg: holds a script element/],
-    ['an SVG with an on… attribute', (root) => { writePack(root, '2-ela-test-pack', 1, { pictures: { 'trail-map': { type: 'svg', bytes: Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" onload="x()"></svg>') } } }); }, /trail-map\.svg: holds an on… attribute/],
-    ['a pack picture of another type', (root) => { writePack(root, '2-ela-test-pack', 1, { pictures: { 'trail-map': { type: 'png', bytes: Buffer.from('png bytes') } } }); }, /"trail-map" must have type svg or webp/],
-    ['a pack picture whose type is a path', (root) => { writePack(root, '2-ela-test-pack', 1, { manifestEdit: (m) => { m.pictures['trail-map'].type = 'svg/../../manifest.json'; } }); }, /"trail-map" must have type svg or webp/],
-    ['an unsafe pack picture key', (root) => { writePack(root, '2-ela-test-pack', 1, { manifestEdit: (m) => { m.pictures['../manifest'] = { ...m.pictures['trail-map'] }; } }); }, /"\.\.\/manifest" is not a safe picture key/],
-    ['a pack manifest naming another pack', (root) => { writePack(root, '2-ela-test-pack', 1, { manifestEdit: (m) => { m.packId = '2-ela-other'; } }); }, /manifest\.json: names "2-ela-other" version 1, not its own folder/],
+    ['an SVG with an on… attribute', (root) => { writeKit(root, 'test-kit', 1); writePack(root, '2-ela-test-pack', 1, { pictures: { 'trail-map': { type: 'svg', bytes: Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" onload="x()"></svg>') } } }); }, /trail-map\.svg: holds an on… attribute/],
+    ['a pack picture of another type', (root) => { writeKit(root, 'test-kit', 1); writePack(root, '2-ela-test-pack', 1, { pictures: { 'trail-map': { type: 'png', bytes: Buffer.from('png bytes') } } }); }, /"trail-map" must have type svg or webp/],
+    ['a pack picture whose type is a path', (root) => { writeKit(root, 'test-kit', 1); writePack(root, '2-ela-test-pack', 1, { manifestEdit: (m) => { m.pictures['trail-map'].type = 'svg/../../manifest.json'; } }); }, /"trail-map" must have type svg or webp/],
+    ['an unsafe pack picture key', (root) => { writeKit(root, 'test-kit', 1); writePack(root, '2-ela-test-pack', 1, { manifestEdit: (m) => { m.pictures['../manifest'] = { ...m.pictures['trail-map'] }; } }); }, /"\.\.\/manifest" is not a safe picture key/],
+    ['a pack manifest naming another pack', (root) => { writeKit(root, 'test-kit', 1); writePack(root, '2-ela-test-pack', 1, { manifestEdit: (m) => { m.packId = '2-ela-other'; } }); }, /manifest\.json: names "2-ela-other" version 1, not its own folder/],
     ['an unsafe pack folder name', (root) => { goodProject(root); mkdirSync(path.join(root, 'assets', 'scene-pictures', 'not-a-grade-pack', 'v1'), { recursive: true }); }, /scene-pictures\/not-a-grade-pack: is not a safe pack id/],
     ['a pack picture changed after its manifest was written', (root) => { goodProject(root); writeFileSync(path.join(root, 'assets', 'scene-pictures', '2-ela-test-pack', 'v1', 'bird-perch.webp'), 'made-up webp bytes for the COVERED picture'); }, /bird-perch\.webp: its SHA-256 differs from its manifest/],
   ];
@@ -366,7 +366,7 @@ test('the command refuses arguments it does not know, before doing anything', ()
   const root = scratch(goodProject);
   try {
     const before = listing(root);
-    for (const args of [['--force'], ['--root', root, '--force'], ['--force', '--root', root], ['--root'], ['--root', '--check'], [root]]) {
+    for (const args of [['--force'], ['--root', root, '--force'], ['--force', '--root', root], ['--root'], ['--root', '--check'], ['--allow-empty'], [root]]) {
       const cli = spawnSync(process.execPath, [TOOL, ...args], { encoding: 'utf8' });
       assert.equal(cli.status, 2, args.join(' '));
       assert.match(cli.stderr, /Usage: node tools\/sync-site-pictures\.mjs/);
@@ -374,4 +374,85 @@ test('the command refuses arguments it does not know, before doing anything', ()
     }
     assert.equal(listing(root), before, 'no run was started');
   } finally { rmSync(root, { recursive: true, force: true }); }
+});
+
+test('source-root and empty-folder guards (#5234/#5235): missing/symlinked assets, missing assets/themes, empty id folders', () => {
+  const targetDir = mkdtempSync(path.join(tmpdir(), 'gek-site-pictures-target-'));
+  try {
+    writeKit(targetDir, 'test-kit', 1);
+    const cases = [
+      ['missing assets/', () => {}, /assets: is missing/],
+      ['symlinked assets/', (root) => { symlinkSync(path.join(targetDir, 'assets'), path.join(root, 'assets')); }, /assets: is not a real folder/],
+      ['assets/ is a file', (root) => { writeFileSync(path.join(root, 'assets'), 'not a dir'); }, /assets: is not a real folder/],
+      ['missing assets/themes/', (root) => { mkdirSync(path.join(root, 'assets'), { recursive: true }); }, /assets\/themes: is missing/],
+      ['symlinked assets/themes/', (root) => { mkdirSync(path.join(root, 'assets'), { recursive: true }); symlinkSync(path.join(targetDir, 'assets', 'themes'), path.join(root, 'assets', 'themes')); }, /assets\/themes: is not a real folder/],
+      ['symlinked assets/scene-pictures/', (root) => { writeKit(root, 'test-kit', 1); symlinkSync(targetDir, path.join(root, 'assets', 'scene-pictures')); }, /assets\/scene-pictures: is not a real folder/],
+      ['empty theme id folder', (root) => { writeKit(root, 'test-kit', 1); mkdirSync(path.join(root, 'assets', 'themes', 'empty-kit'), { recursive: true }); }, /assets\/themes\/empty-kit: has no version folders/],
+      ['empty pack id folder', (root) => { writeKit(root, 'test-kit', 1); mkdirSync(path.join(root, 'assets', 'scene-pictures', '2-ela-empty-pack'), { recursive: true }); }, /assets\/scene-pictures\/2-ela-empty-pack: has no version folders/],
+    ];
+    for (const [name, build, expected] of cases) {
+      const root = scratch(build);
+      try {
+        const before = listing(root);
+        const checked = syncSitePictures(root, { check: true });
+        assert.equal(checked.ok, false, `${name}: --check fails`);
+        assert.ok(checked.problems.some((p) => expected.test(p)), `${name}: ${JSON.stringify(checked.problems)}`);
+        const written = syncSitePictures(root);
+        assert.equal(written.ok, false, `${name}: write fails`);
+        assert.ok(written.problems.some((p) => expected.test(p)), `${name}: ${JSON.stringify(written.problems)}`);
+        assert.equal(listing(root), before, `${name}: nothing changed in site/`);
+        const cli = spawnSync(process.execPath, [TOOL, '--root', root], { encoding: 'utf8' });
+        assert.equal(cli.status, 1, `${name}: CLI exits 1`);
+        assert.match(cli.stderr, expected, name);
+      } finally { rmSync(root, { recursive: true, force: true }); }
+    }
+  } finally { rmSync(targetDir, { recursive: true, force: true }); }
+});
+
+test('wipe-guard (#5234/#5235): refuses emptying populated site root without --allow-empty-site, allows with flag, --check still reports mismatch', () => {
+  // Case A: wiping site/scene-pictures/ when assets/scene-pictures/ is removed
+  const rootA = scratch(goodProject);
+  try {
+    assert.equal(syncSitePictures(rootA).ok, true);
+    const beforeWipe = listing(rootA);
+    rmSync(path.join(rootA, 'assets', 'scene-pictures'), { recursive: true, force: true });
+
+    const checked = syncSitePictures(rootA, { check: true });
+    assert.equal(checked.ok, false);
+    assert.deepEqual(checked.problems, []);
+    assert.equal(checked.extra.length, 2);
+
+    const refused = syncSitePictures(rootA);
+    assert.equal(refused.ok, false);
+    assert.ok(refused.problems.some((p) => /site\/scene-pictures: refusing to remove all 2 existing files/.test(p)), JSON.stringify(refused.problems));
+    assert.equal(listing(rootA), beforeWipe, 'existing populated site/scene-pictures/ stayed intact');
+
+    const cliRefused = spawnSync(process.execPath, [TOOL, '--root', rootA], { encoding: 'utf8' });
+    assert.equal(cliRefused.status, 1);
+    assert.match(cliRefused.stderr, /--allow-empty-site/);
+    assert.equal(listing(rootA), beforeWipe);
+
+    const cliAllowed = spawnSync(process.execPath, [TOOL, '--allow-empty-site', '--root', rootA], { encoding: 'utf8' });
+    assert.equal(cliAllowed.status, 0, cliAllowed.stderr);
+    assert.equal(existsSync(path.join(rootA, 'site', 'scene-pictures')), false);
+    assert.equal(syncSitePictures(rootA, { check: true }).ok, true);
+  } finally { rmSync(rootA, { recursive: true, force: true }); }
+
+  // Case B: wiping site/themes/ when assets/themes/ becomes empty
+  const rootB = scratch(goodProject);
+  try {
+    assert.equal(syncSitePictures(rootB).ok, true);
+    const beforeWipe = listing(rootB);
+    rmSync(path.join(rootB, 'assets', 'themes', 'test-kit'), { recursive: true, force: true });
+
+    const refused = syncSitePictures(rootB);
+    assert.equal(refused.ok, false);
+    assert.ok(refused.problems.some((p) => /site\/themes: refusing to remove all 14 existing files/.test(p)), JSON.stringify(refused.problems));
+    assert.equal(listing(rootB), beforeWipe, 'existing populated site/themes/ stayed intact');
+
+    const allowed = syncSitePictures(rootB, { allowEmptySite: true });
+    assert.equal(allowed.ok, true);
+    assert.equal(allowed.removed.length, 14);
+    assert.equal(existsSync(path.join(rootB, 'site', 'themes')), false);
+  } finally { rmSync(rootB, { recursive: true, force: true }); }
 });
