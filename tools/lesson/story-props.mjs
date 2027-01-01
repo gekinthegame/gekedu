@@ -288,8 +288,10 @@ export function checkMissPropsShape(lesson, miss, clip, fail) {
     }
   }
 
-  // Bracket-inside-bar numeric bound (#5075, PC-2): prefer co-located host bars on the
-  // bracket's initial spot so an unrelated spare or other-bench bar cannot mask a mismatch.
+  // Bracket-inside-bar numeric bound (#5075, PC-2): for an initially placed bracket, match
+  // site/js/story-props.js:253 — pick the FIRST token on initialSpot in movableItems order
+  // with masked !== true, additive !== false, and positive finite unitSize (regardless of kind).
+  // Fall back to co-located value-only host bars, then scene-wide eligible host bars if none exist.
   const sceneHostLens = miss.movableItems.map(hostLenOf).filter((n) => n !== null);
   for (const [i, it] of miss.movableItems.entries()) {
     if (!isObject(it) || it.overlayMode !== 'bracket-inside-bar') continue;
@@ -300,18 +302,37 @@ export function checkMissPropsShape(lesson, miss, clip, fail) {
       continue;
     }
     const initialSpot = initialSpotOf.get(it.id);
-    const coLocatedHostLens = initialSpot
-      ? miss.movableItems
+    if (initialSpot) {
+      const playerHost = miss.movableItems.find((h) => (
+        isObject(h) &&
+        initialSpotOf.get(h.id) === initialSpot &&
+        h.masked !== true &&
+        h.additive !== false &&
+        Number.isFinite(h.unitSize) &&
+        h.unitSize > 0
+      ));
+      if (playerHost) {
+        if (span > playerHost.unitSize) {
+          fail('P-M1', `${where}.movableItems[${i}]: bracket-inside-bar span ${span} exceeds co-located host "${playerHost.id}" on "${initialSpot}" (${playerHost.unitSize})`);
+        }
+        continue;
+      }
+      const coLocatedValueBarLens = miss.movableItems
         .filter((bar) => isObject(bar) && initialSpotOf.get(bar.id) === initialSpot)
         .map(hostLenOf)
-        .filter((n) => n !== null)
-      : [];
-    const candidateLens = coLocatedHostLens.length > 0 ? coLocatedHostLens : sceneHostLens;
-    if (candidateLens.length > 0) {
-      const maxHost = Math.max(...candidateLens);
+        .filter((n) => n !== null);
+      if (coLocatedValueBarLens.length > 0) {
+        const maxHost = Math.max(...coLocatedValueBarLens);
+        if (span > maxHost) {
+          fail('P-M1', `${where}.movableItems[${i}]: bracket-inside-bar span ${span} exceeds co-located host bar on "${initialSpot}" ${maxHost}`);
+        }
+        continue;
+      }
+    }
+    if (sceneHostLens.length > 0) {
+      const maxHost = Math.max(...sceneHostLens);
       if (span > maxHost) {
-        const scope = coLocatedHostLens.length > 0 ? `co-located host bar on "${initialSpot}"` : 'host bar';
-        fail('P-M1', `${where}.movableItems[${i}]: bracket-inside-bar span ${span} exceeds ${scope} ${maxHost}`);
+        fail('P-M1', `${where}.movableItems[${i}]: bracket-inside-bar span ${span} exceeds host bar ${maxHost}`);
       }
     }
   }

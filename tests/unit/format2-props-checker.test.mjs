@@ -399,17 +399,72 @@ test('PC-2 (#5329): P-M1 compares bracket-inside-bar against co-located host bar
   refused(
     fixture(t, mkPlaced({ markerSpan: 80, extraBar: { id: 'spare-bar', label: 'Spare bar', kind: 'bar', unitSize: 100 } })).check(),
     'P-M1',
-    /co-located host bar on "bench-red" 62/,
+    /co-located host "red-bar" on "bench-red" \(62\)/,
   );
   // 90-unit bar on bench-blue cannot validate 80 inside 62 on bench-red
   refused(
     fixture(t, mkPlaced({ markerSpan: 80, extraBar: { id: 'blue-bar', label: 'Blue bar', kind: 'bar', unitSize: 90, placeOn: 'bench-blue' } })).check(),
     'P-M1',
-    /co-located host bar on "bench-red" 62/,
+    /co-located host "red-bar" on "bench-red" \(62\)/,
   );
   // Valid 25/62 and boundary 62/62 pass cleanly
   pass(fixture(t, mkPlaced({ markerSpan: 25, extraBar: { id: 'blue-bar', label: 'Blue bar', kind: 'bar', unitSize: 90, placeOn: 'bench-blue' } })).check());
   pass(fixture(t, mkPlaced({ markerSpan: 62, extraBar: { id: 'blue-bar', label: 'Blue bar', kind: 'bar', unitSize: 90, placeOn: 'bench-blue' } })).check());
+});
+
+test('PC-2 v3 (#5340): P-M1 selects FIRST eligible positive unitSize token in movableItems order (matching story-props.js:253)', (t) => {
+  const mkMulti = ({ items, placements }) => ({ scene }) => {
+    scene.miss.interactionMode = 'scaled-bar-compare';
+    scene.miss.movableItems = items;
+    scene.miss.spots = [{ id: 'bench-red', label: 'Red bench', capacity: 3, scaleMax: 90 }];
+    scene.miss.initialPlacements = placements;
+  };
+  const secondBar = { id: 'second-bar', kind: 'bar', label: 'Other bar (20)', value: 20, unitSize: 20 };
+  const redBar = { id: 'red-bar', kind: 'bar', label: 'Red bar (62)', value: 62, unitSize: 62 };
+  const longBar = { id: 'long-bar', kind: 'bar', label: 'Long bar (90)', value: 90, unitSize: 90 };
+  const piece20 = { id: 'small-piece', kind: 'piece', label: 'Small piece (20)', unitSize: 20, additive: true };
+  const marker = (span) => ({ id: 'extra-marker', kind: 'cover', label: `Extra marker (${span})`, overlayMode: 'bracket-inside-bar', additive: false, unitSize: span });
+
+  const orderA = (a, b) => [
+    { itemId: a.id, spotId: 'bench-red' },
+    { itemId: b.id, spotId: 'bench-red' },
+    { itemId: 'extra-marker', spotId: 'bench-red' },
+  ];
+  const orderB = (a, b) => [
+    { itemId: 'extra-marker', spotId: 'bench-red' },
+    { itemId: b.id, spotId: 'bench-red' },
+    { itemId: a.id, spotId: 'bench-red' },
+  ];
+
+  // second-bar (20) prepended before red-bar (62): FAIL P-M1 in both initialPlacements orders
+  for (const [name, placements] of [['forward', orderA(secondBar, redBar)], ['reversed', orderB(secondBar, redBar)]]) {
+    refused(
+      fixture(t, mkMulti({ items: [secondBar, redBar, marker(25)], placements })).check(),
+      'P-M1',
+      /co-located host "second-bar" on "bench-red" \(20\)/,
+    );
+    // red-bar (62) first before second-bar (20): PASS in both initialPlacements orders
+    pass(fixture(t, mkMulti({ items: [redBar, secondBar, marker(25)], placements }), {}).check(), name);
+  }
+
+  // red-bar (62) before long-bar (90): spans 63/80/90 fail, 62 passes in both placement orders
+  for (const placements of [orderA(redBar, longBar), orderB(redBar, longBar)]) {
+    for (const span of [63, 80, 90]) {
+      refused(
+        fixture(t, mkMulti({ items: [redBar, longBar, marker(span)], placements })).check(),
+        'P-M1',
+        /co-located host "red-bar" on "bench-red" \(62\)/,
+      );
+    }
+    pass(fixture(t, mkMulti({ items: [redBar, longBar, marker(62)], placements })).check());
+  }
+
+  // Non-bar piece (kind: 'piece', unitSize: 20, additive: true) before red-bar (62): FAIL P-M1
+  refused(
+    fixture(t, mkMulti({ items: [piece20, redBar, marker(25)], placements: orderA(piece20, redBar) })).check(),
+    'P-M1',
+    /co-located host "small-piece" on "bench-red" \(20\)/,
+  );
 });
 
 test('P-M4: stageMode validation works with and without structured props', (t) => {
