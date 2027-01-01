@@ -390,3 +390,100 @@ test('S1-4 (#5253): VP3 catches hidden dot-files; VP4 catches truncated header-o
     assert.ok(verifyScenePicturePack(dir).errors.some((e) => e.includes('VP4 icon-map must contain exactly one <svg>')));
   });
 });
+
+test('S1-1 v3 (#5267): VP13 rejects spaced unicode fraction, parenthesized extra/competing count, and signed negative count', () => {
+  const tripPairs = [['Grass', 4], ['Moss', 2], ['Bark', 3]];
+  for (const [name, badText] of [
+    ['spaced unicode fraction 4 ½', 'Trips to the arch. Grass has 4 ½ blocks, Moss has 2 blocks, and Bark has 3 blocks.'],
+    ['parenthesized extra pair', 'Trips to the arch. Grass has 4 blocks, Moss has 2 blocks, and Bark has 3 blocks. (Pine, 2.)'],
+    ['parenthesized competing count', 'Trips to the arch. Grass has 4 blocks, Moss has 2 blocks, and Bark has 3 blocks. Grass (1 block).'],
+    ['signed negative competing count', 'Trips to the arch. Grass has 4 blocks, Moss has 2 blocks, and Bark has 3 blocks. Grass, -1.'],
+  ]) {
+    const r = classifyPairsInText(badText, tripPairs);
+    assert.equal(r.ok, false, `expected reject for [${name}], got ${JSON.stringify(r)}`);
+  }
+  // Real complete trips alt & full w-graph remain clean
+  const realTrips = 'A horizontal block graph titled Trips to the arch. Bottom scale ticks 0 to 4, 1 block equals 1 trip. Grass has 4 blocks, Moss has 2 blocks, and Bark has 3 blocks.';
+  assert.equal(classifyPairsInText(realTrips, tripPairs).ok, true);
+  assert.equal(classifyPairsInText(FULL_W_GRAPH, [['May', 6], ['June', 4], ['July', 9]]).ok, true);
+});
+
+test('S1-2 v3 (#5267): VP12 respects !important priority and CSS Fonts 4 numeric font-weight range (1..1000)', () => {
+  for (const [name, snippet] of [
+    ['font-size:10px!important followed by font-size:24px', '<text x="10" y="10" style="font-size:10px!important;font-size:24px">Test</text>'],
+    ['parent transform:scale(.5)!important followed by scale(1)', '<g style="transform:scale(.5)!important;transform:scale(1)"><text x="10" y="10" font-size="24">Test</text></g>'],
+    ['font shorthand with numeric weight 550 and 10px size', '<text x="10" y="10" style="font:550 10px sans-serif">Test</text>'],
+    ['font shorthand with weight 1000 and 13pt (17.33px) size', '<text x="10" y="10" style="font:1000 13pt sans-serif">Test</text>'],
+  ]) {
+    withTempPack((dir) => {
+      const f = path.join(dir, 'paths.svg');
+      fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace('</svg>', `${snippet}</svg>`));
+      const m = JSON.parse(fs.readFileSync(path.join(dir, 'manifest.json'), 'utf8'));
+      writeManifest(dir, m, ['paths']);
+      assert.ok(verifyScenePicturePack(dir).errors.some((e) => e.includes('VP12 paths')), `expected VP12 for [${name}]`);
+    });
+  }
+  // Valid font:550 18px sans-serif passes (weight 550, size 18px = 5.625%)
+  withTempPack((dir) => {
+    const f = path.join(dir, 'paths.svg');
+    fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace('</svg>', '<text x="10" y="10" style="font:550 18px sans-serif">Test</text></svg>'));
+    const m = JSON.parse(fs.readFileSync(path.join(dir, 'manifest.json'), 'utf8'));
+    writeManifest(dir, m, ['paths']);
+    assert.deepEqual(verifyScenePicturePack(dir).errors, []);
+  });
+});
+
+test('S1-3 v3 (#5267): VP8 rejects xml:base outside doc, relative paths and mailto: in manifest text; keeps prose "Data:" valid', () => {
+  withTempPack((dir) => {
+    const f = path.join(dir, 'paths.svg');
+    fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace('</svg>', '<g xml:base="palette.svg"><use href="#swatch"/></g></svg>'));
+    const m = JSON.parse(fs.readFileSync(path.join(dir, 'manifest.json'), 'utf8'));
+    writeManifest(dir, m, ['paths']);
+    assert.ok(verifyScenePicturePack(dir).errors.some((e) => e.includes('VP8 paths') && e.includes('xml:base')));
+  });
+  for (const [name, alt] of [
+    ['relative path in manifest', 'Use the map at ../other.svg#town.'],
+    ['mailto in manifest', 'Write to mailto:test@example.invalid.'],
+  ]) {
+    withTempPack((dir) => {
+      const m = JSON.parse(fs.readFileSync(path.join(dir, 'manifest.json'), 'utf8'));
+      m.pictures.paths.alt = alt;
+      writeManifest(dir, m);
+      assert.ok(verifyScenePicturePack(dir).errors.some((e) => e.includes('VP8 external URLs in manifest.json')), `expected VP8 for [${name}]`);
+    });
+  }
+  withTempPack((dir) => {
+    const m = JSON.parse(fs.readFileSync(path.join(dir, 'manifest.json'), 'utf8'));
+    m.pictures.paths.alt = 'Data: count three stops.';
+    writeManifest(dir, m);
+    assert.deepEqual(verifyScenePicturePack(dir).errors, []);
+  });
+});
+
+test('S1-4 v3 (#5267): VP4 rejects repeated attr, bare attr, unescaped "&", and length-matched truncated 32B/64B WebPs', () => {
+  for (const [name, mutate] of [
+    ['repeated width attribute', (s) => s.replace('width="128"', 'width="128" width="128"')],
+    ['bare attribute', (s) => s.replace('<svg ', '<svg broken ')],
+    ['unescaped ampersand in title', (s) => s.replace('</svg>', '<title>Map & Trail</title></svg>')],
+  ]) {
+    withTempPack((dir) => {
+      const f = path.join(dir, 'icon-map.svg');
+      fs.writeFileSync(f, mutate(fs.readFileSync(f, 'utf8')));
+      const m = JSON.parse(fs.readFileSync(path.join(dir, 'manifest.json'), 'utf8'));
+      writeManifest(dir, m, ['icon-map']);
+      assert.ok(verifyScenePicturePack(dir).errors.some((e) => e.includes('VP4 icon-map invalid XML')), `expected VP4 XML error for [${name}]`);
+    });
+  }
+  for (const len of [32, 64]) {
+    withTempPack((dir) => {
+      const f = path.join(dir, 'bird-perch.webp');
+      const truncated = Buffer.from(fs.readFileSync(f).subarray(0, len));
+      truncated.writeUInt32LE(len - 8, 4);
+      truncated.writeUInt32LE(len - 20, 16);
+      fs.writeFileSync(f, truncated);
+      const m = JSON.parse(fs.readFileSync(path.join(dir, 'manifest.json'), 'utf8'));
+      writeManifest(dir, m, ['bird-perch']);
+      assert.ok(verifyScenePicturePack(dir).errors.some((e) => e.includes('VP4 bird-perch invalid WebP')), `expected VP4 WebP error for ${len}B`);
+    });
+  }
+});

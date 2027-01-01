@@ -5,6 +5,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 
 export const SAFE_PACK_ID = /^(?:k|[1-5])-[a-z0-9][a-z0-9-]{0,40}$/;
 export const SAFE_KEY = /^[a-z0-9][a-z0-9-]{0,40}$/;
@@ -30,11 +31,47 @@ const NON_CATEGORY_WORDS = new Set([
 const sha256 = (buf) => crypto.createHash('sha256').update(buf).digest('hex');
 const isPlainObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 
+let pilWebpAvailable = null;
+const verifiedWebpDigests = new Set();
+
+function decodeWebpWithPil(buf, expectedW, expectedH) {
+  if (pilWebpAvailable === false) return true;
+  const digest = sha256(buf);
+  if (verifiedWebpDigests.has(digest)) return true;
+  const py = [
+    'import io, sys',
+    'try:',
+    '  from PIL import Image',
+    'except ImportError:',
+    '  sys.exit(42)',
+    'try:',
+    '  im = Image.open(io.BytesIO(sys.stdin.buffer.read()))',
+    '  if im.format != "WEBP": sys.exit(2)',
+    '  im.load()',
+    '  print(f"{im.size[0]}x{im.size[1]}")',
+    'except Exception:',
+    '  sys.exit(3)',
+  ].join('\n');
+  try {
+    const out = execFileSync('python3', ['-c', py], { input: buf, encoding: 'utf8', stdio: ['pipe', 'pipe', 'ignore'] }).trim();
+    pilWebpAvailable = true;
+    if (out !== `${expectedW}x${expectedH}`) return false;
+    verifiedWebpDigests.add(digest);
+    return true;
+  } catch (err) {
+    if (err.status === 42 || err.code === 'ENOENT') {
+      pilWebpAvailable = false;
+      return true;
+    }
+    pilWebpAvailable = true;
+    return false;
+  }
+}
+
 export function parseWebpSize(buf) {
   if (!Buffer.isBuffer(buf) || buf.length < 20) return null;
   if (buf.toString('ascii', 0, 4) !== 'RIFF' || buf.toString('ascii', 8, 12) !== 'WEBP') return null;
   const riffSize = buf.readUInt32LE(4);
-  // Container length must match actual file bytes (handles odd-byte RIFF padding if applicable).
   if (riffSize < 12 || riffSize + 8 !== buf.length) return null;
 
   let pos = 12;
@@ -65,6 +102,13 @@ export function parseWebpSize(buf) {
       hasImagePayload = true;
     } else if (chunkType === 'VP8 ') {
       if (chunkSize <= 10) return null;
+      // RFC 6386 §9.1 keyframe header & first-partition bounds check.
+      const frameTag = buf[dataStart] | (buf[dataStart + 1] << 8) | (buf[dataStart + 2] << 16);
+      const frameType = frameTag & 1;
+      const version = (frameTag >> 1) & 7;
+      const firstPartSize = frameTag >> 5;
+      if (frameType !== 0 || version > 3) return null;
+      if (10 + firstPartSize >= chunkSize) return null;
       if (buf[dataStart + 3] !== 0x9d || buf[dataStart + 4] !== 0x01 || buf[dataStart + 5] !== 0x2a) return null;
       const w = buf.readUInt16LE(dataStart + 6) & 0x3fff;
       const h = buf.readUInt16LE(dataStart + 8) & 0x3fff;
@@ -76,19 +120,43 @@ export function parseWebpSize(buf) {
   }
 
   if (!hasImagePayload || !width || !height) return null;
+  if (!decodeWebpWithPil(buf, width, height)) return null;
   return { width, height };
 }
 
+function checkXmlEntities(str, where) {
+  // Reject bare '&' not starting a well-formed XML entity reference, and reject raw '<' or ']]>'.
+  if (str.includes('<')) throw new Error(`XML raw "<" in ${where}`);
+  if (str.includes(']]>')) throw new Error(`XML forbidden "]]>" in ${where}`);
+  const ampRe = /&/g;
+  let m;
+  while ((m = ampRe.exec(str)) !== null) {
+    const rest = str.slice(m.index);
+    if (!/^&(?:amp|lt|gt|quot|apos|#[0-9]+|#x[0-9a-fA-F]+);/.test(rest)) {
+      throw new Error(`XML unescaped "&" in ${where}`);
+    }
+  }
+}
+
 function parseXml(src) {
-  const cleaned = src
-    .replace(/<\?xml[\s\S]*?\?>/g, '')
-    .replace(/<!--[\s\S]*?-->/g, '');
-  const root = { tag: '#root', attrs: {}, children: [], text: '' };
+  if (/<!(?:DOCTYPE|ENTITY)\b/i.test(src)) throw new Error('XML forbidden DOCTYPE/ENTITY');
+  // Strip optional leading XML declaration only at start of file.
+  let cleaned = src.replace(/^\uFEFF?<\?xml\b[^?]*\?>/, '');
+  // Reject comments containing "--" inside body.
+  cleaned = cleaned.replace(/<!--([\s\S]*?)-->/g, (_, body) => {
+    if (body.includes('--') || body.endsWith('-')) throw new Error('XML invalid comment body');
+    return '';
+  });
+  if (cleaned.includes('<!--') || cleaned.includes('-->')) throw new Error('XML unclosed comment');
+
+  const root = { tag: '#root', attrs: Object.create(null), children: [], text: '' };
   const stack = [root];
-  const tokenRe = /<(\/?)([a-zA-Z_:][\w:.-]*)((?:\s+[^<>]*?)?)(\/?)>|([^<]+)/g;
+  const tokenRe = /<(\/?)([A-Za-z_][\w:.-]*)((?:\s+[^<>]*?)?)(\/?)>|([^<]+)|</g;
   let m;
   while ((m = tokenRe.exec(cleaned)) !== null) {
+    if (m[0] === '<') throw new Error('XML malformed tag or raw "<"');
     if (m[5] !== undefined) {
+      checkXmlEntities(m[5], 'text node');
       stack[stack.length - 1].text += m[5];
       continue;
     }
@@ -97,17 +165,30 @@ function parseXml(src) {
     const attrStr = m[3] || '';
     const isSelf = m[4] === '/';
     if (isClose) {
+      if (attrStr.trim() || isSelf) throw new Error(`XML invalid closing tag </${tag}>`);
       if (stack.length <= 1 || stack[stack.length - 1].tag !== tag) {
         throw new Error(`XML mismatch closing </${tag}>`);
       }
       stack.pop();
       continue;
     }
-    const attrs = {};
-    const attrRe = /([a-zA-Z_:][\w:.-]*)\s*=\s*(?:"([^"]*)"|'([^']*)')/g;
+    const attrs = Object.create(null);
+    const attrRe = /\s+([A-Za-z_][\w:.-]*)\s*=\s*(?:"([^"]*)"|'([^']*)')/g;
+    let consumed = 0;
     let am;
     while ((am = attrRe.exec(attrStr)) !== null) {
-      attrs[am[1]] = am[2] !== undefined ? am[2] : am[3];
+      if (am.index !== consumed) {
+        throw new Error(`XML malformed or bare attribute in <${tag}> near "${attrStr.slice(consumed).trim()}"`);
+      }
+      consumed = am.index + am[0].length;
+      const name = am[1];
+      const val = am[2] !== undefined ? am[2] : am[3];
+      if (Object.hasOwn(attrs, name)) throw new Error(`XML duplicate attribute "${name}" on <${tag}>`);
+      checkXmlEntities(val, `attribute "${name}" on <${tag}>`);
+      attrs[name] = val;
+    }
+    if (attrStr.slice(consumed).trim().length > 0) {
+      throw new Error(`XML malformed or bare attribute in <${tag}> near "${attrStr.slice(consumed).trim()}"`);
     }
     const node = { tag, attrs, children: [], text: '' };
     stack[stack.length - 1].children.push(node);
@@ -175,17 +256,46 @@ const FONT_SHORTHAND_SKIP = new Set([
 function parseFontShorthandSize(val) {
   const tokens = String(val).trim().split(/\s+/).filter(Boolean);
   let i = 0;
-  while (i < tokens.length && FONT_SHORTHAND_SKIP.has(tokens[i].toLowerCase())) i += 1;
+  while (i < tokens.length) {
+    const t = tokens[i];
+    const tl = t.toLowerCase();
+    if (FONT_SHORTHAND_SKIP.has(tl)) { i += 1; continue; }
+    // CSS Fonts 4 allows any <number [1,1000]> as font-weight (e.g., 550) and % as font-stretch.
+    if (/^(?:\d+(?:\.\d+)?)$/.test(t)) {
+      const n = Number(t);
+      if (n >= 1 && n <= 1000) { i += 1; continue; }
+      return NaN;
+    }
+    if (/^\d+(?:\.\d+)?%$/.test(t)) { i += 1; continue; }
+    break;
+  }
   if (i >= tokens.length) return NaN;
   const sizePart = tokens[i].split('/')[0];
+  // In CSS font shorthand, font-size must carry an explicit supported length unit (px or pt).
+  if (!/^(?:[0-9]*\.?[0-9]+)(?:px|pt)$/i.test(sizePart)) return NaN;
   return parseFontSize(sizePart);
 }
 
+function applyDecl(slot, nextVal, nextImportant) {
+  if (slot.value === null || nextImportant || !slot.important) {
+    slot.value = nextVal;
+    slot.important = nextImportant;
+  }
+}
+
+function parseCssScaleValue(val) {
+  const nums = String(val).trim().split(/\s+/).map(Number);
+  return nums.length === 0 || nums.length > 2 || nums.some((n) => !Number.isFinite(n))
+    ? NaN
+    : Math.min(...nums.map(Math.abs));
+}
+
 function parseInlineDecls(styleStr) {
-  let fontSize = null;
-  let transform = null;
-  let cssScale = 1;
-  if (!styleStr) return { fontSize, transform, cssScale };
+  const fsSlot = { value: null, important: false };
+  const tfSlot = { value: null, important: false };
+  const scSlot = { value: null, important: false };
+  const zmSlot = { value: null, important: false };
+  if (!styleStr) return { fontSize: null, transform: null, cssScale: 1 };
   for (const rawDecl of String(styleStr).split(';')) {
     const colon = rawDecl.indexOf(':');
     if (colon === -1) {
@@ -193,33 +303,21 @@ function parseInlineDecls(styleStr) {
       continue;
     }
     const prop = rawDecl.slice(0, colon).trim().toLowerCase();
-    const val = rawDecl.slice(colon + 1).trim();
-    if (!prop || !val) continue;
-    if (/!important\b/i.test(val) && (prop === 'font-size' || prop === 'font' || prop === 'transform' || prop === 'scale')) {
-      // Strip !important and still parse value conservatively (cannot lower below minimum).
-      const cleanVal = val.replace(/\s*!important\s*$/i, '').trim();
-      if (prop === 'font-size') fontSize = parseFontSize(cleanVal);
-      else if (prop === 'font') fontSize = parseFontShorthandSize(cleanVal);
-      else if (prop === 'transform') transform = cleanVal;
-      else if (prop === 'scale') {
-        const nums = cleanVal.split(/\s+/).map(Number);
-        cssScale = nums.length === 0 || nums.length > 2 || nums.some((n) => !Number.isFinite(n)) ? NaN : Math.min(...nums.map(Math.abs));
-      }
-      continue;
-    }
-    if (prop === 'font-size') fontSize = parseFontSize(val);
-    else if (prop === 'font') fontSize = parseFontShorthandSize(val);
-    else if (prop === 'transform') transform = val;
-    else if (prop === 'scale') {
-      const nums = val.split(/\s+/).map(Number);
-      cssScale = nums.length === 0 || nums.length > 2 || nums.some((n) => !Number.isFinite(n)) ? NaN : Math.min(...nums.map(Math.abs));
-    } else if (prop === 'zoom') {
+    const rawVal = rawDecl.slice(colon + 1).trim();
+    if (!prop || !rawVal) continue;
+    const isImportant = /!important\s*$/i.test(rawVal);
+    const val = isImportant ? rawVal.replace(/\s*!important\s*$/i, '').trim() : rawVal;
+    if (prop === 'font-size') applyDecl(fsSlot, parseFontSize(val), isImportant);
+    else if (prop === 'font') applyDecl(fsSlot, parseFontShorthandSize(val), isImportant);
+    else if (prop === 'transform') applyDecl(tfSlot, val, isImportant);
+    else if (prop === 'scale') applyDecl(scSlot, parseCssScaleValue(val), isImportant);
+    else if (prop === 'zoom') {
       const z = Number(val);
-      if (!Number.isFinite(z) || z <= 0) cssScale = NaN;
-      else cssScale *= z;
+      applyDecl(zmSlot, !Number.isFinite(z) || z <= 0 ? NaN : z, isImportant);
     }
   }
-  return { fontSize, transform, cssScale };
+  const cssScale = (scSlot.value === null ? 1 : scSlot.value) * (zmSlot.value === null ? 1 : zmSlot.value);
+  return { fontSize: fsSlot.value, transform: tfSlot.value, cssScale };
 }
 
 const CSS_UNESCAPE = (s) => s.replace(/\\([0-9a-f]{1,6})[ \t\n\r\f]?|\\([^\n\r\f0-9a-f])/gi, (_, hex, other) => {
@@ -228,10 +326,11 @@ const CSS_UNESCAPE = (s) => s.replace(/\\([0-9a-f]{1,6})[ \t\n\r\f]?|\\([^\n\r\f
   return code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : '\ufffd';
 });
 
-const EXTERNAL_SCHEME_RE = /(?:https?:\/\/|ftp:\/\/|file:\/\/|javascript:|data:[a-z0-9.+-]+\/[a-z0-9.+-]+[;,]|data:base64|\/\/[a-z0-9.-]+)/gi;
+const EXTERNAL_SCHEME_RE = /(?:https?:\/\/|wss?:\/\/|ftp:\/\/|file:\/\/|javascript:|mailto:|tel:|blob:|urn:|data:[a-z0-9.+-]+\/[a-z0-9.+-]+[;,]|data:base64|\/\/[a-z0-9.-]+)/gi;
+const MANIFEST_REL_REF_RE = /(?:\.\.\/|\.\/|\b[a-z0-9_-]+\.(?:svg|webp|png|jpg|jpeg|gif|html|htm|js|css|json)(?:#[^\s"'.,)]*)?)/gi;
 const REF_ATTRS = new Set(['href', 'xlink:href', 'src', 'action', 'formaction', 'poster', 'cite', 'longdesc']);
 
-function findExternalUrls(text, allowSvgNs = false) {
+function findExternalUrls(text, allowSvgNs = false, checkRelativeFiles = false) {
   const stripped = allowSvgNs
     ? text.replace(/xmlns(?::xlink)?\s*=\s*["']http:\/\/www\.w3\.org\/(?:2000\/svg|1999\/xlink)["']/g, '')
     : text;
@@ -241,6 +340,9 @@ function findExternalUrls(text, allowSvgNs = false) {
     for (const m of hay.matchAll(EXTERNAL_SCHEME_RE)) hits.push(m[0]);
     for (const m of hay.matchAll(/url\(\s*["']?([^"')]+)/gi)) {
       if (!m[1].trim().startsWith('#')) hits.push(`url(${m[1]})`);
+    }
+    if (checkRelativeFiles) {
+      for (const m of hay.matchAll(MANIFEST_REL_REF_RE)) hits.push(m[0]);
     }
   }
   return [...new Set(hits)];
@@ -318,6 +420,11 @@ export function classifyPairsInText(text, pairs) {
     cursor += raw.length;
   }
 
+  // Reject any Unicode vulgar fraction anywhere (catches both "4½" and spaced "4 ½").
+  if (/[\u00BC-\u00BE\u2150-\u215E]/u.test(text)) {
+    return { mode: 'invalid', ok: false, reason: 'non-whole Unicode fraction found in graph text' };
+  }
+
   const foundPairs = [];
   const seenCounts = new Map(expectedLabels.map((l) => [l, 0]));
 
@@ -336,10 +443,10 @@ export function classifyPairsInText(text, pairs) {
       const hit = localHits[i];
       const nextStart = i + 1 < localHits.length ? localHits[i + 1].start : sentText.length;
       const tail = sentText.slice(hit.end, nextStart);
-      // Require at least one separator char (space, comma, colon, or =). Allow optional linking/modifier words.
-      const bind = tail.match(/^([\s,:=]+)(?:(?:has|had|is|was|with|only|about|almost|nearly|just|roughly|around)[\s,:=]+)*(\d+(?:\.\d+)?)([^\s,.;:!?)]*)(.*)/i);
+      // Require separator (incl. "(" and ")"). Allow optional linking/modifier words. Capture optional sign.
+      const bind = tail.match(/^([\s,:=()]+)(?:(?:has|had|is|was|with|only|about|almost|nearly|just|roughly|around)[\s,:=()]+)*([+\-\u2212\u00B1]?\d+(?:\.\d+)?)([^\s,.;:!?)]*)(.*)/iu);
       if (!bind) {
-        if (/^[\s,:=]*(?:or|\/)\s*\d/i.test(tail)) {
+        if (/^[\s,:=()]*?(?:or|\/)\s*[+\-\u2212\u00B1]?\d/iu.test(tail)) {
           return { mode: 'invalid', ok: false, reason: `ambiguous value clause after "${hit.label}": "${tail.trim()}"` };
         }
         continue;
@@ -347,6 +454,10 @@ export function classifyPairsInText(text, pairs) {
       const numToken = bind[2];
       const suffix = bind[3];
       const rest = bind[4];
+      // Reject signed values (e.g. "-1", "+4", "−1", "±2").
+      if (/^[+\-\u2212\u00B1]/u.test(numToken)) {
+        return { mode: 'invalid', ok: false, reason: `signed numeric value after "${hit.label}": "${numToken}"` };
+      }
       // Reject non-whole numeric tokens such as "4½", "4x", "4%", "4/2".
       if (suffix.length > 0) {
         return { mode: 'invalid', ok: false, reason: `non-whole numeric token after "${hit.label}": "${numToken}${suffix}"` };
@@ -356,7 +467,7 @@ export function classifyPairsInText(text, pairs) {
         return { mode: 'invalid', ok: false, reason: `non-integer numeric value after "${hit.label}": "${numToken}"` };
       }
       // Reject ambiguous alternatives ("9 or 4", "4/9", "6 and 7", "4 - 5", "4 to 5") or extra digits in same clause.
-      if (/^\s*(?:or|\/|and|-|to)\s*\d/i.test(rest) || /(?:^|[\s,;/])(?:or|\/)\s*\d/i.test(rest)) {
+      if (/^\s*(?:or|\/|and|-|\u2013|to)\s*[+\-\u2212\u00B1]?\d/iu.test(rest) || /(?:^|[\s,;/])(?:or|\/)\s*[+\-\u2212\u00B1]?\d/iu.test(rest)) {
         return { mode: 'invalid', ok: false, reason: `ambiguous value clause after "${hit.label}": "${bind[0].trim()}"` };
       }
       if (/\d/.test(rest)) {
@@ -369,13 +480,13 @@ export function classifyPairsInText(text, pairs) {
 
   // Catch any residual "or 9." / "/ 4." orphan alternative clause across sentence/line breaks.
   for (const s of sentences) {
-    if (/^\s*(?:or|\/)\s*\d/i.test(s.text)) {
+    if (/^\s*(?:or|\/)\s*[+\-\u2212\u00B1]?\d/iu.test(s.text)) {
       return { mode: 'invalid', ok: false, reason: `residual ambiguous clause across sentence/line break: "${s.text.trim()}"` };
     }
   }
 
-  // Catch extra unexpected numeric pairs anywhere (incl. lowercase "august, 2.", compact "pine=5.", "For pine, 2.").
-  const extraPairRe = /(?:^|[\s,.;:!?])([A-Za-z]+)([\s,:=]+(?:(?:has|had|is|was|only|with|about|almost|nearly|just|roughly|around)[\s,:=]+)*)(\d+(?:\.\d+)?)([^\s,.;:!?)]*)/gi;
+  // Catch extra unexpected numeric pairs anywhere (incl. "(Pine, 2.)", lowercase "august, 2.", "pine=5.", "For pine, 2.").
+  const extraPairRe = /(?:^|[\s,.;:!?()])([A-Za-z]+)([\s,:=()]+(?:(?:has|had|is|was|only|with|about|almost|nearly|just|roughly|around)[\s,:=()]+)*)([+\-\u2212\u00B1]?\d+(?:\.\d+)?)([^\s,.;:!?)]*)/giu;
   for (const s of sentences) {
     extraPairRe.lastIndex = 0;
     let em;
@@ -522,8 +633,8 @@ export function verifyScenePicturePack(packDir, { label = packDir } = {}) {
     return { errors, packId: idFolder, version: folderVersion, fileCount: 0, totalBytes: 0 };
   }
 
-  // VP8 manifest external URLs
-  const manifestUrls = findExternalUrls(manifestRaw, false);
+  // VP8 manifest external URLs, schemes (incl. mailto:), and relative file references (../, .svg, etc.)
+  const manifestUrls = findExternalUrls(manifestRaw, false, true);
   if (manifestUrls.length) errors.push(`${label}: VP8 external URLs in manifest.json: ${manifestUrls.join(', ')}`);
 
   const pics = manifest.pictures;
@@ -621,6 +732,10 @@ export function verifyScenePicturePack(packDir, { label = packDir } = {}) {
           if (REF_ATTRS.has(akLower)) {
             if (!isSameDocFragment(av)) {
               errors.push(`${label}: VP8 ${key} external or non-fragment reference in ${ak}="${av}"`);
+            }
+          } else if (akLower === 'xml:base' || akLower === 'base') {
+            if (av.trim() !== '' && !isSameDocFragment(av)) {
+              errors.push(`${label}: VP8 ${key} external or non-fragment ${ak}="${av}"`);
             }
           } else if (akLower !== 'xmlns' && akLower !== 'xmlns:xlink') {
             const attrUrls = findExternalUrls(av, false);
