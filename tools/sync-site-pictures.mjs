@@ -9,7 +9,7 @@
 //
 //   node tools/sync-site-pictures.mjs            make site/themes/ and site/scene-pictures/ match assets/
 //   node tools/sync-site-pictures.mjs --check    change nothing; exit 1 if a site copy is missing, extra or different
-//   (both take --root <project folder>)
+//   (both take --root <project folder>; writes take --allow-empty-site to permit wiping a populated root)
 //
 // Rules it keeps:
 //   - Only a file that a manifest declares is copied, and only when its size and SHA-256 are the
@@ -138,8 +138,32 @@ export function planSitePictures(root = ROOT) {
   const files = [];
   const folders = [];
 
+  const assetsStat = lstatOrNull(path.join(root, 'assets'));
+  if (!assetsStat) {
+    problems.push('assets: is missing');
+    return { files, folders, problems };
+  }
+  if (assetsStat.isSymbolicLink() || !assetsStat.isDirectory()) {
+    problems.push('assets: is not a real folder');
+    return { files, folders, problems };
+  }
+  const themesStat = lstatOrNull(path.join(root, 'assets', 'themes'));
+  if (!themesStat) {
+    problems.push('assets/themes: is missing');
+    return { files, folders, problems };
+  }
+  if (themesStat.isSymbolicLink() || !themesStat.isDirectory()) {
+    problems.push('assets/themes: is not a real folder');
+    return { files, folders, problems };
+  }
+
   for (const themeId of idFolders(root, 'assets/themes', SAFE_KEY, 'theme', problems)) {
-    for (const { name, version } of versionFolders(root, posix('assets/themes', themeId), problems)) {
+    const versions = versionFolders(root, posix('assets/themes', themeId), problems);
+    if (versions.length === 0) {
+      problems.push(`${posix('assets/themes', themeId)}: has no version folders`);
+      continue;
+    }
+    for (const { name, version } of versions) {
       const relFolder = posix('assets/themes', themeId, name);
       const manifest = readManifest(root, posix(relFolder, 'theme.json'), problems);
       if (!manifest) continue;
@@ -163,7 +187,12 @@ export function planSitePictures(root = ROOT) {
   }
 
   for (const packId of idFolders(root, 'assets/scene-pictures', SAFE_PACK_ID, 'pack', problems)) {
-    for (const { name, version } of versionFolders(root, posix('assets/scene-pictures', packId), problems)) {
+    const versions = versionFolders(root, posix('assets/scene-pictures', packId), problems);
+    if (versions.length === 0) {
+      problems.push(`${posix('assets/scene-pictures', packId)}: has no version folders`);
+      continue;
+    }
+    for (const { name, version } of versions) {
       const relFolder = posix('assets/scene-pictures', packId, name);
       const manifest = readManifest(root, posix(relFolder, 'manifest.json'), problems);
       if (!manifest) continue;
@@ -213,6 +242,7 @@ function walkSite(root) {
     if (!stat || blocked.length) continue;
     if (stat.isSymbolicLink() || !stat.isDirectory()) { blocked.push(`${rel}: is not a real folder`); continue; }
     walk(rel);
+    dirs.push(rel);
   }
   return { files, dirs, blocked };
 }
@@ -241,15 +271,32 @@ export function compareSitePictures(root, plan) {
  * Returns { ok, problems, folders, planned, missing, different, extra, copied, replaced, removed }.
  * `ok` is true when, at the end of the call, the site folders hold exactly the planned files.
  */
-export function syncSitePictures(root = ROOT, { check = false } = {}) {
+export function syncSitePictures(root = ROOT, { check = false, allowEmptySite = false } = {}) {
   const plan = planSitePictures(root);
   const base = { folders: plan.folders, planned: plan.files.length, missing: [], different: [], extra: [], copied: [], replaced: [], removed: [] };
+  if (typeof allowEmptySite !== 'boolean') {
+    return { ...base, ok: false, problems: [`allowEmptySite must be a boolean (true or false), got ${JSON.stringify(allowEmptySite)}`] };
+  }
   if (plan.problems.length) return { ...base, ok: false, problems: plan.problems };
   const before = compareSitePictures(root, plan);
   if (before.blocked.length) return { ...base, ok: false, problems: before.blocked };
   const result = { ...base, problems: [], missing: before.missing, different: before.different, extra: before.extra };
   const clean = before.missing.length + before.different.length + before.extra.length === 0;
   if (check || clean) return { ...result, ok: clean };
+
+  // Wipe-guard: never silently empty an already-populated public root unless literal true is passed.
+  if (allowEmptySite !== true) {
+    const presentFiles = [...walkSite(root).files.keys()];
+    const wipeProblems = [];
+    for (const relRoot of SITE_PICTURE_ROOTS) {
+      const existingCount = presentFiles.filter((rel) => rel.startsWith(`${relRoot}/`)).length;
+      const plannedCount = plan.files.filter((f) => f.target.startsWith(`${relRoot}/`)).length;
+      if (existingCount > 0 && plannedCount === 0) {
+        wipeProblems.push(`${relRoot}: refusing to remove all ${existingCount} existing file${existingCount === 1 ? '' : 's'} (pass --allow-empty-site to permit wiping this folder)`);
+      }
+    }
+    if (wipeProblems.length) return { ...result, ok: false, problems: wipeProblems };
+  }
 
   // Remove first, then the folders a removal left empty (rmdir refuses a folder that still holds
   // something), so a link or an empty folder standing where a picture belongs is out of the way.
@@ -282,17 +329,19 @@ if (process.argv[1] && existsSync(process.argv[1]) && realpathSync(process.argv[
   const args = process.argv.slice(2);
   let root = ROOT;
   let check = false;
+  let allowEmptySite = false;
   let usage = false;
   for (let i = 0; i < args.length; i += 1) {
     if (args[i] === '--check') check = true;
+    else if (args[i] === '--allow-empty-site') allowEmptySite = true;
     else if (args[i] === '--root' && args[i + 1] && !args[i + 1].startsWith('--')) { root = path.resolve(args[i + 1]); i += 1; }
     else usage = true;
   }
   if (usage) {
-    console.error('Usage: node tools/sync-site-pictures.mjs [--check] [--root <project folder>]');
+    console.error('Usage: node tools/sync-site-pictures.mjs [--check] [--allow-empty-site] [--root <project folder>]');
     process.exit(2);
   }
-  const result = syncSitePictures(root, { check });
+  const result = syncSitePictures(root, { check, allowEmptySite });
   const kits = result.folders.filter((f) => f.kind === 'kit').length;
   const packs = result.folders.filter((f) => f.kind === 'pack').length;
   const list = (title, items) => { if (items.length) console.log(`${title} (${items.length}):\n${items.map((item) => `  ${item}`).join('\n')}`); };
