@@ -15,6 +15,8 @@
 //     assistive technology and never take the focus. The tray stays the one set of controls.
 //   * Marks are drawn all together or not at all. A set that does not fit the sheets on screen
 //     draws nothing, because a partial set of empty places would single some sheets out.
+//   * Every sheet has a name for a reader that speaks: its heading, or a plain name of its own
+//     that says nothing of what the picture shows.
 //   * Nothing here sends a request, and nothing here moves the page when a piece moves. The child
 //     asks to see the sheet, and asks to come back.
 import { scenePictureUrl } from './story-ambient.js';
@@ -27,6 +29,11 @@ export const RETURN_TEXT = 'Back to the pieces';
 // read as the start of a word on the sheet or as a count: a lone note, and the pointer.
 export const NOTE_MARK_TEXT = '\u2261';
 export const POINTER_MARK_TEXT = '\u25C6';
+// Draft names, spoken and never drawn: what a sheet with no heading is called when the focus is on
+// it. They say what kind of sheet it is and nothing of what is on it, so a covered picture's
+// caption stays withheld.
+export const PICTURE_SHEET_NAME = 'Picture sheet';
+export const WORDS_SHEET_NAME = 'Word sheet';
 /** How a view with a failed picture is named in evidence. Written on the block, never shown. */
 export const FALLBACK_NOTE = 'fallback, movement not proved';
 
@@ -111,8 +118,9 @@ function anchorOf(target) {
 /**
  * Where each spot of the tray is shown on the sheets, in the tray's spot order; or null when the
  * marks do not fit. They fit only when every spot has exactly one mark, each mark names a sheet on
- * screen and a place that sheet has, no two marks share a place, and no spot holds more pieces
- * than its place shows.
+ * screen and a place that sheet has, no two marks share a place, no spot holds more pieces than its
+ * place shows, and no picture is marked both as a whole and at points on it: a piece on the whole
+ * picture and a piece on one part of it would say two different things about the same artwork.
  */
 export function planMarks(sheets, marks, model) {
   const spots = Array.isArray(model?.spots) ? model.spots : [];
@@ -153,7 +161,27 @@ export function planMarks(sheets, marks, model) {
     taken.add(`${sheet.id} ${place}`);
     bySpot.set(spot.id, entry);
   }
-  return spots.map((spot) => bySpot.get(spot.id));
+  const plan = spots.map((spot) => bySpot.get(spot.id));
+  const whole = new Set(plan.filter((entry) => entry.on === 'picture').map((entry) => entry.sheet));
+  if (plan.some((entry) => entry.on === 'anchor' && whole.has(entry.sheet))) return null;
+  return plan;
+}
+
+/**
+ * The spoken name of each sheet that has no heading, by sheet id. A sheet with a heading is named
+ * by it and is not in the map. Two unnamed sheets of one kind also say where they stand among the
+ * sheets on screen, so no two share a name.
+ */
+export function sheetNames(sheets) {
+  const plain = sheets.map((sheet) => (sheet.heading ? null : sheet.picture ? PICTURE_SHEET_NAME : WORDS_SHEET_NAME));
+  const names = new Map();
+  sheets.forEach((sheet, index) => {
+    const name = plain[index];
+    if (!name) return;
+    const shared = plain.filter((one) => one === name).length > 1;
+    names.set(sheet.id, shared ? `${name}, ${index + 1} of ${sheets.length}` : name);
+  });
+  return names;
 }
 
 /** Which sheets a scene shows: the help art's own while help shows them, otherwise the scene's. */
@@ -245,11 +273,13 @@ export function buildSheetsBlock({ art = null, helpArt = null, marks = null, mod
   /** spot id -> the places of that spot, in filling order. */
   const places = new Map();
   const articles = new Map();
+  const names = sheetNames(sheets);
 
   for (const sheet of sheets) {
     const base = `${idBase}-${sheet.id}`;
     // The sheet is the card and the room above it, where the tab of a whole-picture place stands.
     const article = el(doc, 'article', { class: 'story-sheet', 'data-sheet': sheet.id });
+    if (names.has(sheet.id)) article.setAttribute('aria-label', names.get(sheet.id));
     const card = el(doc, 'div', { class: 'story-sheet-card' });
     articles.set(sheet.id, { article, card });
     const mine = (plan ?? []).filter((entry) => entry.sheet === sheet.id);
@@ -404,6 +434,9 @@ export function buildSheetsBlock({ art = null, helpArt = null, marks = null, mod
 
   const labels = pieceLabels(model?.pieces);
 
+  /** The pieces in one spot, in the tray's order, as that state (or a step of its history) has them. */
+  const holdersOf = (state, spotId) => (state.order ?? []).filter((id) => state.tokens?.has(id) && state.spotOf.get(id) === spotId);
+  const lastOf = (list) => (list.length > 0 ? list[list.length - 1].spot.id : null);
   let held = null;
   let lastChanged = null;
   /** Show the tray's state on the sheets. The tray's model is the only state; this only draws it. */
@@ -411,7 +444,7 @@ export function buildSheetsBlock({ art = null, helpArt = null, marks = null, mod
     if (!usable || !state?.spotOf) return;
     const now = new Map();
     for (const entry of plan) {
-      const holders = (state.order ?? []).filter((id) => state.tokens?.has(id) && state.spotOf.get(id) === entry.spot.id);
+      const holders = holdersOf(state, entry.spot.id);
       now.set(entry.spot.id, holders.join(' '));
       (places.get(entry.spot.id) ?? []).forEach((node, place) => {
         const piece = holders[place] ? state.tokens.get(holders[place]) : null;
@@ -419,8 +452,14 @@ export function buildSheetsBlock({ art = null, helpArt = null, marks = null, mod
       });
     }
     if (held) {
-      const changed = plan.filter((entry) => held.get(entry.spot.id) !== now.get(entry.spot.id));
-      if (changed.length > 0) lastChanged = changed[changed.length - 1].spot.id;
+      lastChanged = lastOf(plan.filter((entry) => held.get(entry.spot.id) !== now.get(entry.spot.id))) ?? lastChanged;
+    } else {
+      // The sheets were drawn again over a tray already in use (a further wrong answer in the same
+      // scene). The tray's own Undo history says which spot the last move changed; with no history,
+      // a spot that holds a piece is the one to show.
+      const before = Array.isArray(state.history) ? state.history[state.history.length - 1] : null;
+      lastChanged = (before?.spotOf ? lastOf(plan.filter((entry) => holdersOf(before, entry.spot.id).join(' ') !== now.get(entry.spot.id))) : null)
+        ?? lastOf(plan.filter((entry) => now.get(entry.spot.id) !== ''));
     }
     held = now;
   };
@@ -469,6 +508,17 @@ export function buildSheetsBlock({ art = null, helpArt = null, marks = null, mod
       article.focus?.({ preventScroll: true });
       // At once, with no animation: the place itself, or its sheet when the place is not drawn.
       (place.scrollIntoView ? place : article).scrollIntoView?.({ block: 'center', inline: 'nearest', behavior: 'instant' });
+      // The way back stays at the top of the screen while its sheet is on it (the stylesheet holds
+      // it there). On a short screen that could put it over the place. Where the screen has room
+      // for both, the page moves just far enough for the place to stand clear below it. Where it
+      // has not, the place is what the child asked to see: the way back is let go of the top of
+      // the screen and is the first thing in its sheet, one Tab away.
+      const [over, under] = [back.getBoundingClientRect?.(), place.getBoundingClientRect?.()];
+      if (over && under && over.left < under.right && under.left < over.right && over.top < under.bottom && under.top < over.bottom + 8) {
+        const screen = doc.defaultView?.innerHeight;
+        if (screen < over.bottom + 8 + under.height + 8) back.classList.add('is-loose');
+        else doc.defaultView?.scrollBy?.({ top: under.top - (over.bottom + 8), left: 0, behavior: 'instant' });
+      }
     });
     return wrap;
   };

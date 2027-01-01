@@ -964,12 +964,20 @@ export function createStoryPlayer(initialPayload, options = {}) {
     voiceSelect.setAttribute('id', 'story-voice-select');
     voiceSelect.setAttribute('class', 'story-voice-select');
     voiceSelect.setAttribute('aria-label', 'Choose story voice');
+    // A closed picker cannot wrap its own words, so at a large text size on a narrow screen it cut
+    // them off. The words of the chosen voice are drawn on a face that wraps; the real picker lies
+    // over it, unseen, and is still the one control: it takes the press, the keys and the focus,
+    // and it alone is in the accessibility tree.
+    const voiceFace = doc.createElement('span');
+    voiceFace.setAttribute('class', 'story-voice-face');
+    voiceFace.setAttribute('aria-hidden', 'true');
     if (voiceList.length === 0 || state.clipsPending) {
       const opt = doc.createElement('option');
       opt.setAttribute('value', '');
       opt.textContent = VOICE_OFF_TEXT;
       voiceSelect.append(opt);
       voiceSelect.disabled = true;
+      voiceFace.textContent = VOICE_OFF_TEXT;
     } else {
       for (const v of voiceList) {
         const opt = doc.createElement('option');
@@ -978,11 +986,16 @@ export function createStoryPlayer(initialPayload, options = {}) {
         if (v.voiceId === selectedVoice) opt.setAttribute('selected', '');
         voiceSelect.append(opt);
       }
+      voiceFace.textContent = voiceList.find((v) => v.voiceId === selectedVoice)?.displayName ?? '';
       voiceSelect.addEventListener('change', () => {
+        voiceFace.textContent = voiceList.find((v) => v.voiceId === voiceSelect.value)?.displayName ?? '';
         switchVoice(voiceSelect.value, problemEl);
       });
     }
-    voiceWrap.append(voiceLabel, voiceSelect);
+    const voicePicker = doc.createElement('span');
+    voicePicker.setAttribute('class', 'story-voice-picker');
+    voicePicker.append(voiceSelect, voiceFace);
+    voiceWrap.append(voiceLabel, voicePicker);
     toolbar.append(voiceWrap);
 
     const soundBtn = doc.createElement('button');

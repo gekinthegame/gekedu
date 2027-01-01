@@ -116,6 +116,10 @@ window.calls = 0;
 window.broughtIntoView = 0;
 const bring = Element.prototype.scrollIntoView;
 Element.prototype.scrollIntoView = function (...args) { window.broughtIntoView += 1; return bring.apply(this, args); };
+// And how often it moved the whole page itself (the check's own scrolling goes by checkScroll, which is not counted).
+window.pageMoves = 0;
+window.checkScroll = window.scrollBy.bind(window);
+for (const name of ['scrollBy', 'scrollTo', 'scroll']) { const real = window[name].bind(window); window[name] = (...args) => { window.pageMoves += 1; return real(...args); }; }
 // Every refusal by the page's Content-Security-Policy, with the file that caused it.
 window.refused = [];
 document.addEventListener('securitypolicyviolation', (e) => window.refused.push({ what: e.violatedDirective, file: new URL(e.sourceFile || location.href).pathname, line: e.lineNumber }));

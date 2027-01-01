@@ -26,7 +26,7 @@ globalThis.localStorage = boot.storage;
 
 const { scenePictureUrl, MOST_SCENE_PICTURE_VERSION } = await import('../../site/js/story-ambient.js');
 const sheetsMod = await import('../../site/js/story-sheets.js');
-const { readSheets, readIcons, planMarks, sheetsOnScreen, buildSheetsBlock, pieceLook, pieceLabels, SHOW_WORDS_TEXT, VISIT_TEXT, RETURN_TEXT, FALLBACK_NOTE, NOTE_MARK_TEXT, POINTER_MARK_TEXT } = sheetsMod;
+const { readSheets, readIcons, planMarks, sheetsOnScreen, sheetNames, buildSheetsBlock, pieceLook, pieceLabels, SHOW_WORDS_TEXT, VISIT_TEXT, RETURN_TEXT, FALLBACK_NOTE, NOTE_MARK_TEXT, POINTER_MARK_TEXT, PICTURE_SHEET_NAME, WORDS_SHEET_NAME } = sheetsMod;
 const { createStoryPlayer, deriveMovableModel } = await import('../../site/js/story-player.js');
 const { createPropsState, applyPropsOp } = await import('../../site/js/story-props.js');
 const { buildParentStoriesCard } = await import('../../site/js/story-parent-preview.js');
@@ -216,6 +216,28 @@ test('marks are planned for every spot or for none', () => {
     ['no tray', MARKS, null],
     ['nine marks', Array.from({ length: 9 }, () => MARKS[0])],
   ]) assert.equal(planMarks(on, marks, model), null, why);
+  // A picture marked as a whole and at points on it: no place is drawn at all, whichever mark or
+  // spot comes first. The fixture's own marks keep the two apart (the whole map, points on the graph).
+  const wholeGraph = change(2, { sheet: 'graph' });
+  const spotsBackwards = { ...model2(), spots: [...model2().spots].reverse() };
+  for (const [why, marks, model = model2()] of [
+    ['the whole picture, then points on it', wholeGraph],
+    ['points on a picture, then the whole of it', [...wholeGraph].reverse()],
+    ['the same, with the tray\'s spots the other way round', wholeGraph, spotsBackwards],
+    ['the same, both the other way round', [...wholeGraph].reverse(), spotsBackwards],
+    ['the whole picture and one point only', wholeGraph.filter((mark) => mark.spot !== 'moss-row'), { ...model2(), spots: model2().spots.filter((spot) => spot.id !== 'moss-row') }],
+    ['one point, then the whole picture', wholeGraph.filter((mark) => mark.spot !== 'moss-row').reverse(), { ...model2(), spots: model2().spots.filter((spot) => spot.id !== 'moss-row') }],
+  ]) assert.equal(planMarks(sheets, marks, model), null, why);
+  assert.equal(wholeGraph.filter((mark) => mark.sheet === 'graph').map((mark) => mark.target.on).sort().join(' '), 'anchor anchor picture', 'the set refused is one picture with its whole and two of its points');
+  // What still fits: the whole of one picture with points on another, and the whole of a picture beside
+  // its own heading and caption. A set with no whole-picture place, or with no point, is untouched.
+  assert.deepEqual(plan.filter((e) => e.sheet === 'map').map((e) => e.on), ['heading', 'picture', 'caption']);
+  const without = (drop) => [MARKS.filter((mark) => !drop.includes(mark.spot)), { ...model2(), spots: model2().spots.filter((spot) => !drop.includes(spot.id)) }];
+  assert.deepEqual(planMarks(sheets, ...without(['map-whole'])).map((e) => e.on), ['heading', 'line', 'caption', 'anchor', 'anchor']);
+  assert.deepEqual(planMarks(sheets, ...without(['moss-row', 'scale'])).map((e) => e.on), ['heading', 'line', 'picture', 'caption']);
+  const drawnConflict = draw({ marks: clone(wholeGraph), model: model2() });
+  assert.deepEqual([drawnConflict.view.usable, drawnConflict.block.dataset.marks, marksOf(drawnConflict.block).length, drawnConflict.block.querySelectorAll('.story-mark-tab').length, drawnConflict.view.visitButton(fakePage().doc.createElement('div'))], [false, 'none', 0, 0, null], 'drawn, such a set leaves no place, no tab and nothing to visit');
+
   // A covered picture has no caption to mark, and the page reads that from the sheet it was given.
   const covered = readSheets({ sheets: [{ id: 'bird', picture: { key: 'bird-perch', type: 'webp', width: 1024, height: 768 }, equivalent: WORDS.bird, covered: true, caption: CAPTION }] }, PACK);
   assert.equal(planMarks(covered, [{ spot: 's', sheet: 'bird', target: { on: 'caption' } }], { spots: [{ id: 's', label: 'TEST', capacity: 1 }] }), null);
@@ -276,6 +298,37 @@ test('the block is drawn as the spec gives it, from text only, with one equivale
   assert.equal(risky.block.querySelectorAll('b').length, 0);
   assert.deepEqual([risky.block.querySelector('h3').textContent, risky.block.querySelector('.story-sheet-line').textContent, risky.block.querySelector('.story-sheet-caption').textContent], ['<b>TEST</b>', sly, sly]);
   for (const file of ['site/js/story-sheets.js']) assert.equal(/innerHTML|outerHTML|insertAdjacentHTML|document\.write|\bfetch\(|XMLHttpRequest|sendBeacon|localStorage|sessionStorage/.test(source(file)), false, `${file} parses no markup, sends nothing and stores nothing`);
+});
+
+test('every sheet has a spoken name: its heading, or a plain name that gives nothing of the picture away', () => {
+  const pictureOf = (key) => ({ key, type: REAL[key].type, width: REAL[key].width, height: REAL[key].height });
+  const bird = { id: 'bird', picture: pictureOf('bird-perch'), equivalent: WORDS.bird, covered: true, caption: CAPTION };
+  const named = (sheets) => { const { block } = draw({ art: { sheets } }); return block.querySelectorAll('.story-sheet').map((a) => [a.dataset.sheet, a.getAttribute('aria-labelledby'), a.getAttribute('aria-label')]); };
+
+  // A sheet with a heading is named by it, and by nothing else.
+  assert.deepEqual(named(clone(SHEETS_2)), [['map', 'sheet-map-h', null], ['glossary', 'sheet-glossary-h', null], ['graph', 'sheet-graph-h', null]]);
+  assert.equal(sheetNames(readSheets(art2(), PACK)).size, 0);
+  // The covered picture has no heading: it is a picture sheet, and that is all its name says.
+  assert.deepEqual(named([bird]), [['bird', null, PICTURE_SHEET_NAME]]);
+  const covered = draw({ art: { sheets: [bird] } });
+  assert.equal(everyWord(covered.block).includes(CAPTION), false, 'the caption withheld by the cover is nowhere on the sheet');
+  assert.equal(/zebra|shapes|field/i.test(PICTURE_SHEET_NAME + WORDS_SHEET_NAME), false, 'a plain name has no word of a caption or of a picture\'s words');
+  assert.deepEqual([PICTURE_SHEET_NAME, WORDS_SHEET_NAME], ['Picture sheet', 'Word sheet']);
+  // The name does not depend on the cover: the same sheet, caption showing, is named the same.
+  assert.deepEqual(named([{ ...bird, covered: undefined }].map(({ covered: _c, ...sheet }) => sheet)), [['bird', null, PICTURE_SHEET_NAME]]);
+  // A text card with no heading, and a sheet that has both a picture and lines.
+  assert.deepEqual(named([{ id: 'card', lines: ['TEST LINE one.'] }]), [['card', null, WORDS_SHEET_NAME]]);
+  assert.deepEqual(named([{ id: 'both', picture: pictureOf('paths'), equivalent: WORDS.map, lines: ['TEST LINE one.'] }]), [['both', null, PICTURE_SHEET_NAME]]);
+  // One of each kind keeps the plain name; two of a kind also say where they stand among the sheets on screen.
+  assert.deepEqual(named([bird, { id: 'card', lines: ['TEST LINE one.'] }, clone(SHEETS_2[2])]), [['bird', null, PICTURE_SHEET_NAME], ['card', null, WORDS_SHEET_NAME], ['graph', 'sheet-graph-h', null]]);
+  assert.deepEqual(named([clone(SHEETS_2[0]), bird, { id: 'other', picture: pictureOf('trips'), equivalent: WORDS.graph }]), [['map', 'sheet-map-h', null], ['bird', null, `${PICTURE_SHEET_NAME}, 2 of 3`], ['other', null, `${PICTURE_SHEET_NAME}, 3 of 3`]]);
+  assert.deepEqual(named([{ id: 'a', lines: ['TEST LINE one.'] }, { id: 'b', lines: ['TEST LINE two.'] }]), [['a', null, `${WORDS_SHEET_NAME}, 1 of 2`], ['b', null, `${WORDS_SHEET_NAME}, 2 of 2`]]);
+  // A helper icon gives a heading-less sheet a heading row, and still no name but the plain one.
+  const iconed = draw({ art: { sheets: [{ id: 'graph', picture: pictureOf('trips'), equivalent: WORDS.graph }] }, helpArt: { icons: [clone(ICONS_2[2])] } });
+  assert.deepEqual([iconed.block.querySelectorAll('.story-sheet-icon').length, iconed.block.querySelector('.story-sheet').getAttribute('aria-label'), iconed.block.querySelectorAll('h3').length], [1, PICTURE_SHEET_NAME, 0]);
+  // The name is spoken, never drawn, and is the sheet's own: the words button keeps its wording.
+  assert.equal(covered.block.textContent.includes(PICTURE_SHEET_NAME), false);
+  assert.deepEqual([covered.block.querySelector('button').textContent, covered.block.querySelector('button').getAttribute('aria-labelledby')], [SHOW_WORDS_TEXT, null]);
 });
 
 test('a lone sheet is held to twice its picture; two ids never meet on one page', () => {
@@ -588,6 +641,100 @@ test('the sheet is visited only when asked, with no animation, and the way back 
   assert.equal(fresh.page.doc.activeElement, fresh.block.querySelector('[data-sheet="glossary"]'));
 });
 
+test('sheets drawn again over a tray in use: the visit goes to the spot the last move changed, not to the first sheet', () => {
+  const model = model2();
+  /** Draw the sheets anew, show them a tray that is already in use, and ask to be taken to them. */
+  const visitAfterRedraw = (state) => {
+    const { page, block, view } = draw({ marks: clone(MARKS), model });
+    view.sync(state);
+    view.visitButton(page.doc.createElement('div')).querySelector('button').click();
+    return [page.doc.activeElement.dataset.sheet, page.doc.scrolls.map((one) => `${one.el.dataset.markSpot}/${one.el.dataset.markPlace}`), block.querySelectorAll('.story-sheet-return').length];
+  };
+  // One piece, on the third sheet. Before the fix the visit went to the first spot's sheet, the map.
+  assert.deepEqual(visitAfterRedraw(stateWith(model, [['counter-5', 'scale']])), ['graph', ['scale/0'], 1]);
+  // Several pieces on several sheets: the one the last move put down.
+  assert.deepEqual(visitAfterRedraw(stateWith(model, [['counter-1', 'moss-row'], ['note-a', 'map-head'], ['note-b', 'gloss-line']])), ['glossary', ['gloss-line/0'], 1]);
+  assert.deepEqual(visitAfterRedraw(stateWith(model, [['note-b', 'gloss-line'], ['note-a', 'map-head'], ['counter-1', 'moss-row'], ['counter-2', 'moss-row']])), ['graph', ['moss-row/0'], 1]);
+  // The last move took a piece back: its place, now empty, is what changed.
+  const back = stateWith(model, [['counter-1', 'moss-row'], ['note-b', 'gloss-line'], ['counter-3', 'map-whole']]);
+  applyPropsOp(back, model, { op: 'move', itemId: 'note-b', to: null });
+  assert.deepEqual(visitAfterRedraw(back), ['glossary', ['gloss-line/0'], 1]);
+  // After Undo, the move before it is the last one standing.
+  const undone = stateWith(model, [['note-a', 'map-head'], ['counter-5', 'scale'], ['note-b', 'gloss-line']]);
+  applyPropsOp(undone, model, { op: 'undo' });
+  assert.deepEqual(visitAfterRedraw(undone), ['graph', ['scale/0'], 1]);
+  // A tray with pieces down and no history to read (none is kept for it): a spot that holds a piece.
+  const bare = stateWith(model, [['counter-5', 'scale']]);
+  bare.history = [];
+  assert.deepEqual(visitAfterRedraw(bare), ['graph', ['scale/0'], 1]);
+  delete bare.history;
+  assert.deepEqual(visitAfterRedraw(bare), ['graph', ['scale/0'], 1]);
+  // Nothing down and nothing done, or everything put back by Reset: the first spot's sheet, as before.
+  assert.deepEqual(visitAfterRedraw(createPropsState(model)), ['map', ['map-head/0'], 1]);
+  const reset = stateWith(model, [['counter-5', 'scale']]);
+  applyPropsOp(reset, model, { op: 'reset' });
+  assert.deepEqual(visitAfterRedraw(reset), ['map', ['map-head/0'], 1]);
+  // On the block that is on screen, later moves still lead: what was read from the history is only the start.
+  const { page, block, view } = draw({ marks: clone(MARKS), model });
+  const live = stateWith(model, [['counter-5', 'scale']]);
+  view.sync(live);
+  applyPropsOp(live, model, { op: 'move', itemId: 'note-a', to: 'map-head' });
+  view.sync(live);
+  view.sync(live);
+  view.visitButton(page.doc.createElement('div')).querySelector('button').click();
+  assert.equal(page.doc.activeElement, block.querySelector('[data-sheet="map"]'), 'a redraw with nothing changed keeps the last spot that did');
+});
+
+test('the way back stays in view, and on a short screen the place is moved clear of it', () => {
+  const model = model2();
+  let loose = null;
+  /** Visit the place of `moss-row` with the way back and the place at the given boxes; return what the page was asked to move. */
+  const visitWith = (over, under, screen = undefined) => {
+    const { page, block, view } = draw({ marks: clone(MARKS), model });
+    if (screen !== undefined) page.win.innerHeight = screen;
+    loose = () => block.querySelector('.story-sheet-return').className;
+    view.sync(createPropsState(model));
+    view.sync(stateWith(model, [['counter-1', 'moss-row']]));
+    page.doc.rectOf = (el) => (el.classList.contains('story-sheet-return') ? over : el === markAt(block, 'moss-row', 0) ? under : null);
+    view.visitButton(page.doc.createElement('div')).querySelector('button').click();
+    assert.deepEqual(page.doc.scrolls[0], { el: markAt(block, 'moss-row', 0), options: { block: 'center', inline: 'nearest', behavior: 'instant' } }, 'the one jump to the place comes first');
+    return page.doc.scrolls.slice(1);
+  };
+  const box = (left, top, width, height) => ({ left, top, right: left + width, bottom: top + height, width, height });
+  const back = box(16, 8, 180, 48);
+  // The usual case: the place is well below the way back. Nothing more moves.
+  assert.deepEqual(visitWith(back, box(120, 272, 24, 24)), []);
+  assert.deepEqual(visitWith(back, box(120, 64, 24, 24)), [], 'exactly 8 px clear is clear');
+  // The place is under the way back: the page moves just far enough to put it 8 px below, at once.
+  assert.deepEqual(visitWith(back, box(120, 30, 24, 24)), [{ el: null, options: { top: 30 - (56 + 8), left: 0, behavior: 'instant' } }]);
+  assert.deepEqual(visitWith(back, box(120, 60, 24, 24)), [{ el: null, options: { top: -4, left: 0, behavior: 'instant' } }], 'closer than 8 px counts as under it');
+  // Beside the way back, not under it: nothing to clear.
+  assert.deepEqual(visitWith(back, box(220, 20, 24, 24)), []);
+  // Above it (the tab of a whole-picture place stands over the card): nothing to clear.
+  assert.deepEqual(visitWith(box(16, 40, 180, 48), box(120, 6, 24, 24)), []);
+  // A page that cannot say where things are: the visit still works, and nothing more is asked.
+  assert.deepEqual(visitWith(null, null), []);
+  assert.equal(loose(), 'plain story-sheet-return');
+  // A screen with room for both, exactly: the page moves. The way back (to 56) + 8 + the place (24) + 8 = 96.
+  assert.deepEqual([visitWith(back, box(120, 30, 24, 24), 96), loose()], [[{ el: null, options: { top: -34, left: 0, behavior: 'instant' } }], 'plain story-sheet-return']);
+  assert.deepEqual([visitWith(back, box(120, 30, 24, 24), 400), loose()], [[{ el: null, options: { top: -34, left: 0, behavior: 'instant' } }], 'plain story-sheet-return']);
+  // One pixel short of room for both: the place keeps the screen, nothing moves, and the way back is let go of the top.
+  assert.deepEqual([visitWith(back, box(120, 30, 24, 24), 95), loose()], [[], 'plain story-sheet-return is-loose']);
+  // A short screen where the two do not meet: nothing is let go.
+  assert.deepEqual([visitWith(back, box(220, 20, 24, 24), 80), loose()], [[], 'plain story-sheet-return']);
+
+  // The stylesheet holds the way back under the top of the screen while its sheet is on it.
+  const css = source('site/css/story-player.css');
+  const at = css.indexOf('.story-sheet-return {');
+  const rule = css.slice(at, css.indexOf('}', at));
+  assert.match(rule, /position:\s*sticky/);
+  assert.match(rule, /top:\s*8px/);
+  assert.match(rule, /z-index:\s*2/, 'over the picture and its places, never under them');
+  assert.match(css.slice(css.indexOf('.story-player button.story-sheet-return.is-loose,\n.story-sheet-return.is-loose {'), css.indexOf('}', css.indexOf('.story-sheet-return.is-loose {'))), /position:\s*static/);
+  const sheetRules = css.slice(css.indexOf('.story-sheets {'), css.indexOf('/* Parent preview cards */'));
+  assert.equal(/overflow(-x|-y)?:\s*(hidden|auto|scroll|clip)/.test(sheetRules), false, 'no rule of the sheets makes a box that would stop it from staying');
+});
+
 // ---------------------------------------------------------------------------------------------
 // The player and the parent preview, fed by the real routes
 
@@ -737,6 +884,8 @@ test('the player: marks that do not fit leave the ordinary tray in the help pane
     ['one spot has no mark', (help) => { help.marks.pop(); }],
     ['no marks came', (help) => { delete help.marks; }],
     ['a spot holds more than its row shows', (help) => { help.spots[4].capacity = 5; }],
+    ['one picture is marked as a whole and at points on it', (help) => { help.marks[2].sheet = 'graph'; }],
+    ['the same, with the points first', (help) => { help.marks[2].sheet = 'graph'; help.marks.reverse(); }],
   ]) {
     const payload = clone(state);
     change(payload.scene.help);
@@ -783,6 +932,46 @@ test('the player: marks that do not fit leave the ordinary tray in the help pane
   page.body.querySelector('#story-movable-undo').click();
   place('counter-3', 'scale');
   assert.deepEqual(marksOf(oldBlock).map((m) => `${m.className} ${m.dataset.pieceId ?? ''}`), before, 'the block that left the page is not drawn on again');
+  player.destroy();
+});
+
+test('the player: after a further wrong answer the visit goes to the sheet of the last piece put down; a covered picture is focused by a plain name', async () => {
+  const { page, player, root, sent, answer, place, scene } = await openPlayer();
+  await player.goNext();
+  for (let miss = 0; miss < 3; miss += 1) await answer(73);
+  place('note-a', 'map-head');
+  place('counter-5', 'scale');
+  const oldBlock = root().querySelector('.story-sheets');
+  await answer(73);
+  assert.notEqual(root().querySelector('.story-sheets'), oldBlock, 'the sheets are drawn anew');
+  assert.deepEqual(shownOnSheets(root()), { 'map-head 0': 'note-a', 'scale 0': 'counter-5' });
+  const from = [sent.length, page.doc.scrolls.length];
+  root().querySelector('#sheets-visit').click();
+  assert.deepEqual([page.doc.activeElement.dataset.sheet, page.doc.activeElement.getAttribute('aria-labelledby'), page.doc.scrolls.slice(from[1]).map((one) => one.el)], ['graph', 'sheet-graph-h', [markAt(root(), 'scale', 0)]], 'the graph, where the last piece went; before, it was the map');
+  assert.equal(root().querySelectorAll('.story-sheet-return').length, 1);
+  root().querySelector('.story-sheet-return').click();
+  assert.equal(page.doc.activeElement, root().querySelector('#sheets-visit'), 'no tray control was used since the redraw, so the way back leads to the button that was pressed');
+  // A move on the new block leads again.
+  place('note-b', 'gloss-line');
+  root().querySelector('#sheets-visit').click();
+  assert.equal(page.doc.activeElement.dataset.sheet, 'glossary');
+  root().querySelector('.story-sheet-return').click();
+  assert.equal(page.doc.activeElement.dataset.pieceId, 'note-b', 'and the way back leads to the piece that moved');
+  assert.equal(sent.length, from[0], 'none of this sends anything');
+
+  // The covered picture: no heading, so a plain spoken name, before help and when the focus is taken to it.
+  await answer(83);
+  await player.goNext();
+  assert.equal(scene().id, 'scene-3');
+  const bird = () => root().querySelector('[data-sheet="bird"]');
+  assert.deepEqual([bird().getAttribute('aria-label'), bird().getAttribute('aria-labelledby'), bird().querySelectorAll('h3').length], [PICTURE_SHEET_NAME, null, 0]);
+  for (let miss = 0; miss < 3; miss += 1) await answer('o1');
+  place('pointer', 'arch');
+  await answer('o1');
+  root().querySelector('#sheets-visit').click();
+  assert.deepEqual([page.doc.activeElement, page.doc.activeElement.getAttribute('aria-label'), page.doc.scrolls[page.doc.scrolls.length - 1].el], [bird(), PICTURE_SHEET_NAME, markAt(root(), 'arch', 0)], 'the focus is on a sheet that has a name');
+  assert.equal(everyWord(root()).includes(CAPTION), false, 'and the caption is still withheld');
+  assert.equal(root().textContent.includes(PICTURE_SHEET_NAME), false, 'the name is spoken, not drawn');
   player.destroy();
 });
 
@@ -1027,5 +1216,6 @@ test('the stylesheet: two layouts switched by the block\'s own width, the sizes 
 test('the drafts that wait for the owner are each in one place', () => {
   assert.deepEqual([SHOW_WORDS_TEXT, VISIT_TEXT, RETURN_TEXT], ['Show the words for this picture', 'Look at the sheets', 'Back to the pieces']);
   const js = source('site/js/story-sheets.js');
-  for (const text of [SHOW_WORDS_TEXT, VISIT_TEXT, RETURN_TEXT]) assert.equal(js.split(`'${text}'`).length - 1, 1);
+  for (const text of [SHOW_WORDS_TEXT, VISIT_TEXT, RETURN_TEXT, PICTURE_SHEET_NAME, WORDS_SHEET_NAME]) assert.equal(js.split(`'${text}'`).length - 1, 1);
+  assert.deepEqual([PICTURE_SHEET_NAME, WORDS_SHEET_NAME], ['Picture sheet', 'Word sheet'], 'the two spoken names of a sheet with no heading');
 });

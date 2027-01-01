@@ -200,6 +200,8 @@ export class FakeElement extends FakeNode {
     this.scrolledIntoView += 1;
     if (this.ownerDocument) this.ownerDocument.scrolls.push({ el: this, options: options ?? null });
   }
+  /** Where the element is on screen: whatever the test's page says (`doc.rectOf`), or nowhere known. */
+  getBoundingClientRect() { return this.ownerDocument?.rectOf?.(this) ?? null; }
   play() { this.playCalls += 1; return Promise.resolve(); }
   pause() { this.pauseCalls += 1; }
   /** Every element inside this one, in page order. */
@@ -217,7 +219,10 @@ export class FakeElement extends FakeNode {
   querySelectorAll(selector) { const fits = matcher(selector); return this.all().filter(fits); }
 }
 
-/** A page: { doc, win, storage, body }. `doc.scrolls` lists every scrollIntoView the code asked for. */
+/**
+ * A page: { doc, win, storage, body }. `doc.scrolls` lists every scrollIntoView the code asked for,
+ * and every move of the whole page (`el: null`). A test may set `doc.rectOf` to say where an element is.
+ */
 export function fakePage() {
   const doc = { activeElement: null, scrolls: [] };
   doc.createElement = (tag) => new FakeElement(tag, doc);
@@ -231,9 +236,11 @@ export function fakePage() {
   const win = {
     matchMedia: () => ({ matches: false }),
     scrollTo: () => { doc.scrolls.push({ el: null, options: 'window' }); },
+    scrollBy: (options) => { doc.scrolls.push({ el: null, options: options ?? null }); },
     addEventListener: (type, fn) => { listeners.set(type, [...(listeners.get(type) ?? []), fn]); },
     removeEventListener: (type, fn) => { listeners.set(type, (listeners.get(type) ?? []).filter((one) => one !== fn)); },
   };
+  doc.defaultView = win;
   const kept = new Map();
   const storage = { getItem: (key) => kept.get(key) ?? null, setItem: (key, value) => kept.set(key, String(value)), removeItem: (key) => kept.delete(key) };
   return { doc, win, storage, body: doc.body };

@@ -1378,3 +1378,104 @@ test('Chad #4863/#4928 3a regressions: late voice rejection, interrupted resume 
   assert.equal(boot.appEl.querySelector('#story-pause-resume').disabled, true);
   p.destroy();
 });
+
+// ---------------------------------------------------------------------------------------------
+// The page's policy refuses style attributes (#5310, #5319, #5323)
+
+/** Where each item of the moving layer stood when its place was a style attribute (dev, d3c34162). */
+const AMBIENT_PLACES = [
+  ['ambient-at-leaf-top', 'ambient-item ambient-sway', 'top: -4px; left: 10px;'],
+  ['ambient-at-leaf-bottom', 'ambient-item ambient-sway-bottom', 'bottom: 6px; right: 14px;'],
+  ['ambient-at-sparkle', 'ambient-item ambient-twinkle', 'top: 18%; right: 18%;'],
+  ['ambient-at-mote', 'ambient-item ambient-float', 'top: 34%; left: 22%;'],
+  ['ambient-at-mote-far', 'ambient-item ambient-drift', 'top: 24%; left: 48%;'],
+  ['ambient-at-spider', 'ambient-item ambient-peek ambient-critter', 'top: -2px; right: 30%;'],
+  ['ambient-at-butterfly', 'ambient-item ambient-drift ambient-critter', 'bottom: 22%; left: 34%;'],
+  ['ambient-at-ladybird', 'ambient-item ambient-float ambient-critter', 'bottom: 14%; right: 28%;'],
+];
+
+test('the moving layer stands its eight items by class: no style attribute is written, and each class keeps the place the item had', () => {
+  const env = createFakeEnv();
+  const layer = ambient.buildAmbientLayer({ art: { motion: 'gentle' }, theme: { themeId: 'dinosaurs', version: 1 }, motionOn: true, doc: env.doc });
+  const items = layer.querySelectorAll('svg');
+  assert.deepEqual(items.map((svg) => svg.className), AMBIENT_PLACES.map(([at, rest]) => `${rest} ${at}`), 'eight items, in the order they were drawn before, each with one place');
+  for (const el of [layer, ...layer._all()]) assert.equal(el.hasAttribute('style'), false, `${el.tagName}.${el.className} carries no style attribute`);
+  assert.deepEqual([layer.className, layer.getAttribute('aria-hidden'), layer.dataset.motion, layer.dataset.theme], ['ambient-layer', 'true', 'on', 'dinosaurs']);
+  assert.ok(items.every((svg) => svg.getAttribute('aria-hidden') === 'true' && svg.getAttribute('focusable') === 'false' && svg.children.length >= 1), 'each is still a drawn, decorative picture');
+  assert.equal(ambient.buildAmbientLayer({ art: { motion: 'still' }, doc: env.doc }).querySelectorAll('svg').length, 0, 'a still scene draws none');
+
+  // Each place is one rule in the stylesheet, with exactly the two offsets the item had.
+  const css = readFileSync(path.join(ROOT, 'site/css/story-player.css'), 'utf8');
+  for (const [at, , place] of AMBIENT_PLACES) {
+    const rules = [...css.matchAll(new RegExp(`\\.${at}\\s*\\{([^}]*)\\}`, 'g'))].map((m) => m[1].replace(/\s+/g, ' ').trim());
+    assert.deepEqual(rules, [place], `.${at}`);
+  }
+  assert.deepEqual([...new Set([...css.matchAll(/\.ambient-at-[a-z-]+/g)].map((m) => m[0].slice(1)))].sort(), AMBIENT_PLACES.map(([at]) => at).sort(), 'no place is left over in the stylesheet, and none is missing');
+  assert.match(css.slice(css.indexOf('.ambient-item {'), css.indexOf('}', css.indexOf('.ambient-item {'))), /position:\s*absolute/, 'a place is an offset of an absolutely placed item');
+
+  // No story module writes a style attribute or a style sheet of its own: the policy would refuse it.
+  for (const file of ['story-ambient.js', 'story-player.js', 'story-sheets.js', 'story-props.js', 'story-parent-preview.js']) {
+    const js = readFileSync(path.join(ROOT, 'site/js', file), 'utf8');
+    assert.equal(/setAttribute\(\s*['"]style['"]|cssText|createElement\(\s*['"]style['"]\)|style\s*=\s*['"`]/.test(js), false, `${file} writes no style attribute`);
+  }
+});
+
+// ---------------------------------------------------------------------------------------------
+// The voice picker (#5310 follow-up, #5323)
+
+test('the voice picker draws the chosen voice on a face that wraps, and the real picker over it is still the one control', async () => {
+  const env = createFakeEnv();
+  let mounted = null;
+  const switched = [];
+  const LONG = 'TEST Voice with a long name that has to wrap';
+  const voices = [{ voiceId: 'af_heart', displayName: 'Heart' }, { voiceId: 'am_adam', displayName: LONG }];
+  const open = (payload, list) => playerMod.createStoryPlayer(payload, {
+    doc: env.doc, win: env.win, storage: env.storage, voices: list,
+    transport: { resolveClip: () => null, getScene: async (_l, _v, _s, voice) => { switched.push(voice); return { ...payload, voiceId: voice }; } },
+    mount: (node) => { mounted = node; }, checkpoint: () => () => {}, getActor: () => 'fam1.child1', requireChildTag: false,
+  });
+  const parts = () => {
+    const wrap = mounted.querySelector('.story-voice-wrap');
+    const picker = wrap.querySelector('.story-voice-picker');
+    return { wrap, picker, select: picker.querySelector('select'), face: picker.querySelector('.story-voice-face') };
+  };
+  const shape = ({ wrap, picker }) => [wrap.children.map((el) => `${el.tagName}.${el.className}`), picker.children.map((el) => `${el.tagName}.${el.className}`)];
+
+  // No voice to offer: the picker is off, and its face says so in full.
+  const off = open(sampleChoiceScene(), voices);
+  let now = parts();
+  assert.deepEqual(shape(now), [['LABEL.', 'SPAN.story-voice-picker'], ['SELECT.story-voice-select', 'SPAN.story-voice-face']], 'the label, then the picker: the real control first, its face directly after it');
+  assert.deepEqual([now.select.disabled, now.select.id, now.select.getAttribute('aria-label'), now.wrap.querySelector('label').getAttribute('for')], [true, 'story-voice-select', 'Choose story voice', 'story-voice-select']);
+  assert.deepEqual([now.face.textContent, now.face.getAttribute('aria-hidden'), now.face.children.length], [playerMod.VOICE_OFF_TEXT, 'true', 0], 'the face is the words of the one option, as text, and is hidden from readers: the picker itself says them');
+  assert.equal(mounted.querySelectorAll('select').length, 1, 'one picker');
+  off.destroy();
+
+  // Voices offered: the face shows the chosen one's name, and follows the picker when it changes.
+  const on = open(sampleChoiceScene({ clipsPending: false }), voices);
+  now = parts();
+  assert.deepEqual(shape(now), [['LABEL.', 'SPAN.story-voice-picker'], ['SELECT.story-voice-select', 'SPAN.story-voice-face']]);
+  assert.deepEqual([now.select.disabled, now.select.querySelectorAll('option').map((o) => [o.getAttribute('value'), o.textContent, o.hasAttribute('selected')])], [false, [['af_heart', 'Heart', true], ['am_adam', LONG, false]]]);
+  assert.equal(now.face.textContent, 'Heart');
+  now.select.value = 'am_adam';
+  now.select.dispatch('change');
+  assert.equal(now.face.textContent, LONG, 'the face changes at once, before any reply');
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  assert.deepEqual(switched, ['am_adam'], 'and the change is still the picker\'s own: the voice is switched once');
+  now = parts();
+  assert.deepEqual([now.face.textContent, now.select.querySelectorAll('option').filter((o) => o.hasAttribute('selected')).map((o) => o.getAttribute('value'))], [LONG, ['am_adam']], 'drawn again after the reply, the face and the picker agree');
+  on.destroy();
+
+  // The stylesheet: the face wraps and is never cut; the picker covers it, unseen, and lends it its focus ring.
+  const css = readFileSync(path.join(ROOT, 'site/css/story-player.css'), 'utf8');
+  const rule = (selector) => { const at = css.indexOf(`${selector} {`); assert.ok(at >= 0, `${selector} has a rule`); return css.slice(at, css.indexOf('}', at)); };
+  assert.match(rule('.story-voice-face'), /overflow-wrap:\s*anywhere/);
+  assert.match(rule('.story-voice-face'), /min-height:\s*48px/);
+  assert.equal(/nowrap|text-overflow|overflow(-x|-y)?:\s*(hidden|clip)|max-height|-webkit-line-clamp/.test(rule('.story-voice-face')), false, 'no rule cuts the face\'s words off');
+  assert.equal(/nowrap|text-overflow|overflow(-x|-y)?:\s*(hidden|clip)/.test(rule('.story-voice-picker')), false);
+  assert.match(rule('.story-voice-picker'), /position:\s*relative/);
+  assert.match(rule('.story-voice-picker'), /max-width:\s*min\(14rem, 100%\)/, 'never wider than the toolbar');
+  for (const want of [/position:\s*absolute/, /inset:\s*0/, /width:\s*100%/, /height:\s*100%/, /opacity:\s*0/]) assert.match(rule('.story-voice-select'), want);
+  assert.equal(/display:\s*none|visibility:\s*hidden|pointer-events:\s*none/.test(rule('.story-voice-select')), false, 'the real picker is unseen, not gone: it still takes the press and the focus');
+  assert.match(rule('.story-voice-select:focus-visible + .story-voice-face'), /outline:\s*3px solid var\(--focus\)/);
+  assert.ok(css.includes('.story-voice-select:disabled + .story-voice-face {'), 'a picker that is off looks off');
+});

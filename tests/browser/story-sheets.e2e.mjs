@@ -1,5 +1,8 @@
 #!/usr/bin/env node
-// Browser check for the sheets of a Format 2 story scene (spec slice S4), in real Chrome.
+// Browser check for the sheets of a Format 2 story scene (spec slice S4), in real Chrome, with the
+// follow-ups of #5323: the kit stage's moving layer is placed by class and the page's policy refuses
+// nothing; the way back stays on screen; a sheet with no heading has a spoken name; the visit finds
+// the last piece after a further wrong answer; and the voice picker cuts off none of its words.
 //
 // The page is the site's own story player and parent preview, under the site's own
 // Content-Security-Policy and stylesheets. Every reply it is given comes from the real story routes
@@ -192,6 +195,100 @@ function checkChip(mark, kind, text, label) {
 }
 const LAYOUT = [];   // the widths table, printed at the end
 const MOVES = [];    // what was in view, per screen, printed at the end
+const VISITS = [];   // where the way back was at each visit, printed at the end
+const PICKER = [];   // the voice picker at each size, printed at the end
+const PICTURE_SHEET = 'Picture sheet';
+const VOICE_OFF = 'Voice off · Captions on';
+const LONG_VOICE = 'TEST Voice with a long name that has to wrap';
+/** Where each item of the kit stage's moving layer stands: the offsets it had as a style attribute on dev. */
+const AMBIENT = {
+  'ambient-at-leaf-top': { top: -4, left: 10 }, 'ambient-at-leaf-bottom': { bottom: 6, right: 14 },
+  'ambient-at-sparkle': { top: '18%', right: '18%' }, 'ambient-at-mote': { top: '34%', left: '22%' }, 'ambient-at-mote-far': { top: '24%', left: '48%' },
+  'ambient-at-spider': { top: -2, right: '30%' }, 'ambient-at-butterfly': { bottom: '22%', left: '34%' }, 'ambient-at-ladybird': { bottom: '14%', right: '28%' },
+};
+/** The kit stage's moving layer as drawn: its box, and each item's place as the browser worked it out. */
+const ambientSeen = () => page.eval(`(() => {
+  const layer = document.querySelector('.story-stage .ambient-layer');
+  if (!layer) return null;
+  return { w: layer.clientWidth, h: layer.clientHeight, styled: document.querySelectorAll('.story-stage [style]').length,
+    items: [...layer.querySelectorAll('svg')].map((svg) => { const cs = getComputedStyle(svg); const b = svg.getBoundingClientRect();
+      return { at: [...svg.classList].filter((c) => c.startsWith('ambient-at-')).join(' '), position: cs.position, display: cs.display, top: parseFloat(cs.top), left: parseFloat(cs.left), right: parseFloat(cs.right), bottom: parseFloat(cs.bottom), w: b.width, h: b.height }; }) };
+})()`);
+function checkAmbient(seen, label) {
+  assert.ok(seen && seen.w > 200 && seen.h > 100, `${label}: the moving layer is drawn (${JSON.stringify(seen && [seen.w, seen.h])})`);
+  assert.equal(seen.styled, 0, `${label}: nothing on the stage carries a style attribute`);
+  assert.deepEqual(seen.items.map((item) => item.at), Object.keys(AMBIENT), `${label}: eight items, each with its place`);
+  for (const item of seen.items) {
+    assert.equal(item.position, 'absolute', `${label}: ${item.at}`);
+    for (const [edge, want] of Object.entries(AMBIENT[item.at])) {
+      const px = typeof want === 'number' ? want : (parseFloat(want) / 100) * (edge === 'top' || edge === 'bottom' ? seen.h : seen.w);
+      assert.ok(near(item[edge], px, 0.75), `${label}: ${item.at} has ${edge} ${item[edge]} px, and ${want} of a ${seen.w} x ${seen.h} layer is ${px.toFixed(2)} px`);
+    }
+  }
+  // Without their places the items would all stand in one corner: no two are at the same spot.
+  const spots = seen.items.map((item) => `${Math.round(item.top)} ${Math.round(item.left)}`);
+  assert.equal(new Set(spots).size, spots.length, `${label}: each item stands somewhere of its own (${spots.join(' | ')})`);
+}
+/** After a visit: where the way back, the place and the place's card are on screen, and what is on top at the way back's middle. */
+const visitSeen = (spot, placeAt = 0) => page.eval(`(() => {
+  const back = document.querySelector('.story-sheet-return');
+  const place = document.querySelector('.story-mark[data-mark-spot="${spot}"][data-mark-place="${placeAt}"]');
+  const box = (el) => { const b = el.getBoundingClientRect(); return { x: b.left, y: b.top, w: b.width, h: b.height }; };
+  const b = back.getBoundingClientRect();
+  const range = document.createRange(); range.selectNodeContents(back);
+  return { back: box(back), place: box(place), card: box(back.parentElement), view: [innerWidth, innerHeight], pageWidth: document.documentElement.scrollWidth,
+    onTop: document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2) === back, position: getComputedStyle(back).position,
+    words: [...range.getClientRects()].map((r) => ({ x: r.left, y: r.top, w: r.width, h: r.height })), sheet: back.closest('.story-sheet').dataset.sheet,
+    focus: document.activeElement.dataset?.sheet ?? document.activeElement.tagName, focusName: document.activeElement.getAttribute('aria-labelledby') ?? document.activeElement.getAttribute('aria-label') };
+})()`);
+/** The way back is wholly on screen with nothing over it, its words inside it, and the place is on screen and clear of it. */
+function checkWayBack(seen, label) {
+  const screen = { x: 0, y: 0, w: seen.view[0], h: seen.view[1] };
+  assert.equal(seen.position, 'sticky', label);
+  assert.ok(inside(seen.back, screen, 0.5), `${label}: the way back is wholly on screen (${JSON.stringify(seen.back)} in ${seen.view})`);
+  assert.equal(seen.onTop, true, `${label}: nothing is over the way back`);
+  assert.ok(seen.back.w >= 44 && seen.back.h >= 44, `${label}: the way back is ${seen.back.w} x ${seen.back.h}`);
+  for (const line of seen.words) assert.ok(inside(line, seen.back, 0.5), `${label}: the words of the way back are inside it`);
+  assert.ok(inside(seen.place, screen, 0.5), `${label}: the place is on screen (${JSON.stringify(seen.place)})`);
+  assert.ok(!overlap(seen.back, seen.place), `${label}: the way back does not cover the place`);
+  assert.ok(seen.pageWidth <= seen.view[0], `${label}: the page does not scroll sideways`);
+}
+/** The voice picker as drawn: the real control, its face, the words on the face line by line, and what a press in the middle lands on. */
+const pickerSeen = () => page.eval(`(() => {
+  const wrap = document.querySelector('.story-voice-picker');
+  wrap.scrollIntoView({ block: 'center' });
+  const select = wrap.querySelector('select');
+  const face = wrap.querySelector('.story-voice-face');
+  const box = (el) => { const b = el.getBoundingClientRect(); return { x: b.left + scrollX, y: b.top + scrollY, w: b.width, h: b.height }; };
+  const cs = getComputedStyle(face);
+  const f = box(face);
+  const px = (v) => parseFloat(v) || 0;
+  const inner = { x: f.x + px(cs.borderLeftWidth) + px(cs.paddingLeft), y: f.y + px(cs.borderTopWidth), w: f.w - px(cs.borderLeftWidth) - px(cs.borderRightWidth) - px(cs.paddingLeft) - px(cs.paddingRight), h: f.h - px(cs.borderTopWidth) - px(cs.borderBottomWidth) };
+  const range = document.createRange(); range.selectNodeContents(face);
+  const mid = face.getBoundingClientRect();
+  const label = document.querySelector('.story-voice-wrap label');
+  return { picker: box(wrap), select: box(select), face: f, inner, toolbar: box(document.querySelector('.story-toolbar')), label: box(label), labelFor: label.getAttribute('for'),
+    lines: [...range.getClientRects()].filter((r) => r.width > 0 && r.height > 0).map((r) => ({ x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height })),
+    text: face.textContent, chosen: select.selectedOptions[0]?.textContent ?? null, options: select.options.length, disabled: select.disabled, faceHidden: face.getAttribute('aria-hidden'),
+    press: document.elementFromPoint(mid.left + mid.width / 2, mid.top + mid.height / 2) === select, corner: document.elementFromPoint(mid.left + 6, mid.top + mid.height - 6) === select,
+    room: [face.scrollWidth, face.clientWidth, face.scrollHeight, face.clientHeight], opacity: getComputedStyle(select).opacity, fontSize: px(cs.fontSize), rootSize: px(getComputedStyle(document.documentElement).fontSize),
+    colour: cs.color, ground: cs.backgroundColor, view: innerWidth, pageWidth: document.documentElement.scrollWidth, pickers: document.querySelectorAll('select').length };
+})()`);
+/** No word of the chosen voice is cut off, at the text size asked for, and the real picker is the whole face. */
+function checkPicker(seen, label, text, { off }) {
+  assert.deepEqual([seen.text, seen.chosen, seen.disabled, seen.faceHidden, seen.pickers, seen.labelFor], [text, text, off, 'true', 1, 'story-voice-select'], `${label}: the face shows the picker's own chosen words`);
+  assert.ok(seen.lines.length >= 1, `${label}: the words are drawn`);
+  for (const line of seen.lines) assert.ok(inside(line, seen.inner, 0.75), `${label}: a line of the words is cut off or under the arrow (${JSON.stringify(line)} in ${JSON.stringify(seen.inner)})`);
+  assert.ok(seen.room[0] <= seen.room[1] && seen.room[2] <= seen.room[3], `${label}: the face holds all it has to show (${seen.room})`);
+  assert.ok(near(seen.fontSize, seen.rootSize * 0.9375, 0.05), `${label}: the words are the size the reader asked for (${seen.fontSize} px at ${seen.rootSize} px text), not made small to fit`);
+  assert.notEqual(seen.colour, seen.ground, `${label}: the words are not the colour of the face`);
+  for (const edge of ['x', 'y', 'w', 'h']) assert.ok(near(seen.select[edge], seen.face[edge], 0.5), `${label}: the real picker covers the face exactly (${JSON.stringify(seen.select)} over ${JSON.stringify(seen.face)})`);
+  assert.equal(seen.opacity, '0', `${label}: the real picker is not drawn over the face`);
+  assert.deepEqual([seen.press, seen.corner], [true, true], `${label}: a press on the face lands on the real picker`);
+  assert.ok(seen.face.w >= 44 && seen.face.h >= 48, `${label}: the face is ${seen.face.w} x ${seen.face.h}`);
+  assert.ok(inside(seen.face, seen.toolbar, 0.5) && inside(seen.face, { x: 0, y: 0, w: seen.view, h: Infinity }, 0.5), `${label}: the picker is inside the toolbar and the page`);
+  assert.ok(seen.pageWidth <= seen.view, `${label}: the page scrolls sideways (${seen.pageWidth} > ${seen.view})`);
+}
 
 /** The sheets are in one of the two layouts, by the block's own width; pictures keep the widths the spec asks. */
 function checkLayout(seen, label, count = seen.sheets.length) {
@@ -255,6 +352,15 @@ try {
     assert.equal(seen.block, null);
     assert.equal(seen.stage.plain, false);
     assert.ok(seen.stage.ambient >= 1, 'the kit stage keeps its moving layer and scrim');
+    // The moving layer's items are placed by class (a style attribute is refused by the page's policy).
+    for (const [width, px] of [[1040, 16], [320, 16], [320, 32], [766, 20]]) {
+      await size(width); await textSize(px);
+      checkAmbient(await ambientSeen(), `kit stage, ${width} px, ${px} px text`);
+    }
+    await textSize(0); await size(1040);
+    assert.deepEqual(await page.eval('window.refused'), [], 'and the policy refused nothing while the kit stage was drawn');
+    await page.eval("document.querySelector('.story-stage').scrollIntoView({ block: 'start' })");
+    await page.shot('00-kit-stage-items-placed-by-class-1040');
     assert.ok(since(0, (p) => p.startsWith('/themes/')).length >= 1, 'the kit stage asks for its pictures (so a plain stage asking for none is told apart)');
     assert.equal(since(0, (p) => p.startsWith('/scene-pictures/')).length, 0);
   });
@@ -380,6 +486,7 @@ try {
     await size(390, 844);
     await page.eval("document.querySelector('#story-sheet-tray').scrollIntoView({ block: 'start' })");
     const brought = await page.eval('window.broughtIntoView');
+    const moved = await page.eval('window.pageMoves');
     await markersMatchTray('before any move');
     const moves = [['note-a', 'map-head'], ['note-b', 'gloss-line'], ['counter-1', 'moss-row'], ['counter-2', 'moss-row'], ['counter-3', 'moss-row'], ['counter-4', 'moss-row'], ['counter-5', 'scale']];
     for (const [piece, spot] of moves) {
@@ -411,6 +518,7 @@ try {
     seen = await markersMatchTray('after Reset');
     assert.equal(seen.marks.filter((m) => m.filled).length, 0);
     assert.equal(await page.eval('window.broughtIntoView'), brought, 'no move, return, Undo or Reset asks for anything to be scrolled into view');
+    assert.equal(await page.eval('window.pageMoves'), moved, 'nor moves the page itself');
     assert.equal(fixture.requests.length, from, 'a move, a return, Undo and Reset send nothing');
     for (const [piece, spot] of moves) await place(piece, spot);
     await size(1040);
@@ -461,6 +569,8 @@ try {
       assert.deepEqual([visit.focus, visit.name, visit.back, visit.returns], ['map', 'sheet-map-h', RETURN, 1], `${width} x ${height}: the focus goes to the sheet that changed, which offers the way back`);
       assert.ok(visit.backBox[0] >= 44 && visit.backBox[1] >= 44);
       assert.equal(await inView(), true, `${width} x ${height}: the place is in view after the visit`);
+      checkWayBack(await visitSeen('map-head'), `${width} x ${height}, visit to the map's heading`);
+      assert.equal((await axOf('[data-sheet="map"]')).name, 'TEST Map', 'the focused sheet is named by its heading');
       assert.equal((await axOf('.story-mark[data-mark-spot="map-head"]')).ignored, true, 'the marker itself is still not in the accessibility tree');
       await key('Tab', 'Tab', 9);
       assert.equal(await page.eval("document.activeElement.classList.contains('story-sheet-return')"), true, 'Tab from the sheet reaches the way back first');
@@ -478,9 +588,106 @@ try {
     await size(1040);
   });
 
-  await step('a further wrong answer in the same scene keeps the pieces, their markers and the open words', async () => {
+  await step('the way back is on screen at every visit, stays there while its sheet is scrolled, and never covers the place', async () => {
+    const from = fixture.requests.length;
+    // One piece for each kind of place, the last of a row of four among them.
+    const VISIT_TO = [['note-a', 'map-head', 0], ['counter-1', 'map-whole', 0], ['counter-2', 'map-caption', 0], ['note-b', 'gloss-line', 0], ['counter-3', 'moss-row', 0], ['counter-4', 'moss-row', 1], ['counter-5', 'scale', 0]];
+    const sheetOf = Object.fromEntries(SPOTS_2.map((spot) => [spot.id, spot.mark.sheet]));
+    for (const [width, height, px] of [[320, 568, 16], [320, 568, 32], [390, 844, 16], [766, 500, 16], [1040, 800, 16], [1040, 420, 32]]) {
+      await size(width, height); await textSize(px);
+      await page.click('#story-movable-reset');
+      for (const [piece, spot, at] of VISIT_TO) {
+        const label = `${width} x ${height}, ${px} px text, visit to ${spot}`;
+        await place(piece, spot);
+        const [brought, moved] = [await page.eval('window.broughtIntoView'), await page.eval('window.pageMoves')];
+        await page.eval("document.querySelector('#sheets-visit').focus()");
+        await key('Enter', 'Enter', 13, '\r');
+        const seen = await visitSeen(spot, at);
+        assert.deepEqual([seen.sheet, seen.focus, await page.eval("document.querySelectorAll('.story-sheet-return').length")], [sheetOf[spot], sheetOf[spot], 1], `${label}: the focus is on the sheet of the piece just put down`);
+        checkWayBack(seen, label);
+        assert.equal(await page.eval('window.broughtIntoView'), brought + 1, `${label}: one jump to the place`);
+        const nudged = (await page.eval('window.pageMoves')) - moved;
+        assert.ok(nudged <= 1, `${label}: at most one further move of the page`);
+        // Scrolled on down the sheet, the way back stays under the top of the screen for as long as its card has room for it.
+        const above = seen.card.y < 0;
+        const room = seen.card.y + seen.card.h - (seen.back.h + 16) - 8;
+        const by = Math.min(140, Math.floor(room - 1));
+        let held = null;
+        if (by >= 20) {
+          const before = await page.eval('scrollY');
+          await page.eval(`window.checkScroll(0, ${by})`); await sleep(40);
+          const scrolled = (await page.eval('scrollY')) - before;
+          const later = await visitSeen(spot, at);
+          if (scrolled > 0 && later.card.y < 0) {
+            held = near(later.back.y, 8, 0.75);
+            assert.ok(inside(later.back, { x: 0, y: 0, w: later.view[0], h: later.view[1] }, 0.5) && later.onTop, `${label}: scrolled ${scrolled} px further, the way back is still on screen with nothing over it (${JSON.stringify(later.back)})`);
+            assert.equal(held, true, `${label}: and is held 8 px under the top of the screen (${later.back.y})`);
+          }
+          await page.eval(`window.checkScroll(0, ${-scrolled})`); await sleep(40);
+        }
+        VISITS.push({ screen: `${width} x ${height}`, text: px, place: spot, 'card top, px': +seen.card.y.toFixed(1), 'way back top, px': +seen.back.y.toFixed(1), 'held at the top': above, 'place top, px': +seen.place.y.toFixed(1), 'extra page move': nudged, 'held when scrolled on': held });
+        await key('Tab', 'Tab', 9);
+        assert.equal(await page.eval("document.activeElement.classList.contains('story-sheet-return')"), true, `${label}: Tab from the sheet reaches the way back`);
+        await key('Enter', 'Enter', 13, '\r');
+        const home = await page.eval(`(() => { const a = document.activeElement; return [a.dataset?.pieceId ?? null, a.dataset?.placedSpot ?? null, document.querySelectorAll('.story-sheet-return').length]; })()`);
+        assert.deepEqual(home, [piece, spot, 0], `${label}: back on the piece that moved`);
+      }
+      await markersMatchTray(`${width} x ${height}, ${px} px text: after the visits`);
+    }
+    // The hard case is the one #5310 and #5319 reported: the top of the card is above the screen when the place is shown.
+    const hard = VISITS.filter((row) => row['held at the top']);
+    assert.ok(hard.length >= 6, `the way back had to be held at the top in ${hard.length} of ${VISITS.length} visits`);
+    assert.ok(hard.every((row) => near(row['way back top, px'], 8, 0.75)), 'and each time it was 8 px under the top of the screen');
+    assert.ok(VISITS.filter((row) => row['held when scrolled on'] === true).length >= 6, 'it stayed there when the sheet was scrolled on');
+    assert.ok(new Set(hard.map((row) => row.screen)).size >= 3, `on ${[...new Set(hard.map((row) => row.screen))].join(', ')}`);
+    await size(320, 568); await textSize(32);
+    await page.eval("document.querySelector('#sheets-visit').focus()");
+    await key('Enter', 'Enter', 13, '\r');
+    await page.shot('09b-way-back-held-at-the-top-320-text-32');
+    await page.click('.story-sheet-return');
+
+    // A short screen: held at the top, the way back would lie over the place, so the page moves the place clear of it.
+    await size(390, 260);
     await page.click('#story-movable-reset');
-    for (const [piece, spot] of [['note-a', 'map-caption'], ['counter-1', 'moss-row'], ['counter-2', 'moss-row'], ['counter-3', 'map-whole']]) await place(piece, spot);
+    await place('counter-3', 'moss-row');
+    let moved = await page.eval('window.pageMoves');
+    await page.eval("document.querySelector('#sheets-visit').focus()");
+    await key('Enter', 'Enter', 13, '\r');
+    const short = await visitSeen('moss-row');
+    checkWayBack(short, '390 x 260, 32 px text, visit to moss-row');
+    assert.equal((await page.eval('window.pageMoves')) - moved, 1, 'one move of the page put the place clear');
+    assert.ok(short.place.y >= short.back.y + short.back.h + 7.5 && short.place.y <= short.back.y + short.back.h + 9, `the place stands 8 px under the way back (${short.place.y} under ${short.back.y + short.back.h})`);
+    VISITS.push({ screen: '390 x 260', text: 32, place: 'moss-row', 'card top, px': +short.card.y.toFixed(1), 'way back top, px': +short.back.y.toFixed(1), 'held at the top': true, 'place top, px': +short.place.y.toFixed(1), 'extra page move': 1, 'held when scrolled on': null });
+    await page.shot('09c-way-back-on-a-short-screen-390x260-text-32');
+    await page.click('.story-sheet-return');
+    // A screen too short for both: the place is what was asked for. It is shown, nothing more moves, and the way back is one Tab away.
+    await size(390, 150);
+    moved = await page.eval('window.pageMoves');
+    await page.eval("document.querySelector('#sheets-visit').focus()");
+    await key('Enter', 'Enter', 13, '\r');
+    const tiny = await visitSeen('moss-row');
+    assert.ok(tiny.back.h + 8 + 8 + 24 + 8 > 150, `the way back is ${tiny.back.h} px high: it and a place do not fit a 150 px screen together`);
+    assert.deepEqual([tiny.position, (await page.eval('window.pageMoves')) - moved, tiny.focus], ['static', 0, 'graph'], 'the way back is let go of the top of the screen, and the page is not moved again');
+    assert.ok(inside(tiny.place, { x: 0, y: 0, w: 390, h: 150 }, 0.5), `the place is on screen (${JSON.stringify(tiny.place)})`);
+    await key('Tab', 'Tab', 9);
+    const reached = await visitSeen('moss-row');
+    assert.deepEqual([await page.eval("document.activeElement.classList.contains('story-sheet-return')"), reached.back.y >= 0 || reached.back.y + reached.back.h > 44], [true, true], 'Tab reaches the way back and the browser brings it on screen');
+    await key('Enter', 'Enter', 13, '\r');
+    assert.deepEqual(await page.eval("[document.activeElement.dataset.pieceId, document.querySelectorAll('.story-sheet-return').length]"), ['counter-3', 0]);
+    // The next visit starts held again: being let go lasts for one visit.
+    await size(390, 844);
+    await page.eval("document.querySelector('#sheets-visit').focus()");
+    await key('Enter', 'Enter', 13, '\r');
+    checkWayBack(await visitSeen('moss-row'), '390 x 844 after the very short screen');
+    await page.click('.story-sheet-return');
+    assert.equal(fixture.requests.length, from, 'visiting and returning send nothing');
+    await textSize(0); await size(1040);
+  });
+
+  await step('a further wrong answer in the same scene keeps the pieces, their markers and the open words, and the visit still finds the last piece', async () => {
+    await page.click('#story-movable-reset');
+    // The last piece goes to the graph, the third sheet: after the redraw the visit must go there, not to the first sheet.
+    for (const [piece, spot] of [['note-a', 'map-caption'], ['counter-3', 'map-whole'], ['counter-1', 'moss-row'], ['counter-2', 'moss-row']]) await place(piece, spot);
     await page.click('#sheet-map-b');
     const before = await markersMatchTray('before the fourth wrong answer');
     const trayBefore = await trayState();
@@ -494,6 +701,20 @@ try {
     assert.deepEqual([after.sheets[0].button.expanded, after.sheets[0].img.alt, after.tray.above], ['true', '', true]);
     assert.equal((await markersMatchTray('whole-picture place')).marks.find((m) => m.spot === 'map-whole').piece, 'counter-3');
     await page.shot('10-after-fourth-wrong-answer-1040');
+    for (const [width, height] of [[1040, 800], [320, 568]]) {
+      await size(width, height);
+      await page.eval("document.querySelector('#sheets-visit').focus()");
+      await key('Enter', 'Enter', 13, '\r');
+      const seen = await visitSeen('moss-row', 0);
+      assert.deepEqual([seen.sheet, seen.focus, seen.focusName], ['graph', 'graph', 'sheet-graph-h'], `${width} x ${height}: after the redraw the visit goes to the graph, where the last piece was put (before: the map, the first sheet)`);
+      checkWayBack(seen, `${width} x ${height}, visit after a further wrong answer`);
+      if (width === 320) await page.shot('10b-visit-after-a-further-wrong-answer-320');
+      await key('Tab', 'Tab', 9);
+      await key('Enter', 'Enter', 13, '\r');
+      assert.deepEqual(await page.eval("[document.activeElement.id, document.querySelectorAll('.story-sheet-return').length]"), ['sheets-visit', 0], 'no tray control was used since the redraw: the way back leads to the button that was pressed');
+    }
+    await size(1040);
+    await markersMatchTray('after the visits that followed the redraw');
   });
 
   await step('a picture that cannot be drawn: its words stand in, the other places work, and each point gets a row — fallback, movement not proved', async () => {
@@ -568,6 +789,13 @@ try {
     await go('#story-next');
     assert.equal(await sceneId(), 'scene-3');
     let seen = await coveredLooks('no miss');
+    // No heading, so a plain spoken name: what kind of sheet it is and nothing of what is on it.
+    const birdName = async (when) => {
+      const ax = await axOf('[data-sheet="bird"]');
+      assert.deepEqual([ax.ignored, ax.role, ax.name, await page.eval("document.querySelector('[data-sheet=\"bird\"]').getAttribute('aria-labelledby')")], [false, 'article', PICTURE_SHEET, null], `${when}: the covered picture's sheet is named "${PICTURE_SHEET}" in the accessibility tree`);
+      assert.equal((await page.eval("document.querySelector('#app').innerText")).includes(PICTURE_SHEET), false, `${when}: the name is spoken, not drawn`);
+    };
+    await birdName('no miss');
     assert.deepEqual([seen.marks.length, seen.tray.mode, seen.block.marks, await page.eval("document.querySelectorAll('.story-sheet-icon, .story-sheet-return, .story-mark-row').length")], [0, null, 'none', 0], 'no place, tray, icon or row is left over from the scene before');
     for (const width of WIDTHS) { await size(width); checkLayout(await measure(), `covered picture, ${width} px`, 1); }
     await size(1040);
@@ -623,6 +851,25 @@ try {
     await pointerAt('the pointer after a further wrong answer');
     assert.equal(await status(), 'Still here — your pieces stayed where you put them.');
     await noCaption('the pointer on the head');
+    // Taken to the sheet, the focus is on something with a name, and the caption is still nowhere.
+    for (const [width, height, px] of [[1040, 800, 16], [320, 568, 32]]) {
+      await size(width, height); await textSize(px);
+      await page.eval("document.querySelector('#sheets-visit').focus()");
+      await key('Enter', 'Enter', 13, '\r');
+      const visited = await visitSeen('head');
+      assert.deepEqual([visited.sheet, visited.focus, visited.focusName], ['bird', 'bird', PICTURE_SHEET], `${width} x ${height}: the focus is on the covered picture's sheet, by its plain name`);
+      checkWayBack(visited, `${width} x ${height}, ${px} px text, visit to the covered picture`);
+      const focused = await page.send('Runtime.evaluate', { expression: 'document.activeElement' });
+      const { nodes } = await page.send('Accessibility.getPartialAXTree', { objectId: focused.result.objectId, fetchRelatives: false });
+      assert.deepEqual([nodes[0].ignored, nodes[0].role?.value, nodes[0].name?.value], [false, 'article', PICTURE_SHEET], 'what has the focus has a name in the accessibility tree');
+      await birdName(`visited, ${width} x ${height}`);
+      await noCaption(`visited, ${width} x ${height}`);
+      if (width === 320) await page.shot('12b-covered-picture-visited-320-text-32');
+      await key('Tab', 'Tab', 9);
+      await key('Enter', 'Enter', 13, '\r');
+      assert.equal(await page.eval("document.querySelectorAll('.story-sheet-return').length"), 0);
+    }
+    await textSize(0); await size(1040);
     assert.equal((await axOf('.story-mark.is-filled')).ignored, true, 'the pointer\'s chip is not in the accessibility tree');
     await page.eval("document.querySelector('.story-sheets').scrollIntoView({ block: 'start' })");
     await page.shot('12-covered-picture-third-miss-1040');
@@ -749,6 +996,59 @@ try {
     await size(1040);
   });
 
+  await step('the voice picker cuts off none of its words: off or on, at 320 px with 32 px text, with no sideways scroll', async () => {
+    const from = fixture.requests.length;
+    const SIZES = [[320, 568, 16], [320, 568, 32], [390, 844, 32], [766, 900, 16], [1040, 800, 16], [1040, 800, 32]];
+    const ax = async (label) => {
+      const [picker, face] = [await axOf('#story-voice-select'), await axOf('.story-voice-face')];
+      assert.deepEqual([picker.ignored, picker.name, face.ignored], [false, 'Choose story voice', true], `${label}: the accessibility tree holds the real picker by its name, and not the face`);
+    };
+    const through = async (state, text, off) => {
+      for (const [width, height, px] of SIZES) {
+        await size(width, height); await textSize(px);
+        const seen = await pickerSeen();
+        const label = `voice picker ${state}, ${width} px, ${px} px text`;
+        checkPicker(seen, label, text, { off });
+        PICKER.push({ state, screen: width, text: px, 'face, px': `${seen.face.w.toFixed(1)} x ${seen.face.h.toFixed(1)}`, lines: seen.lines.length, 'words, px': seen.fontSize, 'page width': seen.pageWidth });
+      }
+      await ax(`voice picker ${state}`);
+    };
+    // No voice to offer in this world: the picker is off, and says so in full.
+    assert.equal((await pickerSeen()).disabled, true);
+    await through('off', VOICE_OFF, true);
+    const offNarrow = PICKER.find((row) => row.state === 'off' && row.screen === 320 && row.text === 32);
+    assert.ok(offNarrow.lines >= 2, `at 320 px with 32 px text the words take ${offNarrow.lines} lines: they wrap, where a closed picker cut them off`);
+    await size(320, 568); await textSize(32);
+    await page.eval("document.querySelector('.story-topbar').scrollIntoView({ block: 'start' })");
+    await page.shot('15d-voice-picker-off-320-text-32');
+    // Voices offered, the chosen one with a long name (an invented one: this world has no sound).
+    await page.eval(`(() => { window.player.getState().clipsPending = false; window.player.setVoices([{ voiceId: 'am_test', displayName: ${JSON.stringify(LONG_VOICE)} }, { voiceId: 'bf_test', displayName: 'TEST Short' }]); })()`);
+    await settled();
+    assert.deepEqual(await page.eval("[document.querySelector('#story-voice-select').disabled, document.querySelector('#story-voice-select').options.length]"), [false, 2]);
+    await through('on', LONG_VOICE, false);
+    const onNarrow = PICKER.find((row) => row.state === 'on' && row.screen === 320 && row.text === 32);
+    assert.ok(onNarrow.lines >= 3, `the long name takes ${onNarrow.lines} lines at 320 px with 32 px text`);
+    await size(320, 568); await textSize(32);
+    // By keyboard: the focus is on the real picker, and the ring is drawn round the face.
+    const ring = await page.eval(`(() => { const s = document.querySelector('#story-voice-select'); s.focus(); const f = getComputedStyle(document.querySelector('.story-voice-face')); return [document.activeElement === s, s.matches(':focus-visible'), f.outlineStyle, f.outlineWidth]; })()`);
+    assert.deepEqual(ring, [true, true, 'solid', '3px'], 'a focus ring is drawn round the face while the picker has the focus');
+    await page.eval("document.querySelector('.story-topbar').scrollIntoView({ block: 'start' })");
+    await page.shot('15e-voice-picker-long-name-focused-320-text-32');
+    await page.eval('document.activeElement.blur()');
+    assert.equal(await page.eval("getComputedStyle(document.querySelector('.story-voice-face')).outlineStyle"), 'none', 'and not when it does not');
+    // Choosing another voice: the face follows the picker at once.
+    const calls = await page.eval('window.calls');
+    await page.eval(`(() => { const s = document.querySelector('#story-voice-select'); s.value = 'bf_test'; s.dispatchEvent(new Event('change', { bubbles: true })); window.faceAtOnce = document.querySelector('.story-voice-face').textContent; })()`);
+    assert.equal(await page.eval('window.faceAtOnce'), 'TEST Short');
+    for (let i = 0; i < 200 && (await page.eval('window.calls')) === calls; i += 1) await sleep(25);
+    await sleep(80); await settled();
+    assert.deepEqual(since(from, (p) => p.startsWith('/bridge')).map((r) => r.path), ['/bridge scene'], 'the change is the picker\'s own: one request for the scene in the new voice');
+    const after = await pickerSeen();
+    assert.equal(after.text, after.chosen, 'drawn again after the reply, the face and the picker agree');
+    assert.ok(after.pageWidth <= after.view);
+    await textSize(0); await size(1040);
+  });
+
   await step('the parent preview draws the same sheets, icons and empty places, and names the pack', async () => {
     const from = fixture.requests.length;
     await page.eval('window.openPreview()'); await sleep(100); await settled();
@@ -758,7 +1058,7 @@ try {
       const of = (el) => ({ blocks: el.querySelectorAll('.story-sheets').length, sheets: [...el.querySelectorAll('.story-sheet')].map((a) => a.dataset.sheet), icons: [...el.querySelectorAll('.story-sheet-icon')].map((i) => i.alt), places: el.querySelectorAll('.story-mark.is-empty').length, filled: el.querySelectorAll('.story-mark.is-filled').length,
         drawn: [...el.querySelectorAll('.story-sheet-picture > img')].every((img) => img.naturalWidth > 0), cover: el.querySelectorAll('.story-sheet-cover').length, caption: el.querySelector('.story-sheet-caption')?.textContent ?? null, notes: [...el.querySelectorAll('.parent-story-sheets > .muted')].map((p) => p.textContent), text: el.innerText });
       return { pins: document.querySelector('#parent-stories-pins').textContent, duplicateIds: ids.filter((id, i) => ids.indexOf(id) !== i), hiddenMarks: [...document.querySelectorAll('.story-mark')].every((m) => m.closest('[aria-hidden="true"]')),
-        one: of(scene('gears', 'scene-1')), two: of(scene('gears', 'scene-2')), three: of(scene('gears', 'scene-3')), four: of(scene('gears', 'scene-4')), crate: of(scene('crate', 'scene-1')), pageWidth: document.documentElement.scrollWidth, view: innerWidth };
+        one: of(scene('gears', 'scene-1')), two: of(scene('gears', 'scene-2')), three: of(scene('gears', 'scene-3')), four: of(scene('gears', 'scene-4')), crate: of(scene('crate', 'scene-1')), names: [...document.querySelectorAll('.story-sheet')].map((a) => a.getAttribute('aria-label')).filter(Boolean), pageWidth: document.documentElement.scrollWidth, view: innerWidth };
     })()`);
     assert.match(seen.pins, new RegExp(`Scene pictures: ${PACK.packId} v${PACK.version}`));
     assert.equal(seen.pins.includes(MANIFEST_SHA256), false, 'the pin\'s hash is not shown');
@@ -772,6 +1072,7 @@ try {
     assert.deepEqual([seen.four.blocks, seen.four.caption, seen.four.cover], [1, CAPTION, 0]);
     assert.deepEqual([seen.crate.blocks, seen.crate.sheets, seen.crate.notes, seen.crate.places, seen.crate.filled], [2, ['graph', 'card'], ['Sheets the child sees:', 'Sheets while help shows: The empty places for pieces show from the third miss.'], SPOTS_CARD.length, 0]);
     assert.equal(seen.hiddenMarks, true);
+    assert.deepEqual(seen.names, [PICTURE_SHEET, PICTURE_SHEET], 'the preview names the two sheets that have no heading (the covered picture and its reveal) as the child\'s page does');
     await page.click('#pv0-sheet-map-b');
     assert.deepEqual(await page.eval("[document.querySelector('#pv0-sheet-map-words').hidden, document.querySelector('#pv0-sheet-map-b').getAttribute('aria-expanded'), document.querySelector('#pv0-sheet-map-b').getAttribute('aria-labelledby')]"), [false, 'true', 'pv0-sheet-map-b pv0-sheet-map-h'], 'the words button works in the preview too, under ids of its own');
     assert.equal(since(from, (p) => p.startsWith('/bridge')).length, 1, 'the preview is one request; showing words sends nothing');
@@ -782,9 +1083,10 @@ try {
     await size(1040);
   });
 
-  await step('no refusal by the page\'s policy comes from the sheets', async () => {
+  await step('the page\'s policy refused nothing: not on the sheets, and no longer on the kit stage', async () => {
     const refused = [...REFUSED, ...(await page.eval('window.refused'))];
-    assert.deepEqual([...new Set(refused.map((r) => `${r.what} ${r.file}`))], refused.length > 0 ? ['style-src-attr /js/story-ambient.js'] : [], 'the only refusals are the kit stage\'s moving layer, as on dev');
+    assert.deepEqual(refused, [], 'no refusal at all, through every scene, stage and preview of this check');
+    assert.ok(since(0, (p) => p.startsWith('/themes/')).length >= 2, 'and the kit stage was drawn more than once on the way');
     assert.deepEqual(fixture.requests.filter((r) => r.method !== 'GET' && !r.path.startsWith('/bridge ')), []);
     const sent = fixture.requests.filter((r) => r.path === '/bridge answer');
     assert.ok(sent.length >= 10);
@@ -797,13 +1099,13 @@ try {
 } finally {
   if (LAYOUT.length > 0) { console.log('\nWidths table (scene 2, three sheets):'); console.table(LAYOUT); }
   if (MOVES.length > 0) { console.log('\nMoves, by screen:'); console.table(MOVES); }
-  // On dev the kit stage's moving layer sets a style attribute (site/js/story-ambient.js, decorateSvg),
-  // which the site's policy refuses. That is not part of this slice: it is counted and reported, and
-  // any other problem on the page fails the check.
-  const known = (page?.problems ?? []).filter((text) => /Applying inline style violates/.test(text));
-  const other = (page?.problems ?? []).filter((text) => !known.includes(text));
-  if (known.length > 0) console.log(`\nKnown on dev, not from the sheets: ${known.length} inline-style refusals by the page's policy, all from the kit stage's moving layer.`);
-  if (other.length > 0) { failed = true; console.error(`Page problems:\n  ${other.join('\n  ')}`); }
+  if (VISITS.length > 0) { console.log('\nThe way back, by visit:'); console.table(VISITS); }
+  if (PICKER.length > 0) { console.log('\nThe voice picker, by size:'); console.table(PICKER); }
+  // Any problem the page reports fails the check. The kit stage's moving layer used to set a style
+  // attribute, which the policy refused (56 times in this check on d3c34162); it is placed by class now.
+  const problems = page?.problems ?? [];
+  console.log(`\nProblems reported by the page, refusals by its policy among them: ${problems.length}.`);
+  if (problems.length > 0) { failed = true; console.error(`Page problems:\n  ${problems.join('\n  ')}`); }
   await browser?.close().catch(() => {});
   await fixture?.close().catch(() => {});
 }

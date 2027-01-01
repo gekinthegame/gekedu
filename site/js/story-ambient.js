@@ -105,9 +105,10 @@ function svgEl(doc, tag, attrs = {}) {
   return el;
 }
 
-function decorateSvg(doc, { width, height, viewBox, className, style }, draw) {
+// Where each item stands is a class in site/css/story-player.css, never a style attribute: the
+// site's Content-Security-Policy refuses those.
+function decorateSvg(doc, { width, height, viewBox, className }, draw) {
   const svg = svgEl(doc, 'svg', { width, height, viewBox, class: className, 'aria-hidden': 'true', focusable: 'false' });
-  if (style && svg.setAttribute) svg.setAttribute('style', style);
   draw(svg);
   return svg;
 }
@@ -131,7 +132,7 @@ export function buildAmbientLayer({ art = null, theme = null, motionOn = true, d
   // Swaying foliage (left & right top edges)
   layer.append(decorateSvg(doc, {
     width: 56, height: 56, viewBox: '0 0 64 64',
-    className: 'ambient-item ambient-sway', style: 'top:-4px;left:10px;',
+    className: 'ambient-item ambient-sway ambient-at-leaf-top',
   }, (svg) => {
     svg.append(svgEl(doc, 'path', { d: 'M32 2 C22 18 14 34 26 54 C38 40 46 22 32 2 Z', fill: '#4ade80', opacity: '0.78' }));
     svg.append(svgEl(doc, 'path', { d: 'M32 6 L28 50', stroke: '#15803d', 'stroke-width': '2', fill: 'none' }));
@@ -139,7 +140,7 @@ export function buildAmbientLayer({ art = null, theme = null, motionOn = true, d
 
   layer.append(decorateSvg(doc, {
     width: 48, height: 48, viewBox: '0 0 64 64',
-    className: 'ambient-item ambient-sway-bottom', style: 'bottom:6px;right:14px;',
+    className: 'ambient-item ambient-sway-bottom ambient-at-leaf-bottom',
   }, (svg) => {
     svg.append(svgEl(doc, 'path', { d: 'M12 58 C18 38 30 22 50 12 C46 32 34 48 12 58 Z', fill: '#86efac', opacity: '0.72' }));
     svg.append(svgEl(doc, 'path', { d: 'M14 56 L46 16', stroke: '#166534', 'stroke-width': '2', fill: 'none' }));
@@ -148,21 +149,21 @@ export function buildAmbientLayer({ art = null, theme = null, motionOn = true, d
   // Light motes and sparkles
   layer.append(decorateSvg(doc, {
     width: 28, height: 28, viewBox: '0 0 32 32',
-    className: 'ambient-item ambient-twinkle', style: 'top:18%;right:18%;',
+    className: 'ambient-item ambient-twinkle ambient-at-sparkle',
   }, (svg) => {
     svg.append(svgEl(doc, 'path', { d: 'M16 2 L19 13 L30 16 L19 19 L16 30 L13 19 L2 16 L13 13 Z', fill: '#fde047', opacity: '0.9' }));
   }));
 
   layer.append(decorateSvg(doc, {
     width: 22, height: 22, viewBox: '0 0 32 32',
-    className: 'ambient-item ambient-float', style: 'top:34%;left:22%;',
+    className: 'ambient-item ambient-float ambient-at-mote',
   }, (svg) => {
     svg.append(svgEl(doc, 'circle', { cx: 16, cy: 16, r: 9, fill: '#fef9c3', opacity: '0.75' }));
   }));
 
   layer.append(decorateSvg(doc, {
     width: 24, height: 24, viewBox: '0 0 32 32',
-    className: 'ambient-item ambient-drift', style: 'top:24%;left:48%;',
+    className: 'ambient-item ambient-drift ambient-at-mote-far',
   }, (svg) => {
     svg.append(svgEl(doc, 'circle', { cx: 16, cy: 16, r: 7, fill: '#bae6fd', opacity: '0.7' }));
   }));
@@ -170,7 +171,7 @@ export function buildAmbientLayer({ art = null, theme = null, motionOn = true, d
   // Innocent surprise critters: hidden automatically when motion is reduced or off.
   layer.append(decorateSvg(doc, {
     width: 30, height: 30, viewBox: '0 0 36 36',
-    className: 'ambient-item ambient-peek ambient-critter', style: 'top:-2px;right:30%;',
+    className: 'ambient-item ambient-peek ambient-critter ambient-at-spider',
   }, (svg) => {
     svg.append(svgEl(doc, 'line', { x1: 18, y1: 0, x2: 18, y2: 16, stroke: '#475569', 'stroke-width': '1.5' }));
     svg.append(svgEl(doc, 'circle', { cx: 18, cy: 20, r: 6, fill: '#334155' }));
@@ -180,7 +181,7 @@ export function buildAmbientLayer({ art = null, theme = null, motionOn = true, d
 
   layer.append(decorateSvg(doc, {
     width: 32, height: 28, viewBox: '0 0 40 32',
-    className: 'ambient-item ambient-drift ambient-critter', style: 'bottom:22%;left:34%;',
+    className: 'ambient-item ambient-drift ambient-critter ambient-at-butterfly',
   }, (svg) => {
     svg.append(svgEl(doc, 'ellipse', { cx: 13, cy: 15, rx: 9, ry: 7, fill: '#fda4af', opacity: '0.88' }));
     svg.append(svgEl(doc, 'ellipse', { cx: 27, cy: 15, rx: 9, ry: 7, fill: '#fcd34d', opacity: '0.88' }));
@@ -189,7 +190,7 @@ export function buildAmbientLayer({ art = null, theme = null, motionOn = true, d
 
   layer.append(decorateSvg(doc, {
     width: 24, height: 24, viewBox: '0 0 32 32',
-    className: 'ambient-item ambient-float ambient-critter', style: 'bottom:14%;right:28%;',
+    className: 'ambient-item ambient-float ambient-critter ambient-at-ladybird',
   }, (svg) => {
     svg.append(svgEl(doc, 'circle', { cx: 16, cy: 17, r: 8, fill: '#ef4444' }));
     svg.append(svgEl(doc, 'circle', { cx: 16, cy: 9, r: 4, fill: '#1e293b' }));
