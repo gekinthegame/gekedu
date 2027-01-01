@@ -223,7 +223,10 @@ function buildStageVisual(payload, motionOn, doc) {
   const stageDesc = composeStageDescription(scene);
   const stage = doc.createElement('div');
   stage.setAttribute('class', 'story-stage');
-  stage.setAttribute('aria-label', stageDesc || 'Story scene picture');
+  // The description is printed below as a paragraph inside the stage. Setting it as the
+  // stage's label too would give the same words twice, so only a stage with no description
+  // keeps a label.
+  if (!stageDesc) stage.setAttribute('aria-label', 'Story scene picture');
 
   const backdropUrl = themeAssetUrl(theme, art?.backdrop ?? 'backdrop');
   if (backdropUrl) {

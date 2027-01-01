@@ -718,6 +718,112 @@ test('Beeper omission (no calmLine on miss 3), pending captions fallback, and EL
   silentPlayer.destroy();
 });
 
+// Spec slice S9: the stage description reaches a reader once. It is printed as a paragraph inside
+// the stage, so it must not also be the stage's accessible name or any other attribute there.
+const NAMING_ATTRS = ['aria-label', 'aria-labelledby', 'aria-describedby', 'aria-description', 'title', 'alt'];
+
+function countIn(haystack, needle) {
+  return needle ? String(haystack).split(needle).length - 1 : 0;
+}
+
+function stageReadings(root, text) {
+  const nodes = [root, ...root._all()];
+  const inAttrs = [];
+  for (const el of nodes) {
+    for (const name of NAMING_ATTRS) {
+      const value = el.getAttribute(name);
+      if (value !== null && countIn(value, text) > 0) inAttrs.push(`${el.tagName.toLowerCase()}[${name}]`);
+    }
+  }
+  return { printed: countIn(root.textContent, text), inAttrs };
+}
+
+test('S9 stage named once: the printed description is not repeated as a label, through help and a redraw, and a bare stage keeps its short label', () => {
+  const mountPlayer = (payload) => {
+    const env = createFakeEnv();
+    const box = { node: null, mounts: 0 };
+    const player = playerMod.createStoryPlayer(payload, {
+      doc: env.doc,
+      win: env.win,
+      storage: env.storage,
+      voices: [],
+      mount: (node) => { box.node = node; box.mounts += 1; },
+      checkpoint: () => () => {},
+    });
+    return { player, box };
+  };
+  const assertNamedOnce = (root, expected, where) => {
+    const stages = root.querySelectorAll('.story-stage');
+    assert.equal(stages.length, 1, `${where}: one stage`);
+    const stage = stages[0];
+    for (const name of ['aria-label', 'aria-labelledby', 'aria-describedby', 'aria-description', 'title', 'role']) {
+      assert.equal(stage.hasAttribute(name), false, `${where}: stage carries no ${name}`);
+    }
+    const paras = stage.querySelectorAll('.story-stage-desc');
+    assert.equal(paras.length, 1, `${where}: one description paragraph`);
+    assert.equal(paras[0].tagName, 'P', `${where}: the description is a paragraph`);
+    assert.equal(paras[0].textContent, expected, `${where}: the paragraph holds the description`);
+    assert.equal(paras[0].hasAttribute('aria-hidden'), false, `${where}: the paragraph is not hidden from a reader`);
+    assert.equal(paras[0].hidden, false, `${where}: the paragraph is shown`);
+    const inStage = stageReadings(stage, expected);
+    assert.deepEqual(inStage, { printed: 1, inAttrs: [] }, `${where}: read once inside the stage`);
+    assert.deepEqual(stageReadings(root, expected).inAttrs, [], `${where}: no attribute anywhere on the screen repeats it`);
+    return stage;
+  };
+
+  // 1. Plain scene, then a redraw of the same scene.
+  const plain = mountPlayer(sampleChoiceScene());
+  assertNamedOnce(plain.box.node, 'Desk with computer parts.', 'plain scene');
+  assert.equal(stageReadings(plain.box.node, 'Desk with computer parts.').printed, 1, 'plain scene: printed once on the whole screen');
+  const mountsBefore = plain.box.mounts;
+  plain.player.setVoices([]);
+  assert.ok(plain.box.mounts > mountsBefore, 'setVoices redraws the screen');
+  assertNamedOnce(plain.box.node, 'Desk with computer parts.', 'plain scene after a redraw');
+  plain.player.destroy();
+
+  // 2. Help art adds a sentence: the stage prints the composed description, still once.
+  const helpScene = (extra = {}) => sampleChoiceScene({
+    press: 'press-1',
+    misses: 1,
+    help: {
+      level: 1,
+      hint: { speaker: 'beeper', text: 'Look at the keys.', clipUrl: null },
+      say: null,
+      art: { backdrop: 'backdrop', description: 'A hand rests on the keys.' },
+      picture: 'Keys have letters.',
+      ...extra,
+    },
+  });
+  const helped = mountPlayer(helpScene());
+  const helpedStage = assertNamedOnce(helped.box.node, 'Desk with computer parts. A hand rests on the keys.', 'first miss');
+  assert.deepEqual(stageReadings(helpedStage, 'Desk with computer parts.'), { printed: 1, inAttrs: [] }, 'first miss: the base sentence is read once');
+  assert.deepEqual(stageReadings(helpedStage, 'A hand rests on the keys.'), { printed: 1, inAttrs: [] }, 'first miss: the help sentence is read once');
+  helped.player.destroy();
+
+  // 3. Help art that replaces the picture: only the new description, once.
+  const traded = mountPlayer(helpScene({ level: 2, stageMode: 'replace-after-trade' }));
+  const tradedStage = assertNamedOnce(traded.box.node, 'A hand rests on the keys.', 'replaced picture');
+  assert.deepEqual(stageReadings(tradedStage, 'Desk with computer parts.'), { printed: 0, inAttrs: [] }, 'replaced picture: the old description is gone');
+  traded.player.destroy();
+
+  // 4. No description (missing, empty, or only spaces): no paragraph, and the short label once.
+  for (const [where, art] of [
+    ['missing description', { backdrop: 'backdrop' }],
+    ['empty description', { backdrop: 'backdrop', description: '' }],
+    ['blank description', { backdrop: 'backdrop', description: '   ' }],
+  ]) {
+    const payload = sampleChoiceScene();
+    payload.scene.art = art;
+    const bare = mountPlayer(payload);
+    const stages = bare.box.node.querySelectorAll('.story-stage');
+    assert.equal(stages.length, 1, `${where}: one stage`);
+    assert.equal(stages[0].querySelectorAll('.story-stage-desc').length, 0, `${where}: no description paragraph`);
+    assert.equal(stages[0].getAttribute('aria-label'), 'Story scene picture', `${where}: the stage keeps its short label`);
+    assert.deepEqual(stageReadings(stages[0], 'Story scene picture'), { printed: 0, inAttrs: ['div[aria-label]'] }, `${where}: the short label is given once and not printed`);
+    bare.player.destroy();
+  }
+});
+
 test('parent preview and child story progress cards render pins, auto voices, pictures, and Q2/S10 notices', async () => {
   const env = createFakeEnv();
   const audioEnv = createFakeAudioEnv();
