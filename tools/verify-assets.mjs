@@ -16,6 +16,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { verifyAllScenePicturePacks } from './lib/verify-scene-pictures.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const ASSETS_DIR = path.join(ROOT, 'assets');
@@ -353,6 +354,17 @@ if (fs.existsSync(sharedRoot)) {
     const verPath = path.join(sharedRoot, ver);
     if (fs.statSync(verPath).isDirectory()) {
       verifySharedManifest(verPath);
+    }
+  }
+}
+
+const scenePacksRoot = path.join(ASSETS_DIR, 'scene-pictures');
+if (fs.existsSync(scenePacksRoot)) {
+  const { errors: packErrors, packs } = verifyAllScenePicturePacks(scenePacksRoot, { repoRoot: ROOT });
+  for (const e of packErrors) fail(e);
+  for (const p of packs) {
+    if (!packErrors.some((e) => e.includes(`${p.packId}/v${p.version}`))) {
+      console.log(`  OK pack ${p.packId}@v${p.version} — ${(p.totalBytes / 1024).toFixed(1)} KB (${p.fileCount} visual assets)`);
     }
   }
 }
