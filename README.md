@@ -13,7 +13,12 @@ deployed or published.
 
 ## Run it
 
-Needs Node 22.13 or newer. There is nothing to install.
+Needs Node 22.13 or newer. There is nothing to install to run the app.
+
+For developer and CI asset verification (`node tools/verify-assets.mjs` and the scene-picture
+verifier tests in `npm test`), **Python 3 with WebP-capable Pillow** (`PIL`) is also required to
+fully decode WebP pictures; verification fails closed if either is missing. This is developer/CI
+tooling only — there is no Python or Pillow runtime requirement for learners or the hosted site.
 
 ```sh
 npm start
@@ -88,7 +93,8 @@ that folder.
 
 | Command | What it does |
 | --- | --- |
-| `npm test` | Unit tests and HTTP tests against a freshly started server |
+| `npm test` | Unit tests and HTTP tests against a freshly started server (scene-picture WebP checks require Python 3 with WebP-capable Pillow; developer/CI tooling only) |
+| `node tools/verify-assets.mjs` | Verifies theme kits, shared icons, scene-picture packs, and the asset catalogue (requires Python 3 with WebP-capable Pillow for full WebP decoding; developer/CI tooling only) |
 | `npm run test:browser` | Drives real Chrome: operator setup, sign-up and sign-in with a virtual passkey, one whole lesson, two checks of the open mastery check, two children sharing one computer, replies that arrive after a different child has signed in, and the lesson library (release, per-child approval, stop, bring back, withdraw) (needs Google Chrome) |
 | `npm run test:clean` | Copies tracked files to an empty folder, then starts and tests there |
 | `npm run check:standards` | Validates the standards inventory; add `-- --live` to compare with CPALMS |

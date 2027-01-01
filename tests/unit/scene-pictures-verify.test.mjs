@@ -616,7 +616,7 @@ test('S1-4 v4 (#5285): VP4 rejects invalid XML 1.0 Char refs and fails closed wh
   const emptyBin = fs.mkdtempSync(path.join(os.tmpdir(), 'gek-nopy-'));
   const noPilBin = fs.mkdtempSync(path.join(os.tmpdir(), 'gek-nopil-'));
   try {
-    const realPython = execFileSync('which', ['python3'], { encoding: 'utf8' }).trim();
+    const realPython = execFileSync('python3', ['-c', 'import sys; print(sys.executable)'], { encoding: 'utf8' }).trim();
     const shim = path.join(noPilBin, 'python3');
     fs.writeFileSync(shim, `#!/bin/sh\nexec ${JSON.stringify(realPython)} -S "$@"\n`, { mode: 0o755 });
 
