@@ -26,6 +26,8 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 export const STORY_TYPES = ['number-entry', 'choose-one'];
 /** From this many misses the child may move the pieces, take a break and ask a grown-up. */
 const CALM_FROM = 3;
+/** From this many misses the sheets on screen show their helper icons. */
+const ICONS_FROM = 2;
 
 const files = new Map(); // identity + path -> parsed JSON; the files of an identity never change
 async function fileOf(c, row, path) {
@@ -51,12 +53,108 @@ async function storyOf(c, row) {
   return { lesson, story };
 }
 
+const plain = (value) => Boolean(value) && typeof value === 'object' && !Array.isArray(value);
+
+// The sheets a scene lays out under its picture, the helper icons of its help, and whether its stage is
+// plain (FORMAT2-SPEC-ELA-VISUALS-WIRING v3, sections 4.1 and 4.2). Every sheet, picture and icon is
+// built again from nothing: a field is copied only when it is the kind of value, and within the
+// length, that the spec's table gives it. So nothing a lesson might hold beside them is sent: no
+// answer, no manifest, no withheld words. Whether the values fit the lesson's picture pack, and
+// each other, is the lesson checker's work (rules V1 to V10).
+const SHORT_ID = /^[a-z0-9][a-z0-9-]{0,31}$/;
+const PICTURE_KEY = /^[a-z0-9][a-z0-9-]{0,40}$/;
+const PICTURE_PACK_ID = /^(?:k|[1-5])-[a-z0-9][a-z0-9-]{0,40}$/;
+const PICTURE_TYPES = ['svg', 'webp'];
+const PICTURE_FIELDS = ['key', 'type', 'width', 'height'];
+const MOST_SHEETS = 3;
+const MOST_LINES = 6;
+const MOST_ICONS = 3;
+const MOST_MARKS = 8;
+const MOST_PICTURE_SIDE = 4096;
+const MOST_PACK_VERSION = 999999;
+const MOST_ANCHOR_SLOTS = 4;
+const words = (value, least, most) => typeof value === 'string' && value.length >= least && value.length <= most;
+const whole = (value, least, most) => Number.isInteger(value) && value >= least && value <= most;
+/** The id of a sheet or of a spot: the page reads both by this pattern (site/js/story-props.js, ID_RE). */
+const shortId = (value) => typeof value === 'string' && SHORT_ID.test(value);
+const pictureKey = (value) => typeof value === 'string' && PICTURE_KEY.test(value);
+const equivalentOf = (value) => words(value, 5, 600);
+/** Every name of `value` is one of `names`. A name that is not its own (inherited) is not looked at. */
+const onlyNames = (value, names) => Object.keys(value).every((name) => names.includes(name));
+/** A picture: its four fields, each well formed, and no fifth. Anything else is no picture. */
+function pictureOf(value) {
+  if (!plain(value) || Object.keys(value).length !== PICTURE_FIELDS.length || !PICTURE_FIELDS.every((name) => Object.hasOwn(value, name))) return null;
+  const { key, type, width, height } = value;
+  if (!pictureKey(key) || !PICTURE_TYPES.includes(type) || !whole(width, 1, MOST_PICTURE_SIDE) || !whole(height, 1, MOST_PICTURE_SIDE)) return null;
+  return { key, type, width, height };
+}
+/**
+ * One sheet. A picture is sent only with its words (`equivalent`), and the words only with a picture.
+ * A text card's lines are sent all together or not at all: a list with one line that is not a line
+ * would show a child part of a printed source, and would move the place a mark counts to.
+ * A sheet that says it is covered, in any form, is never sent with a caption.
+ */
+function sheetOf(value) {
+  if (!plain(value) || !shortId(value.id)) return null;
+  const out = { id: value.id };
+  if (words(value.heading, 1, 24)) out.heading = value.heading;
+  const picture = pictureOf(value.picture);
+  if (picture && equivalentOf(value.equivalent)) Object.assign(out, { picture, equivalent: value.equivalent });
+  if (Array.isArray(value.lines) && value.lines.length > 0) {
+    const lines = value.lines.slice(0, MOST_LINES);
+    if (lines.every((line) => words(line, 1, 120))) out.lines = lines;
+  }
+  if (out.picture) {
+    if (value.covered === true) out.covered = true;
+    else if (!Object.hasOwn(value, 'covered') && words(value.caption, 1, 120)) out.caption = value.caption;
+  }
+  return out.picture || out.lines ? out : null;
+}
+/** One helper icon: the sheet it sits on, its picture and its words. Without all three it is not sent. */
+function iconOf(value) {
+  if (!plain(value) || !shortId(value.sheet) || !equivalentOf(value.equivalent)) return null;
+  const picture = pictureOf(value.picture);
+  return picture ? { sheet: value.sheet, picture, equivalent: value.equivalent } : null;
+}
+/** The well-formed entries of a list, by `one`, each with a name (`nameOf`) no earlier one has, and no more than `most`. */
+function listed(value, one, nameOf, most) {
+  if (!Array.isArray(value)) return [];
+  const out = [];
+  const seen = new Set();
+  for (const entry of value) {
+    const made = one(entry);
+    if (!made || seen.has(nameOf(made))) continue;
+    seen.add(nameOf(made));
+    out.push(made);
+  }
+  return out.slice(0, most);
+}
+/**
+ * What is sent of the new fields of one `art`: `stage`, `sheets` and, in help, `icons`. Each is there
+ * only when the lesson writes it well formed.
+ *   a scene's own art (`help` false): `stage` when it is "plain", and the sheets. Never icons.
+ *   help art (`help` true): the sheets, and the icons once `misses` is two or more. Never `stage`:
+ *   whether the stage is plain belongs to the scene, and help cannot change it.
+ */
+export function sheetsOf(art, { help = false, misses = 0 } = {}) {
+  const out = {};
+  if (!plain(art)) return out;
+  if (!help && art.stage === 'plain') out.stage = 'plain';
+  const sheets = listed(art.sheets, sheetOf, (sheet) => sheet.id, MOST_SHEETS);
+  if (sheets.length > 0) out.sheets = sheets;
+  if (help && misses >= ICONS_FROM) {
+    const icons = listed(art.icons, iconOf, (icon) => icon.sheet, MOST_ICONS);
+    if (icons.length > 0) out.icons = icons;
+  }
+  return out;
+}
+
 // What is sent of a lesson's own parts. Each names its fields; nothing is passed on whole.
-const artOf = (art) => {
+const artOf = (art, how) => {
   if (!art || typeof art !== 'object') return null;
   const out = {};
   for (const name of ['backdrop', 'layers', 'motion', 'description']) if (name in art) out[name] = art[name];
-  return out;
+  return Object.assign(out, sheetsOf(art, how));
 };
 
 // The pieces a lesson writes for a child to move after a miss (FORMAT2-PILOT-INTERACTIVE-PROPS-SPEC,
@@ -74,7 +172,6 @@ const PLACEMENT_FIELDS = [['itemId', isText], ['spotId', isText]];
 const VIEW_FIELDS = [['announceMode', isText], ['neverAnnounceTotals', isFlag]];
 const MOST_ITEMS = 24;
 const MOST_SPOTS = 8;
-const plain = (value) => Boolean(value) && typeof value === 'object' && !Array.isArray(value);
 const named = (from, fields) => {
   const out = {};
   for (const [name, fits] of fields) if (Object.hasOwn(from, name) && fits(from[name])) out[name] = from[name];
@@ -100,6 +197,45 @@ export function projectMovableProps(miss) {
   if (plain(from.accessibleView)) out.accessibleView = named(from.accessibleView, VIEW_FIELDS);
   return out;
 }
+// Where on the sheets a moved piece is shown (the same spec, sections 4.1 and 5.3). A mark ties one
+// spot to one target: a sheet's heading, a line of a text card, a picture's frame, its caption, or a
+// named point on it. Like a sheet, each mark is built again from nothing, and a mark that is not whole
+// is not sent: a spot, a sheet, and a target that holds the fields its kind allows and no other.
+const TARGET_FIELDS = { heading: [], line: ['index'], picture: [], caption: [], anchor: ['name', 'x', 'y', 'slots', 'stepX'] };
+const fraction = (value) => Number.isFinite(value) && value >= 0 && value <= 1;
+function targetOf(value) {
+  if (!plain(value) || typeof value.on !== 'string' || !Object.hasOwn(TARGET_FIELDS, value.on) || !onlyNames(value, ['on', ...TARGET_FIELDS[value.on]])) return null;
+  const { on } = value;
+  if (on === 'line') return whole(value.index, 0, MOST_LINES - 1) ? { on, index: value.index } : null;
+  if (on !== 'anchor') return { on };
+  const { name, x, y, slots } = value;
+  if (!pictureKey(name) || !fraction(x) || !fraction(y) || !whole(slots, 1, MOST_ANCHOR_SLOTS)) return null;
+  // One piece needs no step. More than one must say how far apart they sit.
+  if (slots === 1) return Object.hasOwn(value, 'stepX') ? null : { on, name, x, y, slots };
+  return fraction(value.stepX) && value.stepX > 0 ? { on, name, x, y, slots, stepX: value.stepX } : null;
+}
+function markOf(value) {
+  if (!plain(value) || !shortId(value.spot) || !shortId(value.sheet)) return null;
+  const target = targetOf(value.target);
+  return target ? { spot: value.spot, sheet: value.sheet, target } : null;
+}
+/**
+ * The marks of one scene.miss, well formed, no more than eight. The child's help and the parent's
+ * preview both call this. A caller sends them only where it sends the pieces (see movableOf).
+ */
+export function marksOf(miss) {
+  if (!plain(miss) || !Array.isArray(miss.marks)) return [];
+  return miss.marks.map(markOf).filter(Boolean).slice(0, MOST_MARKS);
+}
+/**
+ * The pieces of one scene.miss, with their marks. Marks are there only with pieces and spots: a mark
+ * shows where a moved piece sits, and with nothing to move there is nothing to show.
+ */
+function movableOf(miss) {
+  const props = projectMovableProps(miss);
+  const marks = 'movableItems' in props ? marksOf(miss) : [];
+  return marks.length > 0 ? { ...props, marks } : props;
+}
 // The public part of a lesson's pins: what a page needs to find a picture's file. The hash of a pin
 // stays with the lesson: a version of a kit or of a pack never changes, so its id and version say which.
 const themeOf = (lesson) => {
@@ -109,6 +245,11 @@ const themeOf = (lesson) => {
 const packOf = (lesson) => {
   const pin = lesson.choicePictures;
   return pin && typeof pin.packId === 'string' && Number.isInteger(pin.version) ? { packId: pin.packId, version: pin.version } : null;
+};
+/** The pack the pictures on a lesson's sheets are looked up in. Its hash, and which pictures it protects, stay with the lesson. */
+const scenePicturesOf = (lesson) => {
+  const pin = lesson.scenePictures;
+  return plain(pin) && typeof pin.packId === 'string' && PICTURE_PACK_ID.test(pin.packId) && whole(pin.version, 1, MOST_PACK_VERSION) ? { packId: pin.packId, version: pin.version } : null;
 };
 const spokenOf = (who, pack, narration) => ({ speaker: narration.speaker, text: narration.text, clipUrl: clipAddress(who, pack, narration.clip) });
 function questionOf(lesson, id) {
@@ -139,7 +280,8 @@ function questionOf(lesson, id) {
  *   2  the hint once more, with the picture that stays and its labels
  *   3  the calm line, once; from here the child can move the pieces, and the pieces are sent
  *   4+ nothing new
- * `stageMode` says how the picture is shown and is sent at every level. No piece is sent before the third.
+ * `stageMode` says how the picture is shown and is sent at every level. No piece is sent before the third,
+ * and no mark of where a piece sits. The help art's icons are sent from the second miss (see sheetsOf).
  * `justMissed` is true only in the reply to the answer that made this miss: that is when a line is said.
  */
 function helpOf(who, pack, story, scene, misses, justMissed) {
@@ -147,12 +289,12 @@ function helpOf(who, pack, story, scene, misses, justMissed) {
   const level = Math.min(misses, CALM_FROM);
   const miss = scene.miss;
   const text = (value) => (typeof value === 'string' && value ? value : null);
-  const props = projectMovableProps(miss);
+  const props = movableOf(miss);
   const help = {
     level,
     hint: spokenOf(who, pack, scene.miss.narration),
     say: justMissed && misses <= 2 ? 'hint' : null,
-    art: artOf(miss.art),
+    art: artOf(miss.art, { help: true, misses }),
     // The cue for the picture: the one after a miss, then from the second miss the one that stays.
     picture: (level >= 2 && text(miss.pictureThatStays)) || text(miss.pictureAfterMiss),
     labels: level >= 2 && Array.isArray(miss.labels) ? miss.labels : null,
@@ -203,6 +345,8 @@ async function placeForChild(c, row, lesson, story, { justMissed = false } = {})
     clipsPending: pack === null,
     // The kit the scene's picture keys, and those of its help, are looked up in.
     theme: themeOf(lesson),
+    // The pack the pictures on the scene's sheets are looked up in.
+    scenePictures: scenePicturesOf(lesson),
     scene: sceneForChild(pack, lesson, story, scene, await triesOf(c, row, story.id, scene.id), place.round, justMissed),
   };
 }
@@ -404,8 +548,8 @@ function storyForParent(c, lesson, key, story, packs) {
     if ('explanation' in entry) out.action.explanation = entry.explanation;
     if (scene.miss) {
       const { pictureAfterMiss = null, pictureThatStays = null, labels = null, childCanMove = null } = scene.miss;
-      // The pieces, by the same list of names as the child's help at the third miss.
-      out.miss = { narration: said(scene.miss.narration), art: artOf(scene.miss.art), pictureAfterMiss, pictureThatStays, labels, childCanMove, ...projectMovableProps(scene.miss) };
+      // The help art with its icons, and the pieces with their marks, by the same lists of names as the child's help at the third miss.
+      out.miss = { narration: said(scene.miss.narration), art: artOf(scene.miss.art, { help: true, misses: CALM_FROM }), pictureAfterMiss, pictureThatStays, labels, childCanMove, ...movableOf(scene.miss) };
     }
     return out;
   });
@@ -424,7 +568,7 @@ async function previewStories(c) {
   const { lesson, stories } = await storiesOf(c, row);
   const key = stories.length > 0 ? await fileOf(c, row, 'key.json') : {};
   const packs = await releasedPacks(c.db, row.lesson_id, row.version, row.sha256);
-  return { lessonId: row.lesson_id, version: row.version, sha256: row.sha256, theme: themeOf(lesson), choicePictures: packOf(lesson), stories: stories.map((story) => storyForParent(c, lesson, key, story, packs)) };
+  return { lessonId: row.lesson_id, version: row.version, sha256: row.sha256, theme: themeOf(lesson), choicePictures: packOf(lesson), scenePictures: scenePicturesOf(lesson), stories: stories.map((story) => storyForParent(c, lesson, key, story, packs)) };
 }
 
 // A parent reads where one child is in each story of a lesson version, and the count of tries for
