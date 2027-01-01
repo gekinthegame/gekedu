@@ -437,6 +437,19 @@ export function buildSheetsBlock({ art = null, helpArt = null, marks = null, mod
   /** The pieces in one spot, in the tray's order, as that state (or a step of its history) has them. */
   const holdersOf = (state, spotId) => (state.order ?? []).filter((id) => state.tokens?.has(id) && state.spotOf.get(id) === spotId);
   const lastOf = (list) => (list.length > 0 ? list[list.length - 1].spot.id : null);
+  /**
+   * Of the spots that differ between two tellings of the tray, the one to show: the last that took
+   * a piece in, so a piece moved from one spot to another is found where it went; or, when none
+   * did (a piece went back to the tray), the last that changed.
+   */
+  const lastMoved = (before, now) => {
+    const changed = plan.filter((entry) => before(entry.spot.id) !== now.get(entry.spot.id));
+    const gained = changed.filter((entry) => {
+      const had = new Set(before(entry.spot.id).split(' '));
+      return now.get(entry.spot.id).split(' ').some((id) => id !== '' && !had.has(id));
+    });
+    return lastOf(gained) ?? lastOf(changed);
+  };
   let held = null;
   let lastChanged = null;
   /** Show the tray's state on the sheets. The tray's model is the only state; this only draws it. */
@@ -452,13 +465,14 @@ export function buildSheetsBlock({ art = null, helpArt = null, marks = null, mod
       });
     }
     if (held) {
-      lastChanged = lastOf(plan.filter((entry) => held.get(entry.spot.id) !== now.get(entry.spot.id))) ?? lastChanged;
+      const was = held;
+      lastChanged = lastMoved((spotId) => was.get(spotId), now) ?? lastChanged;
     } else {
       // The sheets were drawn again over a tray already in use (a further wrong answer in the same
       // scene). The tray's own Undo history says which spot the last move changed; with no history,
       // a spot that holds a piece is the one to show.
       const before = Array.isArray(state.history) ? state.history[state.history.length - 1] : null;
-      lastChanged = (before?.spotOf ? lastOf(plan.filter((entry) => holdersOf(before, entry.spot.id).join(' ') !== now.get(entry.spot.id))) : null)
+      lastChanged = (before?.spotOf ? lastMoved((spotId) => holdersOf(before, spotId).join(' '), now) : null)
         ?? lastOf(plan.filter((entry) => now.get(entry.spot.id) !== ''));
     }
     held = now;

@@ -659,6 +659,11 @@ test('sheets drawn again over a tray in use: the visit goes to the spot the last
   const back = stateWith(model, [['counter-1', 'moss-row'], ['note-b', 'gloss-line'], ['counter-3', 'map-whole']]);
   applyPropsOp(back, model, { op: 'move', itemId: 'note-b', to: null });
   assert.deepEqual(visitAfterRedraw(back), ['glossary', ['gloss-line/0'], 1]);
+  // A piece moved from one spot to another: the visit goes where it went (the map), not where it came from (the graph,
+  // whose place is later in the tray's order and is now empty).
+  const moved = stateWith(model, [['note-b', 'gloss-line'], ['counter-5', 'scale']]);
+  applyPropsOp(moved, model, { op: 'move', itemId: 'counter-5', to: 'map-whole' });
+  assert.deepEqual(visitAfterRedraw(moved), ['map', ['map-whole/0'], 1]);
   // After Undo, the move before it is the last one standing.
   const undone = stateWith(model, [['note-a', 'map-head'], ['counter-5', 'scale'], ['note-b', 'gloss-line']]);
   applyPropsOp(undone, model, { op: 'undo' });
@@ -678,11 +683,28 @@ test('sheets drawn again over a tray in use: the visit goes to the spot the last
   const { page, block, view } = draw({ marks: clone(MARKS), model });
   const live = stateWith(model, [['counter-5', 'scale']]);
   view.sync(live);
+  const visitLive = () => {
+    view.visitButton(page.doc.createElement('div')).querySelector('button').click();
+    const at = page.doc.activeElement.dataset.sheet;
+    block.querySelector('.story-sheet-return').click();
+    return at;
+  };
+  applyPropsOp(live, model, { op: 'move', itemId: 'note-b', to: 'gloss-line' });
+  view.sync(live);
+  view.sync(live);
+  assert.equal(visitLive(), 'glossary', 'a telling with nothing changed keeps the last spot that did (not the first sheet, the map)');
+  // On the live block too, a piece moved between spots is found where it went.
+  applyPropsOp(live, model, { op: 'move', itemId: 'counter-5', to: 'map-whole' });
+  view.sync(live);
+  assert.equal(visitLive(), 'map', 'counter-5 went from the graph to the map');
+  applyPropsOp(live, model, { op: 'move', itemId: 'counter-5', to: null });
+  view.sync(live);
+  assert.equal(visitLive(), 'map', 'taken back to the tray: the place it left');
+  // Two pieces put down between one telling and the next.
+  applyPropsOp(live, model, { op: 'move', itemId: 'counter-1', to: 'moss-row' });
   applyPropsOp(live, model, { op: 'move', itemId: 'note-a', to: 'map-head' });
   view.sync(live);
-  view.sync(live);
-  view.visitButton(page.doc.createElement('div')).querySelector('button').click();
-  assert.equal(page.doc.activeElement, block.querySelector('[data-sheet="map"]'), 'a redraw with nothing changed keeps the last spot that did');
+  assert.equal(visitLive(), 'graph', 'two moves in one telling: the last spot in the tray\'s order that took a piece in');
 });
 
 test('the way back stays in view, and on a short screen the place is moved clear of it', () => {

@@ -238,6 +238,10 @@ const visitSeen = (spot, placeAt = 0) => page.eval(`(() => {
   const range = document.createRange(); range.selectNodeContents(back);
   return { back: box(back), place: box(place), card: box(back.parentElement), view: [innerWidth, innerHeight], pageWidth: document.documentElement.scrollWidth,
     onTop: document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2) === back, position: getComputedStyle(back).position,
+    // Every place the way back lies over: what is on top where the two meet (it must be the way back).
+    under: [...document.querySelectorAll('.story-mark')].map((mark) => { const m = mark.getBoundingClientRect();
+      const [l, r, t, u] = [Math.max(m.left, b.left), Math.min(m.right, b.right), Math.max(m.top, b.top), Math.min(m.bottom, b.bottom)];
+      return r - l > 1 && u - t > 1 ? { spot: mark.dataset.markSpot, top: document.elementFromPoint((l + r) / 2, (t + u) / 2) === back } : null; }).filter(Boolean),
     words: [...range.getClientRects()].map((r) => ({ x: r.left, y: r.top, w: r.width, h: r.height })), sheet: back.closest('.story-sheet').dataset.sheet,
     focus: document.activeElement.dataset?.sheet ?? document.activeElement.tagName, focusName: document.activeElement.getAttribute('aria-labelledby') ?? document.activeElement.getAttribute('aria-label') };
 })()`);
@@ -247,6 +251,7 @@ function checkWayBack(seen, label) {
   assert.equal(seen.position, 'sticky', label);
   assert.ok(inside(seen.back, screen, 0.5), `${label}: the way back is wholly on screen (${JSON.stringify(seen.back)} in ${seen.view})`);
   assert.equal(seen.onTop, true, `${label}: nothing is over the way back`);
+  assert.deepEqual(seen.under.filter((one) => !one.top), [], `${label}: a place the way back lies over is drawn over it`);
   assert.ok(seen.back.w >= 44 && seen.back.h >= 44, `${label}: the way back is ${seen.back.w} x ${seen.back.h}`);
   for (const line of seen.words) assert.ok(inside(line, seen.back, 0.5), `${label}: the words of the way back are inside it`);
   assert.ok(inside(seen.place, screen, 0.5), `${label}: the place is on screen (${JSON.stringify(seen.place)})`);
@@ -279,6 +284,9 @@ function checkPicker(seen, label, text, { off }) {
   assert.deepEqual([seen.text, seen.chosen, seen.disabled, seen.faceHidden, seen.pickers, seen.labelFor], [text, text, off, 'true', 1, 'story-voice-select'], `${label}: the face shows the picker's own chosen words`);
   assert.ok(seen.lines.length >= 1, `${label}: the words are drawn`);
   for (const line of seen.lines) assert.ok(inside(line, seen.inner, 0.75), `${label}: a line of the words is cut off or under the arrow (${JSON.stringify(line)} in ${JSON.stringify(seen.inner)})`);
+  // The arrow stands 0.7rem in from the right and is half a rem square, turned: its room is 1.35rem, whatever the padding says.
+  const arrow = seen.face.x + seen.face.w - 1.35 * seen.rootSize;
+  for (const line of seen.lines) assert.ok(line.x + line.w <= arrow + 0.5, `${label}: the words run under the arrow (${(line.x + line.w).toFixed(1)} past ${arrow.toFixed(1)})`);
   assert.ok(seen.room[0] <= seen.room[1] && seen.room[2] <= seen.room[3], `${label}: the face holds all it has to show (${seen.room})`);
   assert.ok(near(seen.fontSize, seen.rootSize * 0.9375, 0.05), `${label}: the words are the size the reader asked for (${seen.fontSize} px at ${seen.rootSize} px text), not made small to fit`);
   assert.notEqual(seen.colour, seen.ground, `${label}: the words are not the colour of the face`);
@@ -686,8 +694,9 @@ try {
 
   await step('a further wrong answer in the same scene keeps the pieces, their markers and the open words, and the visit still finds the last piece', async () => {
     await page.click('#story-movable-reset');
-    // The last piece goes to the graph, the third sheet: after the redraw the visit must go there, not to the first sheet.
-    for (const [piece, spot] of [['note-a', 'map-caption'], ['counter-3', 'map-whole'], ['counter-1', 'moss-row'], ['counter-2', 'moss-row']]) await place(piece, spot);
+    // The last piece goes to the glossary, the second sheet. After the redraw the visit must go there: not to the map
+    // (the first sheet, where it went before), and not to the graph (the last spot in the tray's order that holds a piece).
+    for (const [piece, spot] of [['note-a', 'map-caption'], ['counter-3', 'map-whole'], ['counter-1', 'moss-row'], ['counter-2', 'moss-row'], ['note-b', 'gloss-line']]) await place(piece, spot);
     await page.click('#sheet-map-b');
     const before = await markersMatchTray('before the fourth wrong answer');
     const trayBefore = await trayState();
@@ -705,8 +714,8 @@ try {
       await size(width, height);
       await page.eval("document.querySelector('#sheets-visit').focus()");
       await key('Enter', 'Enter', 13, '\r');
-      const seen = await visitSeen('moss-row', 0);
-      assert.deepEqual([seen.sheet, seen.focus, seen.focusName], ['graph', 'graph', 'sheet-graph-h'], `${width} x ${height}: after the redraw the visit goes to the graph, where the last piece was put (before: the map, the first sheet)`);
+      const seen = await visitSeen('gloss-line', 0);
+      assert.deepEqual([seen.sheet, seen.focus, seen.focusName], ['glossary', 'glossary', 'sheet-glossary-h'], `${width} x ${height}: after the redraw the visit goes to the glossary, where the last piece was put`);
       checkWayBack(seen, `${width} x ${height}, visit after a further wrong answer`);
       if (width === 320) await page.shot('10b-visit-after-a-further-wrong-answer-320');
       await key('Tab', 'Tab', 9);
