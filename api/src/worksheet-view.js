@@ -28,6 +28,8 @@ function itemOf(lesson, identity) {
   const row = family?.rows.find((r) => r.id === rowId);
   if (!row) throw new Error(`the worksheet lists ${identity}, which the lesson does not hold`);
   const item = { identity, type: family.type, prompt: fill(family.prompt, row.values), data: fillData(family.data, row.values) };
+  // A family's link to a reading passage is every row's, as in the checker's own itemsOf.
+  if ('passageId' in family) item.passageId = family.passageId;
   if ('hint' in family) item.hint = fill(family.hint, row.values);
   return item;
 }
@@ -39,10 +41,13 @@ function blockForChild(block) {
   return out;
 }
 
-/** One question as the page needs it: no answer exists here to leave out. */
+/**
+ * One question as the page needs it: no answer exists here to leave out. `passageId` names the
+ * reading passage the question asks about, a block of the teaching that is sent above.
+ */
 function questionForChild(item) {
   const out = { id: item.identity, type: item.type, prompt: item.prompt, data: item.data };
-  for (const name of ['hint', 'figure']) if (name in item) out[name] = item[name];
+  for (const name of ['hint', 'figure', 'passageId']) if (name in item) out[name] = item[name];
   return out;
 }
 

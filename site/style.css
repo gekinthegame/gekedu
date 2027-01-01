@@ -273,6 +273,8 @@ pre.sheet { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; font-
 .worksheet-prompt { font-size: var(--text-h3); font-weight: 600; }
 .worksheet-figure { margin: 0.75rem 0; padding: 0.6rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-small); }
 .worksheet-figure figcaption { font-size: var(--text-small); color: var(--muted); margin-top: 0.4rem; }
+/* The two buttons between a worksheet question and the reading passage it asks about are for the screen only. */
+@media print { .ws-passage-link, .ws-passage-return { display: none !important; } }
 .figure-scroll { overflow-x: auto; }
 svg.figure-drawing { width: 100%; height: auto; display: block; max-height: 12rem; }
 /* A number line's labels stay readable on a phone: the line keeps this width and slides inside its box. */

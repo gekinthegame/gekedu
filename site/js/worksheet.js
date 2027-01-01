@@ -16,18 +16,60 @@ const PRACTICE = [['guided', 'Guided practice'], ['independent', 'Practice on yo
 const FIELD_KIND = { number: 'a number', 'number-words': 'a number in words', equation: 'a number sentence' };
 const withUnit = (text, thing) => ('unit' in thing ? `${text} (in ${thing.unit})` : text);
 
-function block(b) {
+// The words of a reading passage's name and of its two buttons. Each is a draft until the owner approves it.
+const PASSAGE_NAME = 'The sample page';
+const PASSAGE_LOOK = 'Look at the sample page';
+const PASSAGE_BACK = 'Back to the question';
+
+/**
+ * A reading passage: one named region with a paragraph for each line, so ten lines stay ten lines.
+ * The child reads it in silence, so nothing in it offers to read it aloud. `passages` is given the
+ * way to the region, for the questions that ask about it.
+ *
+ * Going there and coming back move the focus and the view and nothing else. The page's address is
+ * left alone: a change to it redraws the whole page (app.js), which would lose what a child typed.
+ */
+function passage(b, passages) {
+  const nameId = `worksheet-passage-name-${passages.size + 1}`;
+  let asked = null;
+  const back = h('button', { type: 'button', class: 'plain small ws-passage-back', hidden: true }, PASSAGE_BACK);
+  const region = h('section', { class: 'worksheet-passage', 'data-passage': b.id, tabindex: '-1', 'aria-labelledby': nameId },
+    h('h3', { id: nameId }, PASSAGE_NAME),
+    b.text.split(/\r?\n/).map((line) => h('p', {}, line)),
+    h('div', { class: 'ws-passage-return' }, back));
+  // Back goes to the button that was pressed last. Until one is pressed there is no question to go back to.
+  back.addEventListener('click', () => {
+    const to = asked;
+    asked = null;
+    if (to?.isConnected) { to.focus({ preventScroll: true }); to.scrollIntoView({ block: 'center' }); }
+    back.hidden = true;
+  });
+  passages.set(b.id, (from) => {
+    asked = from;
+    back.hidden = false;
+    // On a wide screen the save bar stays at the top of the window. The passage stops below it.
+    const bar = document.getElementById('worksheet-bar');
+    const covered = bar && getComputedStyle(bar).position === 'sticky' ? Math.ceil(bar.getBoundingClientRect().height) : 0;
+    region.style.scrollMarginTop = `${covered + 8}px`;
+    region.focus({ preventScroll: true });
+    region.scrollIntoView({ block: 'start' });
+  });
+  return [region, figureOf(b.figure)];
+}
+
+function block(b, passages) {
+  if (b.kind === 'passage') return passage(b, passages);
   if (b.kind === 'list') return [h('ul', {}, b.items.map((item) => h('li', {}, item))), figureOf(b.figure)];
   if (b.kind === 'vocabulary') return [h('p', { class: 'worksheet-word' }, h('strong', {}, b.term), `: ${b.meaning}`), figureOf(b.figure)];
   return [h('p', {}, b.text), figureOf(b.figure)];
 }
 
 /** A teaching section's blocks. Steps that follow one another become one numbered list. */
-function teachingBlocks(blocks) {
+function teachingBlocks(blocks, passages) {
   const out = [];
   let steps = null;
   for (const b of blocks) {
-    if (b.kind !== 'step') { steps = null; out.push(...block(b)); continue; }
+    if (b.kind !== 'step') { steps = null; out.push(...block(b, passages)); continue; }
     if (!steps) { steps = h('ol', { class: 'worksheet-steps' }); out.push(steps); }
     steps.append(h('li', {}, b.text, figureOf(b.figure)));
   }
@@ -129,9 +171,17 @@ function answering(q, page) {
     feedback, choice);
 }
 
-function question(q, number, page) {
+/** The button that takes a child from a question to the reading passage it asks about. Drawn only when that passage is on the page. */
+function lookAtPassage(q, passages) {
+  const go = passages.get(q.passageId);
+  if (!go) return null;
+  return h('p', { class: 'ws-passage-link' }, h('button', { type: 'button', class: 'plain small ws-passage-look', onclick: (e) => go(e.currentTarget) }, PASSAGE_LOOK));
+}
+
+function question(q, number, page, passages) {
   return h('article', { class: 'worksheet-question', 'data-question': q.id, 'data-type': q.type },
     h('p', { class: 'worksheet-prompt' }, h('span', { class: 'worksheet-number' }, `${number}. `), q.prompt),
+    lookAtPassage(q, passages),
     figureOf(q.figure),
     q.hint ? h('p', { class: 'hint worksheet-hint' }, h('strong', {}, 'Hint: '), q.hint) : null,
     page ? answering(q, page) : asksFor(q));
@@ -141,8 +191,10 @@ function sections(sheet, page) {
   const out = [];
   let n = 0;
   const section = (name, title, body) => { n += 1; out.push(h('section', { class: 'worksheet-section', 'data-section': name }, h('h2', {}, `${n}. ${title}`), body)); };
-  for (const [name, title] of TEACHING) section(name, title, teachingBlocks(sheet.teaching[name]));
-  for (const [name, title] of PRACTICE) if (name in sheet.worksheet) section(name, title, sheet.worksheet[name].map((q, i) => question(q, i + 1, page)));
+  // The teaching is drawn first, so every reading passage is known before a question asks for one.
+  const passages = new Map();
+  for (const [name, title] of TEACHING) section(name, title, teachingBlocks(sheet.teaching[name], passages));
+  for (const [name, title] of PRACTICE) if (name in sheet.worksheet) section(name, title, sheet.worksheet[name].map((q, i) => question(q, i + 1, page, passages)));
   return out;
 }
 
