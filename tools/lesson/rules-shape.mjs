@@ -21,8 +21,9 @@ const idOk = (v) => typeof v === 'string' && ID.test(v);
 
 function lessonFields({ lesson }, bad) {
   if (lesson.format === 2 && 'stories' in lesson) {
-    fields(bad, 'lesson.json', lesson, [...LESSON_FIELDS, 'theme', 'stories'], ['habits', 'cartoon', 'accuracyReview']);
+    fields(bad, 'lesson.json', lesson, [...LESSON_FIELDS, 'theme', 'stories'], ['habits', 'cartoon', 'accuracyReview', 'interactivePropsRequired']);
     if ('cartoon' in lesson && lesson.cartoon !== null) bad('lesson.json: cartoon must be empty until Phase 3');
+    if ('interactivePropsRequired' in lesson && typeof lesson.interactivePropsRequired !== 'boolean') bad('lesson.json: interactivePropsRequired must be true or false');
   } else {
     fields(bad, 'lesson.json', lesson, LESSON_FIELDS, ['habits', 'theme', 'themeExempt', 'video']);
     if (lesson.format !== 1) bad('lesson.json: format must be 1 or 2 with stories');
