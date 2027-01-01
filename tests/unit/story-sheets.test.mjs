@@ -514,11 +514,15 @@ test('the sheet is visited only when asked, with no animation, and the way back 
 // ---------------------------------------------------------------------------------------------
 // The player and the parent preview, fed by the real routes
 
-const { world, routes } = await sheetsWorld();
-after(() => world.cleanup());
+// Each test has a world of its own, so none starts from where another left the child.
+const worlds = [];
+after(() => { for (const world of worlds) world.cleanup(); });
+const newWorld = async () => { const made = await sheetsWorld(); worlds.push(made.world); return made.routes; };
 
 const ok = async (reply) => { const out = await reply; assert.equal(out.status, 200, JSON.stringify(out.json)); return out.json; };
-async function openPlayer(story = 'gears') {
+/** Open the story in a new page, as a page load does: the first scene asked for is wherever the child's saved place is. */
+async function openPlayer(story = 'gears', routes = null) {
+  routes ??= await newWorld();
   const page = fakePage();
   const sent = [];
   const call = (op, ...args) => { sent.push({ op, body: args[1] ?? null }); return ok(routes[op](...args)); };
@@ -541,7 +545,7 @@ async function openPlayer(story = 'gears') {
     if (inTray.getAttribute('aria-pressed') !== 'true') inTray.click();
     root().querySelector(`.story-movable button[data-spot-id="${spot}"]`).click();
   };
-  return { page, player, root, sent, answer, place, scene: () => player.getState().scene };
+  return { page, player, root, sent, answer, place, routes, scene: () => player.getState().scene };
 }
 const shownOnSheets = (root) => Object.fromEntries(marksOf(root).filter((m) => m.dataset.pieceId).map((m) => [`${m.dataset.markSpot} ${m.dataset.markPlace}`, m.dataset.pieceId]));
 const shownInTray = (root) => {
@@ -749,6 +753,7 @@ test('the player: each scene is drawn from its own payload — a caption seen on
   assert.equal(root().querySelector('.story-sheet-picture').nextElementSibling.className, 'story-sheet-caption', 'under the same picture');
   assert.deepEqual([root().querySelectorAll('.story-sheet-cover').length, marksOf(root()).length, root().querySelectorAll('.story-movable').length, root().querySelector('.story-stage').className], [0, 0, 0, 'story-stage is-plain']);
 
+  const captionScene = clone(player.getState());
   await player.goNext();
   await player.readAgain();
   assert.equal(scene().id, 'scene-1');
@@ -762,7 +767,53 @@ test('the player: each scene is drawn from its own payload — a caption seen on
   root().querySelector('#sheet-bird-b').click();
   noCaption('second reading, words shown');
   assert.equal(sent.every((one) => ['scene', 'answer', 'next', 'again'].includes(one.op)), true);
+  const coveredScene = clone(player.getState());
   player.destroy();
+
+  // T-C1, the swap in one open page: the caption scene, then the covered scene, handed straight to
+  // the same player by a stand-in transport. Whatever the page held of the first is gone.
+  const page = fakePage();
+  const swap = createStoryPlayer(captionScene, { doc: page.doc, win: page.win, storage: page.storage, transport: { resolveClip: () => null, next: async () => clone(coveredScene) }, voices: [], mount: (node) => page.body.replaceChildren(node), checkpoint: () => () => {}, getActor: () => 'test.child', requireChildTag: false });
+  assert.equal(everyWord(page.body).split(CAPTION).length - 1, 1);
+  await swap.goNext();
+  assert.equal(swap.getState().scene.id, 'scene-3');
+  assert.deepEqual([page.body.querySelectorAll('.story-sheet').length, page.body.querySelectorAll('.story-sheet-cover').length, page.body.querySelectorAll('.story-sheet-caption').length], [1, 1, 0]);
+  assert.equal(/zebra/i.test(everyWord(page.body)), false, 'after the swap the caption is nowhere in the page');
+  swap.destroy();
+});
+
+test('the player: a page loaded at the caption scene, and one loaded at the covered scene after it, each show only their own', async () => {
+  // T-C2, separate saved places: each is a new page load that asks the server where the child is.
+  const first = await openPlayer();
+  await first.player.goNext();
+  await first.answer(83);
+  await first.player.goNext();
+  await first.answer('o2');
+  await first.player.goNext();
+  assert.equal(first.scene().id, 'scene-4');
+  first.player.destroy();
+
+  const atCaption = await openPlayer('gears', first.routes);
+  assert.equal(atCaption.scene().id, 'scene-4', 'the saved place is the caption scene');
+  assert.equal(everyWord(atCaption.root()).split(CAPTION).length - 1, 1, 'loaded on its own, the caption is there once');
+  assert.deepEqual([atCaption.root().querySelectorAll('.story-sheet-cover').length, atCaption.root().querySelector('.story-sheet-caption').textContent], [0, CAPTION]);
+  await atCaption.player.goNext();
+  await atCaption.player.readAgain();
+  await atCaption.player.goNext();
+  await atCaption.answer(83);
+  await atCaption.player.goNext();
+  assert.equal(atCaption.scene().id, 'scene-3');
+  atCaption.player.destroy();
+
+  const atCovered = await openPlayer('gears', first.routes);
+  assert.equal(atCovered.scene().id, 'scene-3', 'the saved place is the covered scene, on the second reading');
+  assert.deepEqual([atCovered.root().querySelectorAll('.story-sheet').length, atCovered.root().querySelectorAll('.story-sheet-cover').length, atCovered.root().querySelectorAll('.story-sheet-caption').length], [1, 1, 0]);
+  for (const [where, text] of [['the page', everyWord(atCovered.root())], ['what the page was sent', JSON.stringify(atCovered.player.getState())]]) {
+    assert.equal(/zebra/i.test(text), false, `loaded on its own after the caption was seen, the caption is not in ${where}`);
+  }
+  atCovered.root().querySelector('#sheet-bird-b').click();
+  assert.equal(/zebra/i.test(everyWord(atCovered.root())), false);
+  atCovered.player.destroy();
 });
 
 test('the player: the kit stage may stand above a sheet, and help\'s own sheets take the place of the scene\'s', async () => {
@@ -782,6 +833,7 @@ test('the player: the kit stage may stand above a sheet, and help\'s own sheets 
 });
 
 test('the parent preview draws the child\'s sheets with the same module and names the pack, not its hash', async () => {
+  const routes = await newWorld();
   const data = await ok(routes.parent());
   const page = fakePage();
   const card = buildParentStoriesCard(data, { doc: page.doc, apiOrigin: 'http://test.invalid', fetchFn: async () => { throw new Error('the preview of sheets asks for nothing'); } });
