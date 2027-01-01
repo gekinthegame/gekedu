@@ -13,7 +13,7 @@ import path from 'node:path';
 import { readFileSync } from 'node:fs';
 import { FakeNode, fakePage, everyWord, hiddenFromReaders } from '../helpers/fake-dom.mjs';
 import { ROOT } from '../helpers/server.mjs';
-import { PACK, REAL, CAPTION, WORDS, SHEETS_2, ICONS_2, SPOTS_2, PIECES_2, SPOTS_3, sheetsWorld } from '../helpers/story-sheets-fixture.mjs';
+import { PACK, REAL, CAPTION, WORDS, SHEETS_2, ICONS_2, SPOTS_2, PIECES_2, SPOTS_3, NOTE_1, SPOTS_CARD, sheetsWorld } from '../helpers/story-sheets-fixture.mjs';
 
 const boot = fakePage();
 const app = boot.doc.createElement('main');
@@ -26,7 +26,7 @@ globalThis.localStorage = boot.storage;
 
 const { scenePictureUrl, MOST_SCENE_PICTURE_VERSION } = await import('../../site/js/story-ambient.js');
 const sheetsMod = await import('../../site/js/story-sheets.js');
-const { readSheets, readIcons, planMarks, sheetsOnScreen, buildSheetsBlock, SHOW_WORDS_TEXT, VISIT_TEXT, RETURN_TEXT, FALLBACK_NOTE } = sheetsMod;
+const { readSheets, readIcons, planMarks, sheetsOnScreen, buildSheetsBlock, pieceLook, pieceLabels, SHOW_WORDS_TEXT, VISIT_TEXT, RETURN_TEXT, FALLBACK_NOTE, NOTE_MARK_TEXT, POINTER_MARK_TEXT } = sheetsMod;
 const { createStoryPlayer, deriveMovableModel } = await import('../../site/js/story-player.js');
 const { createPropsState, applyPropsOp } = await import('../../site/js/story-props.js');
 const { buildParentStoriesCard } = await import('../../site/js/story-parent-preview.js');
@@ -355,8 +355,8 @@ test('every place is one empty outline, hidden from readers, and only shows what
   const before = JSON.stringify([...state.spotOf]);
   view.sync(state);
   assert.deepEqual(looks(), {
-    'map-head 0': 'note-b story-mark is-filled is-note "2"', 'gloss-line 0': 'note-a story-mark is-filled is-note "1"', 'map-whole 0': 'counter-2 story-mark is-filled is-round ""',
-    'moss-row 0': 'counter-1 story-mark is-filled is-round ""', 'moss-row 1': 'counter-3 story-mark is-filled is-round ""', 'scale 0': 'counter-5 story-mark is-filled is-round ""',
+    'map-head 0': 'note-b story-mark is-filled is-note "2"', 'gloss-line 0': 'note-a story-mark is-filled is-note "1"', 'map-whole 0': 'counter-2 story-mark is-filled is-counter ""',
+    'moss-row 0': 'counter-1 story-mark is-filled is-counter ""', 'moss-row 1': 'counter-3 story-mark is-filled is-counter ""', 'scale 0': 'counter-5 story-mark is-filled is-counter ""',
   });
   assert.equal(JSON.stringify([...state.spotOf]), before, 'drawing the state does not change it');
   assert.equal(marksOf(block).length, PLACES_2);
@@ -366,7 +366,7 @@ test('every place is one empty outline, hidden from readers, and only shows what
   }
   assert.equal(applyPropsOp(state, model, { op: 'move', itemId: 'counter-1', to: null }).ok, true);
   view.sync(state);
-  assert.equal(looks()['moss-row 0'], 'counter-3 story-mark is-filled is-round ""', 'the row closes up from the left, as the tray\'s box does');
+  assert.equal(looks()['moss-row 0'], 'counter-3 story-mark is-filled is-counter ""', 'the row closes up from the left, as the tray\'s box does');
   assert.equal(looks()['moss-row 1'], undefined);
   assert.equal(markAt(block, 'moss-row', 1).attrs['data-piece-id'], undefined);
   view.sync(createPropsState(model));
@@ -374,12 +374,89 @@ test('every place is one empty outline, hidden from readers, and only shows what
   view.sync(null);
   view.sync({});
   assert.deepEqual(looks(), {}, 'no state, nothing drawn');
+});
 
-  // With one note, or ten, the notes carry no number.
-  const single = { ...model, pieces: model.pieces.filter((piece) => piece.id !== 'note-b') };
-  const alone = draw({ marks: clone(MARKS), model: single });
-  alone.view.sync(stateWith(single, [['note-a', 'map-head']]));
-  assert.equal(markAt(alone.block, 'map-head').textContent, '');
+test('a note and the pointer are labelled chips and a counter is a plain round one, in every kind of place and in a fallback row', () => {
+  // The signs are drafts. Neither is a letter or a digit, so neither reads as part of a word or as a count.
+  assert.deepEqual([NOTE_MARK_TEXT, POINTER_MARK_TEXT], ['\u2261', '\u25C6']);
+  for (const sign of [NOTE_MARK_TEXT, POINTER_MARK_TEXT]) assert.equal(/^[^\p{L}\p{N}\s]$/u.test(sign), true, `${sign} is one sign, not a letter or a digit`);
+  assert.notEqual(NOTE_MARK_TEXT, POINTER_MARK_TEXT);
+
+  // Which look a piece has. The pointer and a counter are both of kind `piece`; the pointer is known by its id.
+  const piece = (id, kind = 'piece') => ({ id, label: `TEST ${id}`, kind });
+  assert.deepEqual(['pointer', 'pointer-2', 'counter-1', 'pointers', 'my-pointer', 'Pointer'].map((id) => pieceLook(piece(id))), ['pointer', 'pointer', 'counter', 'counter', 'counter', 'counter']);
+  assert.deepEqual([pieceLook(piece('pointer', 'note')), pieceLook(piece('question', 'note')), pieceLook({ id: 7, kind: 'piece' }), pieceLook(null)], ['note', 'note', 'counter', 'counter']);
+  const notes = (count) => Array.from({ length: count }, (_, i) => piece(`note-${i + 1}`, 'note'));
+  assert.deepEqual([...pieceLabels([piece('counter-1'), ...notes(3), piece('pointer')])], [['note-1', '1'], ['note-2', '2'], ['note-3', '3'], ['pointer', POINTER_MARK_TEXT]], 'two to nine notes are numbered in the tray\'s order; a counter has no label');
+  assert.deepEqual([...pieceLabels(notes(1)).values()], [NOTE_MARK_TEXT], 'a lone note is not left blank, and is not called 1');
+  assert.deepEqual([...pieceLabels(notes(9)).values()], ['1', '2', '3', '4', '5', '6', '7', '8', '9']);
+  assert.deepEqual([...new Set(pieceLabels(notes(10)).values())], [NOTE_MARK_TEXT], 'ten notes have no room for a number each, and are not left blank');
+  assert.deepEqual([pieceLabels(null).size, pieceLabels([]).size], [0, 0]);
+
+  // The four inventories of the lesson's plan, each placed on a heading, a line, a caption, the
+  // whole-picture tab and points of a picture; then with that picture gone; then through a
+  // return, Undo, a redraw (a further wrong answer) and Reset.
+  const inventories = [
+    ['a lone note', notes(1), () => ['is-note', NOTE_MARK_TEXT]],
+    ['three notes', notes(3), (at) => ['is-note', String(at + 1)]],
+    ['the pointer', [piece('pointer')], () => ['is-pointer', POINTER_MARK_TEXT]],
+    ['eight counters', Array.from({ length: 8 }, (_, i) => piece(`counter-${i + 1}`)), () => ['is-counter', '']],
+  ];
+  const seen = (block) => Object.fromEntries(marksOf(block).map((m) => [`${m.dataset.markSpot} ${m.dataset.markPlace}`, [m.className, m.textContent, m.dataset.pieceId ?? null]]));
+  const looksSeen = new Set();
+  for (const [name, pieces, want] of inventories) {
+    const model = deriveMovableModel({ ...help2(), movableItems: clone(pieces) });
+    const expected = (state) => Object.fromEntries(SPOTS_2.flatMap((spot) => {
+      const holders = state.order.filter((id) => state.spotOf.get(id) === spot.id);
+      return Array.from({ length: spot.capacity }, (_, place) => {
+        const held = holders[place];
+        const [look, text] = held ? want(pieces.findIndex((one) => one.id === held)) : [null, ''];
+        return [`${spot.id} ${place}`, [held ? `story-mark is-filled ${look}` : 'story-mark is-empty', text, held ?? null]];
+      });
+    }));
+    // Every piece goes somewhere in turn, over every kind of place; the row of four takes what is left.
+    const spots = ['scale', 'map-head', 'gloss-line', 'map-caption', 'map-whole', 'moss-row', 'moss-row', 'moss-row'];
+    for (const first of pieces.length === 1 ? spots.slice(0, 6) : [null]) {
+      const moves = first ? [[pieces[0].id, first]] : pieces.map((one, at) => [one.id, spots[at]]);
+      const state = stateWith(model, moves);
+      const onPicture = draw({ marks: clone(MARKS), model });
+      onPicture.view.sync(state);
+      assert.deepEqual(seen(onPicture.block), expected(state), `${name}: ${moves.join(' | ')}`);
+      for (const [className] of Object.values(seen(onPicture.block))) looksSeen.add(className);
+      for (const mark of marksOf(onPicture.block)) assert.equal(hiddenFromReaders(mark), true, `${name}: a labelled chip is still hidden from readers`);
+      assert.equal(everyWord(onPicture.block).includes('TEST note'), false, 'a chip never carries the piece\'s name');
+
+      // The graph picture cannot be drawn: its points become rows, and the chips are the same chips.
+      const rows = draw({ marks: clone(MARKS), model });
+      rows.block.querySelector('[data-sheet="graph"] .story-sheet-picture > img').dispatch('error');
+      rows.view.sync(state);
+      assert.equal(rows.block.dataset.movement, FALLBACK_NOTE);
+      assert.equal(rows.block.querySelectorAll('.story-mark-row .story-mark').length, 5);
+      assert.deepEqual(seen(rows.block), expected(state), `${name}, picture gone: ${moves.join(' | ')}`);
+
+      // A return empties the place; Undo fills it again; a block drawn anew from the same state
+      // (as after a further wrong answer) shows the same; Reset empties every place.
+      for (const view of [onPicture, rows]) {
+        const live = stateWith(model, moves);
+        const [lastPiece] = moves[moves.length - 1];
+        assert.equal(applyPropsOp(live, model, { op: 'move', itemId: lastPiece, to: null }).ok, true);
+        view.view.sync(live);
+        assert.deepEqual(seen(view.block), expected(live), `${name}: after a return`);
+        assert.equal(Object.values(seen(view.block)).filter(([className, text]) => className === 'story-mark is-empty' && text === '').length, PLACES_2 - moves.length + 1);
+        assert.equal(applyPropsOp(live, model, { op: 'undo' }).ok, true);
+        view.view.sync(live);
+        assert.deepEqual(seen(view.block), expected(state), `${name}: after Undo`);
+        const again = draw({ marks: clone(MARKS), model });
+        if (view === rows) again.block.querySelector('[data-sheet="graph"] .story-sheet-picture > img').dispatch('error');
+        again.view.sync(live);
+        assert.deepEqual(seen(again.block), expected(state), `${name}: drawn anew from the same state`);
+        assert.equal(applyPropsOp(live, model, { op: 'reset' }).ok, true);
+        view.view.sync(live);
+        assert.deepEqual(Object.values(seen(view.block)).map(([className, text, id]) => `${className}|${text}|${id}`), Array(PLACES_2).fill('story-mark is-empty||null'), `${name}: after Reset`);
+      }
+    }
+  }
+  assert.deepEqual([...looksSeen].sort(), ['story-mark is-empty', 'story-mark is-filled is-counter', 'story-mark is-filled is-note', 'story-mark is-filled is-pointer']);
 });
 
 test('marks that do not fit draw no place at all, and the sheets are as they were', () => {
@@ -832,6 +909,52 @@ test('the player: the kit stage may stand above a sheet, and help\'s own sheets 
   player.destroy();
 });
 
+test('the player: the pointer and a lone note are labelled chips on the sheets, through a return, Undo, Reset and a further wrong answer', async () => {
+  const chips = (root) => marksOf(root).map((m) => [m.dataset.markSpot, m.className, m.textContent, m.dataset.pieceId ?? null, hiddenFromReaders(m)]);
+  const empty = (spots) => spots.map((spot) => [spot.id, 'story-mark is-empty', '', null, true]);
+  const filled = (spots, at, piece, look, text) => spots.map((spot) => (spot.id === at ? [spot.id, `story-mark is-filled ${look}`, text, piece, true] : [spot.id, 'story-mark is-empty', '', null, true]));
+  const inTray = (root, piece) => root.querySelector(`.story-movable button[data-piece-id="${piece}"][data-placed-spot]`);
+
+  async function follow({ root, answer, place, sent }, { wrong, piece, spots, look, text }) {
+    for (let miss = 1; miss <= 2; miss += 1) { await answer(wrong); assert.equal(marksOf(root()).length, 0, `miss ${miss}: no place yet`); }
+    await answer(wrong);
+    assert.deepEqual(chips(root()), empty(spots), 'third miss: every place is the same empty outline, with no sign in it');
+    const from = sent.length;
+    for (const spot of spots) {
+      place(piece, spot.id);
+      assert.deepEqual(chips(root()), filled(spots, spot.id, piece, look, text), `${piece} on ${spot.id}`);
+      assert.equal(root().querySelector('#story-movable-status').textContent.includes(text), false, 'the tray says what happened in its own words; the sign is the chip\'s alone');
+      inTray(root(), piece).click();
+      assert.deepEqual(chips(root()), empty(spots), `${piece} back from ${spot.id}`);
+    }
+    root().querySelector('#story-movable-undo').click();
+    assert.deepEqual(chips(root()), filled(spots, spots[spots.length - 1].id, piece, look, text), 'Undo puts the chip back');
+    root().querySelector('#story-movable-reset').click();
+    assert.deepEqual(chips(root()), empty(spots), 'Reset');
+    place(piece, spots[0].id);
+    assert.equal(sent.length, from, 'nothing is sent by a move');
+    const before = marksOf(root())[0];
+    await answer(wrong);
+    assert.notEqual(marksOf(root())[0], before, 'a further wrong answer draws the sheets anew');
+    assert.deepEqual(chips(root()), filled(spots, spots[0].id, piece, look, text), 'and the chip is there again, with its sign');
+    assert.equal(root().querySelector('#story-movable-status').textContent, 'Still here — your pieces stayed where you put them.');
+    assert.equal(everyWord(root()).split(text).length - 1, 1, 'the sign is on the page once: on the chip');
+  }
+
+  const pointer = await openPlayer();
+  await pointer.player.goNext();
+  await pointer.answer(83);
+  await pointer.player.goNext();
+  assert.equal(pointer.scene().id, 'scene-3');
+  await follow(pointer, { wrong: 'o1', piece: 'pointer', spots: SPOTS_3, look: 'is-pointer', text: POINTER_MARK_TEXT });
+  pointer.player.destroy();
+
+  const note = await openPlayer('crate');
+  await follow(note, { wrong: 74, piece: NOTE_1[0].id, spots: SPOTS_CARD, look: 'is-note', text: NOTE_MARK_TEXT });
+  assert.deepEqual(marksOf(note.root()).map((m) => m.parentNode.className), ['story-sheet-slot is-mark', 'story-sheet-line', 'story-sheet-line'], 'the lone note\'s places: in the room kept beside the help card\'s heading, and beside each of its lines');
+  note.player.destroy();
+});
+
 test('the parent preview draws the child\'s sheets with the same module and names the pack, not its hash', async () => {
   const routes = await newWorld();
   const data = await ok(routes.parent());
@@ -882,6 +1005,11 @@ test('the stylesheet: two layouts switched by the block\'s own width, the sizes 
   assert.equal(/@media[^{]*(min|max)-width/.test(sheetRules), false, 'no screen-width rule decides the sheets\' layout');
   assert.equal(/\.pictures\b/.test(sheetRules), false);
   assert.equal(/max-width:\s*34rem/.test(sheetRules), false, 'the site\'s 34rem picture column is not used for sheets');
+  // Each kind of filled place has its own look: a round counter, and a square-cornered chip for a note and for the pointer.
+  assert.match(rule('.story-mark'), /border-radius:\s*50%/);
+  assert.match(rule('.story-mark.is-filled.is-note'), /border-radius:\s*4px/);
+  assert.match(rule('.story-mark.is-filled.is-pointer'), /border-radius:\s*4px/);
+  assert.equal(/\.story-mark[^{]*\.is-(counter|empty)[^{]*\{/.test(sheetRules), false, 'a counter and an empty place keep the one shape every place starts with');
   assert.equal(/\bvw\b|\d(vw|vh)\b/.test(sheetRules), false);
   assert.match(rule('.story-mark'), /width:\s*24px/);
   assert.match(rule('.story-mark'), /height:\s*24px/);

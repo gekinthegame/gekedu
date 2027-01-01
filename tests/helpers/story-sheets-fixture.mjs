@@ -61,6 +61,13 @@ export const PIECES_2 = [
   ...[1, 2, 3, 4, 5].map((n) => ({ id: `counter-${n}`, label: `TEST Counter ${n}`, kind: 'piece' })),
 ];
 export const SPOTS_3 = ['tail', 'head', 'arch'].map((name) => ({ id: name, label: `TEST ${name} spot`, capacity: 1, mark: { sheet: 'bird', target: { on: 'anchor', name, ...REAL['bird-perch'].anchors[name] } } }));
+/** The crate scene's help: one lone note, with a place on the help card's heading and on each of its lines. */
+export const NOTE_1 = [{ id: 'question', label: 'TEST Question', kind: 'note' }];
+export const SPOTS_CARD = [
+  { id: 'card-head', label: 'TEST Card heading', capacity: 1, mark: { sheet: 'card', target: { on: 'heading' } } },
+  { id: 'card-one', label: 'TEST Card line one', capacity: 1, mark: { sheet: 'card', target: { on: 'line', index: 0 } } },
+  { id: 'card-two', label: 'TEST Card line two', capacity: 1, mark: { sheet: 'card', target: { on: 'line', index: 1 } } },
+];
 const BIRD = { id: 'bird', picture: picture('bird-perch'), equivalent: WORDS.bird };
 const props = (pieces, spots) => ({
   interactionMode: 'inventory-transfer', operations: ['move'], movableItems: structuredClone(pieces),
@@ -80,6 +87,7 @@ function withSheets(stories) {
   const one = crate.scenes[0];
   Object.assign(one.art, { sheets: [structuredClone(SHEETS_2[2])] });
   Object.assign(one.miss.art, { sheets: [{ id: 'card', heading: 'TEST Help card', lines: ['TEST HELP LINE one.', 'TEST HELP LINE two.'] }] });
+  Object.assign(one.miss, props(NOTE_1, SPOTS_CARD));
   return stories;
 }
 

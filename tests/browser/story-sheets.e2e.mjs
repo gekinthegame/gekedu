@@ -16,7 +16,7 @@
 import assert from 'node:assert/strict';
 import { requireChrome, launchChrome, stepRunner } from '../helpers/chrome.mjs';
 import { sleep } from '../helpers/server.mjs';
-import { startSheetsFixture, PACK, REAL, MANIFEST_SHA256, CAPTION, WORDS, SHEETS_2, ICONS_2, SPOTS_2, PIECES_2, SPOTS_3 } from '../helpers/story-sheets-fixture.mjs';
+import { startSheetsFixture, PACK, REAL, MANIFEST_SHA256, CAPTION, WORDS, SHEETS_2, ICONS_2, SPOTS_2, PIECES_2, SPOTS_3, NOTE_1, SPOTS_CARD } from '../helpers/story-sheets-fixture.mjs';
 
 requireChrome();
 const { steps, step } = stepRunner();
@@ -82,7 +82,16 @@ const measure = () => page.eval(`(() => {
     }),
     marks: [...document.querySelectorAll('.story-mark')].map((m) => {
       const style = getComputedStyle(m);
-      return { spot: m.dataset.markSpot, place: Number(m.dataset.markPlace), filled: m.classList.contains('is-filled'), note: m.classList.contains('is-note'), piece: m.dataset.pieceId ?? null, text: m.textContent,
+      // The sign a chip carries, as drawn: the box of its text, if it has any.
+      const sign = (() => {
+        if (!m.firstChild) return null;
+        const range = document.createRange();
+        range.selectNodeContents(m);
+        const r = range.getBoundingClientRect();
+        return { x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height, colour: style.color, size: style.fontSize };
+      })();
+      const kind = ['note', 'pointer', 'counter'].filter((one) => m.classList.contains('is-' + one));
+      return { spot: m.dataset.markSpot, place: Number(m.dataset.markPlace), filled: m.classList.contains('is-filled'), note: m.classList.contains('is-note'), kind: kind.join(' ') || null, classes: m.className, sign, fill: style.backgroundColor, piece: m.dataset.pieceId ?? null, text: m.textContent,
         hidden: m.closest('[aria-hidden="true"]') !== null, box: box(m), sheet: m.closest('.story-sheet').dataset.sheet, onPicture: m.dataset.markAt === 'picture',
         look: [style.width, style.height, style.borderTopStyle, style.borderTopWidth, style.borderTopColor, style.backgroundColor, style.borderRadius].join(' ') };
     }),
@@ -170,6 +179,17 @@ const key = async (name, code, keyCode, text) => {
 const overlap = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
 const inside = (a, b, by = 0.5) => a.x >= b.x - by && a.y >= b.y - by && a.x + a.w <= b.x + b.w + by && a.y + a.h <= b.y + b.h + by;
 const since = (from, test) => fixture.requests.slice(from).filter((r) => test(r.path));
+const LOOKS = {};    // the look of each kind of place, as first seen: empty, counter, note, pointer
+const NOTE_SIGN = '\u2261';
+const POINTER_SIGN = '\u25C6';
+/** A filled place is the chip its piece calls for: the class, the sign on it, and the sign drawn inside the chip in a colour that is not the chip's own. */
+function checkChip(mark, kind, text, label) {
+  assert.deepEqual([mark.filled, mark.kind, mark.classes, mark.text, mark.hidden], [true, kind, `story-mark is-filled is-${kind}`, text, true], `${label}: ${mark.spot}/${mark.place} is a ${kind} chip`);
+  if (text === '') { assert.equal(mark.sign, null, `${label}: a counter carries no sign`); return; }
+  assert.ok(mark.sign && mark.sign.w >= 4 && mark.sign.h >= 4, `${label}: the sign on ${mark.spot} is drawn (${JSON.stringify(mark.sign)})`);
+  assert.ok(inside(mark.sign, mark.box, 1), `${label}: the sign is inside its 24 px chip (${JSON.stringify(mark.sign)} in ${JSON.stringify(mark.box)})`);
+  assert.notEqual(mark.sign.colour, mark.fill, `${label}: the sign is not the colour of its chip`);
+}
 const LAYOUT = [];   // the widths table, printed at the end
 const MOVES = [];    // what was in view, per screen, printed at the end
 
@@ -370,12 +390,14 @@ try {
     let seen = await measure();
     assert.deepEqual(seen.marks.filter((m) => m.spot === 'moss-row').map((m) => m.piece), ['counter-1', 'counter-2', 'counter-3', 'counter-4'], 'a row fills in order from its first place');
     assert.deepEqual(seen.marks.filter((m) => m.note).map((m) => [m.piece, m.text]), [['note-a', '1'], ['note-b', '2']], 'a note is a chip; a counter is round');
-    assert.ok(seen.marks.filter((m) => m.filled && !m.note).every((m) => m.text === ''));
+    for (const mark of seen.marks.filter((m) => m.filled)) checkChip(mark, mark.piece.startsWith('note-') ? 'note' : 'counter', { 'note-a': '1', 'note-b': '2' }[mark.piece] ?? '', 'two notes and five counters');
     // What is told by the look alone: a filled place is not an empty one, and a note is not a counter.
     const looks = (which) => [...new Set(seen.marks.filter(which).map((m) => m.look))];
     const [emptyLook, roundLook, noteLook] = [looks((m) => !m.filled), looks((m) => m.filled && !m.note), looks((m) => m.note)];
     assert.deepEqual([emptyLook.length, roundLook.length, noteLook.length], [1, 1, 1], 'one look for each kind of place');
     assert.equal(new Set([emptyLook[0], roundLook[0], noteLook[0]]).size, 3, `empty, counter and note are three different looks (${emptyLook[0]} / ${roundLook[0]} / ${noteLook[0]})`);
+    Object.assign(LOOKS, { empty: emptyLook[0], counter: roundLook[0], note: noteLook[0] });
+    assert.match(LOOKS.counter, / 50%$/, 'a counter is round');
     // A full row refuses one more, and says so; the sheets do not change.
     await putBack('counter-5');
     await markersMatchTray('after counter 5 comes back');
@@ -488,10 +510,16 @@ try {
     assert.equal(new Set(seen.marks.map((m) => m.look)).size, 1, 'a place in a row is the same outline as every other place');
     assert.ok(seen.marks.every((m) => m.hidden && !m.filled), 'a fresh visit starts from the empty board');
     assert.equal(await status(), '', 'and the tray says nothing yet');
-    for (const [piece, spot] of [['counter-1', 'moss-row'], ['counter-2', 'moss-row'], ['counter-5', 'scale'], ['note-a', 'map-head'], ['note-b', 'gloss-line'], ['counter-3', 'map-whole'], ['counter-4', 'map-caption']]) {
+    for (const [piece, spot] of [['counter-1', 'moss-row'], ['counter-2', 'moss-row'], ['note-a', 'scale'], ['counter-5', 'map-head'], ['note-b', 'gloss-line'], ['counter-3', 'map-whole'], ['counter-4', 'map-caption']]) {
       await place(piece, spot);
       await markersMatchTray(`picture blocked, after ${piece} to ${spot}`);
     }
+    // In a row a chip is the same chip: a numbered note keeps its number, a counter stays plain and round.
+    seen = await measure();
+    const inRows = seen.marks.filter((m) => m.sheet === 'graph' && m.filled);
+    assert.deepEqual(inRows.map((m) => [m.spot, m.place, m.piece, m.onPicture]), [['moss-row', 0, 'counter-1', false], ['moss-row', 1, 'counter-2', false], ['scale', 0, 'note-a', false]]);
+    for (const mark of inRows) checkChip(mark, mark.piece === 'note-a' ? 'note' : 'counter', mark.piece === 'note-a' ? '1' : '', 'picture blocked, in a row');
+    assert.deepEqual([...new Set(inRows.map((m) => m.look))].sort(), [LOOKS.counter, LOOKS.note].sort(), 'and looks as it does on a picture');
     for (const width of [320, 766, 1040]) {
       await size(width);
       seen = await measure();
@@ -563,12 +591,39 @@ try {
           await size(width); await textSize(px);
           const now = await markersMatchTray(`pointer on ${spot.id}`);
           checkMarkerBoxes(now, `pointer on ${spot.id}, ${width} px, ${px} px text`);
+          checkChip(now.marks.find((m) => m.spot === spot.id), 'pointer', POINTER_SIGN, `pointer on ${spot.id}, ${width} px, ${px} px text`);
         }
       }
       await textSize(0); await size(1040);
       await putBack('pointer');
     }
     await place('pointer', 'head');
+    // The pointer is a labelled chip of its own: not a counter, not a note, not an empty place.
+    const pointerAt = async (when, spot = 'head') => {
+      const now = await markersMatchTray(when);
+      assert.deepEqual(now.marks.map((m) => [m.spot, m.filled]), SPOTS_3.map((one) => [one.id, one.id === spot]), when);
+      for (const mark of now.marks.filter((m) => !m.filled)) assert.deepEqual([mark.classes, mark.text, mark.sign, mark.look], ['story-mark is-empty', '', null, LOOKS.empty], `${when}: an empty place is the same empty outline, with no sign`);
+      if (spot) checkChip(now.marks.find((m) => m.spot === spot), 'pointer', POINTER_SIGN, when);
+      return now;
+    };
+    LOOKS.pointer = (await pointerAt('the pointer on the head')).marks.find((m) => m.filled).look;
+    assert.equal(new Set(Object.values(LOOKS)).size, 4, `empty, counter, note and pointer are four different looks (${JSON.stringify(LOOKS)})`);
+    assert.doesNotMatch(LOOKS.pointer, / 50%$/, 'the pointer\'s chip is not round');
+    await putBack('pointer');
+    await pointerAt('the pointer back in the tray', null);
+    await page.click('#story-movable-undo');
+    await pointerAt('the pointer after Undo');
+    await page.click('#story-movable-reset');
+    await pointerAt('the pointer after Reset', null);
+    await place('pointer', 'arch');
+    await pointerAt('the pointer on the arch', 'arch');
+    await putBack('pointer');
+    await place('pointer', 'head');
+    await press('o1');
+    await pointerAt('the pointer after a further wrong answer');
+    assert.equal(await status(), 'Still here — your pieces stayed where you put them.');
+    await noCaption('the pointer on the head');
+    assert.equal((await axOf('.story-mark.is-filled')).ignored, true, 'the pointer\'s chip is not in the accessibility tree');
     await page.eval("document.querySelector('.story-sheets').scrollIntoView({ block: 'start' })");
     await page.shot('12-covered-picture-third-miss-1040');
     await size(320);
@@ -579,6 +634,22 @@ try {
     await reopen('gears');
     seen = await coveredLooks('picture blocked', { blocked: true });
     assert.deepEqual([seen.sheets[0].failed, seen.sheets[0].words.hidden, seen.sheets[0].rows.map((r) => r.spot), seen.block.movement], [true, false, SPOTS_3.map((s) => s.id), 'fallback, movement not proved']);
+    // With the picture gone the pointer is the same chip, in the row of the spot it was put on.
+    for (const spot of SPOTS_3) {
+      await place('pointer', spot.id);
+      const now = await pointerAt(`picture blocked, the pointer in the row of ${spot.id}`, spot.id);
+      assert.deepEqual([now.marks.find((m) => m.filled).onPicture, now.marks.find((m) => m.filled).look], [false, LOOKS.pointer]);
+      await putBack('pointer');
+      await pointerAt(`picture blocked, the pointer back from the row of ${spot.id}`, null);
+    }
+    await place('pointer', 'head');
+    await press('o1');
+    await pointerAt('picture blocked, after a further wrong answer');
+    await noCaption('picture blocked, the pointer in a row');
+    await page.eval("document.querySelector('.story-sheets').scrollIntoView({ block: 'start' })");
+    await page.shot('13b-covered-picture-blocked-pointer-in-its-row-1040');
+    await page.click('#story-movable-reset');
+    await pointerAt('picture blocked, after Reset', null);
     fixture.blocked.delete('bird-perch.webp');
     await reopen('gears');
   });
@@ -627,6 +698,57 @@ try {
     assert.equal(await page.eval("document.querySelectorAll('[id=\"sheet-graph-b\"], .story-sheet-picture').length"), 0, 'and nothing of the scene\'s own sheet is left in the page');
   });
 
+  await step('a lone note is a labelled chip too: on a heading and on a line, through a return, Undo, Reset and a further wrong answer', async () => {
+    const [note] = NOTE_1;
+    assert.equal((await measure()).marks.length, 0, 'first miss: no place');
+    await press(74);
+    assert.equal((await measure()).marks.length, 0, 'second miss: no place');
+    await press(74);
+    const noteAt = async (when, spot) => {
+      const now = await markersMatchTray(when);
+      assert.deepEqual(now.marks.map((m) => [m.spot, m.sheet, m.filled]), SPOTS_CARD.map((one) => [one.id, 'card', one.id === spot]), when);
+      for (const mark of now.marks.filter((m) => !m.filled)) assert.deepEqual([mark.classes, mark.text, mark.sign, mark.look], ['story-mark is-empty', '', null, LOOKS.empty], `${when}: an empty place is the same empty outline, with no sign`);
+      if (spot) {
+        const chip = now.marks.find((m) => m.spot === spot);
+        checkChip(chip, 'note', NOTE_SIGN, when);
+        assert.equal(chip.look, LOOKS.note, `${when}: a lone note is the same chip as a numbered one`);
+      }
+      return now;
+    };
+    const first = await noteAt('third miss', null);
+    assert.deepEqual([first.tray.above, first.tray.inHelp, first.block.marks], [true, false, 'shown']);
+    const from = fixture.requests.length;
+    for (const spot of SPOTS_CARD) {
+      await place(note.id, spot.id);
+      for (const [width, px] of [[320, 16], [320, 32], [766, 16], [1040, 16], [1040, 32]]) {
+        await size(width); await textSize(px);
+        const now = await noteAt(`the note on ${spot.id}, ${width} px, ${px} px text`, spot.id);
+        assert.ok(now.pageWidth <= now.view);
+        checkMarkerBoxes(now, `the note on ${spot.id}, ${width} px, ${px} px text`);
+      }
+      await textSize(0); await size(1040);
+      await putBack(note.id);
+      await noteAt(`the note back from ${spot.id}`, null);
+    }
+    await page.click('#story-movable-undo');
+    await noteAt('the note after Undo', 'card-two');
+    await page.click('#story-movable-reset');
+    await noteAt('the note after Reset', null);
+    await place(note.id, 'card-head');
+    assert.equal(fixture.requests.length, from, 'nothing is sent');
+    await press(74);
+    await noteAt('the note after a further wrong answer', 'card-head');
+    assert.equal(await status(), 'Still here — your pieces stayed where you put them.');
+    assert.equal((await page.eval("document.querySelector('#app').innerText")).includes(NOTE_SIGN), true, 'the sign is drawn text');
+    assert.equal((await axOf('.story-mark.is-filled')).ignored, true, 'and the chip is not in the accessibility tree');
+    await page.eval("document.querySelector('.story-sheets').scrollIntoView({ block: 'start' })");
+    await page.shot('15b-lone-note-on-help-card-1040');
+    await size(320);
+    await page.eval("document.querySelector('.story-sheets').scrollIntoView({ block: 'start' })");
+    await page.shot('15c-lone-note-on-help-card-320');
+    await size(1040);
+  });
+
   await step('the parent preview draws the same sheets, icons and empty places, and names the pack', async () => {
     const from = fixture.requests.length;
     await page.eval('window.openPreview()'); await sleep(100); await settled();
@@ -648,7 +770,7 @@ try {
     assert.deepEqual([seen.three.blocks, seen.three.sheets, seen.three.cover, seen.three.caption, seen.three.places, seen.three.drawn], [1, ['bird'], 1, null, 3, true]);
     assert.equal(seen.three.text.includes(CAPTION), false);
     assert.deepEqual([seen.four.blocks, seen.four.caption, seen.four.cover], [1, CAPTION, 0]);
-    assert.deepEqual([seen.crate.blocks, seen.crate.sheets, seen.crate.notes], [2, ['graph', 'card'], ['Sheets the child sees:', 'Sheets while help shows:']]);
+    assert.deepEqual([seen.crate.blocks, seen.crate.sheets, seen.crate.notes, seen.crate.places, seen.crate.filled], [2, ['graph', 'card'], ['Sheets the child sees:', 'Sheets while help shows: The empty places for pieces show from the third miss.'], SPOTS_CARD.length, 0]);
     assert.equal(seen.hiddenMarks, true);
     await page.click('#pv0-sheet-map-b');
     assert.deepEqual(await page.eval("[document.querySelector('#pv0-sheet-map-words').hidden, document.querySelector('#pv0-sheet-map-b').getAttribute('aria-expanded'), document.querySelector('#pv0-sheet-map-b').getAttribute('aria-labelledby')]"), [false, 'true', 'pv0-sheet-map-b pv0-sheet-map-h'], 'the words button works in the preview too, under ids of its own');
@@ -667,7 +789,7 @@ try {
     const sent = fixture.requests.filter((r) => r.path === '/bridge answer');
     assert.ok(sent.length >= 10);
     for (const one of sent) assert.deepEqual(Object.keys(one.body).sort(), ['answer', 'play', 'press', 'sceneId', 'tryId'], 'an answer carries no placement and no marker');
-    assert.equal(/note-a|counter-|moss-row|pointer|map-head/.test(JSON.stringify(sent)), false);
+    assert.equal(/note-a|counter-|moss-row|pointer|map-head|question|card-head/.test(JSON.stringify(sent)), false);
   });
 } catch (err) {
   failed = true;

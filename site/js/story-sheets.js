@@ -23,6 +23,10 @@ import { scenePictureUrl } from './story-ambient.js';
 export const SHOW_WORDS_TEXT = 'Show the words for this picture';
 export const VISIT_TEXT = 'Look at the sheets';
 export const RETURN_TEXT = 'Back to the pieces';
+// Draft signs on a chip, for the owner to decide. Neither is a letter or a digit, so neither can be
+// read as the start of a word on the sheet or as a count: a lone note, and the pointer.
+export const NOTE_MARK_TEXT = '\u2261';
+export const POINTER_MARK_TEXT = '\u25C6';
 /** How a view with a failed picture is named in evidence. Written on the block, never shown. */
 export const FALLBACK_NOTE = 'fallback, movement not proved';
 
@@ -170,9 +174,37 @@ function markPlace(doc, spotId, place) {
   return el(doc, 'span', { class: 'story-mark is-empty', 'aria-hidden': 'true', 'data-mark-spot': spotId, 'data-mark-place': place });
 }
 
+/**
+ * What a piece looks like in a place: a note and the pointer are labelled chips, a counter is a
+ * plain round one. The pointer and a counter are both of kind `piece`; the pointer is the piece
+ * whose id is `pointer` (or starts `pointer-`), as the lesson's own pieces name it.
+ */
+export function pieceLook(piece) {
+  if (piece?.kind === 'note') return 'note';
+  return typeof piece?.id === 'string' && /^pointer(?:-|$)/.test(piece.id) ? 'pointer' : 'counter';
+}
+
+/**
+ * The label each piece's chip carries, by piece id. Two to nine notes are numbered in the tray's
+ * order so they can be told apart; a lone note and the pointer carry a plain sign. None is a
+ * letter or a word of the lesson. A counter has no label.
+ */
+export function pieceLabels(pieces) {
+  const list = Array.isArray(pieces) ? pieces : [];
+  const notes = list.filter((piece) => pieceLook(piece) === 'note');
+  const numbered = notes.length > 1 && notes.length < 10;
+  const labels = new Map();
+  for (const piece of list) {
+    const look = pieceLook(piece);
+    if (look === 'note') labels.set(piece.id, numbered ? String(notes.indexOf(piece) + 1) : NOTE_MARK_TEXT);
+    else if (look === 'pointer') labels.set(piece.id, POINTER_MARK_TEXT);
+  }
+  return labels;
+}
+
 function showPiece(node, piece, label) {
   const filled = Boolean(piece);
-  node.setAttribute('class', `story-mark ${filled ? `is-filled ${piece.kind === 'note' ? 'is-note' : 'is-round'}` : 'is-empty'}`);
+  node.setAttribute('class', `story-mark ${filled ? `is-filled is-${pieceLook(piece)}` : 'is-empty'}`);
   if (filled) node.setAttribute('data-piece-id', piece.id);
   else node.removeAttribute('data-piece-id');
   node.textContent = filled && label ? label : '';
@@ -370,9 +402,7 @@ export function buildSheetsBlock({ art = null, helpArt = null, marks = null, mod
   // A lone sheet is never drawn wider than twice its picture.
   if (sheets.length === 1 && sheets[0].picture && grid.style) grid.style.maxWidth = `${sheets[0].picture.width * 2 + 4}px`;
 
-  const noteLabels = new Map();
-  const notes = (model?.pieces ?? []).filter((piece) => piece.kind === 'note');
-  if (notes.length > 1 && notes.length < 10) notes.forEach((piece, index) => noteLabels.set(piece.id, String(index + 1)));
+  const labels = pieceLabels(model?.pieces);
 
   let held = null;
   let lastChanged = null;
@@ -385,7 +415,7 @@ export function buildSheetsBlock({ art = null, helpArt = null, marks = null, mod
       now.set(entry.spot.id, holders.join(' '));
       (places.get(entry.spot.id) ?? []).forEach((node, place) => {
         const piece = holders[place] ? state.tokens.get(holders[place]) : null;
-        showPiece(node, piece, piece ? noteLabels.get(piece.id) ?? '' : '');
+        showPiece(node, piece, piece ? labels.get(piece.id) ?? '' : '');
       });
     }
     if (held) {

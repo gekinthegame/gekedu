@@ -1155,6 +1155,11 @@ body.reduced-motion .ambient-critter {
   color: var(--navy);
 }
 
+/* The pointer is a labelled chip too: square-cornered where a counter is round. */
+.story-mark.is-filled.is-pointer {
+  border-radius: 4px;
+}
+
 /* On a picture: the anchor's point is the middle of the place. */
 .story-mark[data-mark-at="picture"] {
   position: absolute;
