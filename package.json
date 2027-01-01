@@ -20,6 +20,8 @@
     "check:publish": "node tools/check-publishable.mjs",
     "check:scope": "node tools/check-scope.mjs",
     "check:bundle": "node tools/check-bundle.mjs",
+    "sync:site-pictures": "node tools/sync-site-pictures.mjs",
+    "check:site-pictures": "node tools/sync-site-pictures.mjs --check",
     "pack:sample": "node tools/pack-sample.mjs",
     "lesson:check": "node tools/lesson-check.mjs",
     "lesson:sheet": "node tools/lesson-sheet.mjs",

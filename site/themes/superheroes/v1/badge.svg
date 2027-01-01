@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Skybridge Helpers star shield badge">
+  <defs>
+    <linearGradient id="sb-shield-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="sb-star-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+  <!-- Friendly rounded shield emblem -->
+  <path d="M64 10 L108 26 C110 27 112 29 112 32 V62 C112 90 91 108 66 118 C64.7 118.5 63.3 118.5 62 118 C37 108 16 90 16 62 V32 C16 29 18 27 20 26 Z"
+        fill="url(#sb-shield-bg)" stroke="#0F172A" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Inner bright rim -->
+  <path d="M64 19 L101 33 V62 C101 84 84 99 64 108 C44 99 27 84 27 62 V33 Z"
+        fill="none" stroke="#38BDF8" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Teal accent stripe at base -->
+  <path d="M31 74 C36 90 49 100 64 106 C79 100 92 90 97 74 Z" fill="#0E7490" opacity="0.55"/>
+  <!-- Center 5-point helper star -->
+  <path d="M64 31 L72.6 49.5 L92.8 52.1 L77.9 66.1 L81.8 86.2 L64 76.4 L46.2 86.2 L50.1 66.1 L35.2 52.1 L55.4 49.5 Z"
+        fill="url(#sb-star-fill)" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Subtle highlight on star -->
+  <path d="M64 39 L68.8 50.5 L61 54 L56.5 49 Z" fill="#FEF9C3" opacity="0.8"/>
+</svg>
