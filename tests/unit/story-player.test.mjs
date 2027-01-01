@@ -1,5 +1,5 @@
 // Unit and DOM tests for the Format 2 interactive storyboard player (site/js/story-*.js).
-// Covers: KIT_ROLE_FILES parity with all 20 theme kits, URL safety, optionId picture binding
+// Covers: KIT_ROLE_FILES parity with all 21 theme kits, URL safety, optionId picture binding
 // (including reversed order, theme kit roles, error removal with zero fallback, focus preservation),
 // dual motion gate, Q3 stay-until-right (misses 1/2/3/4+, calm line omitted for Beeper, explicit
 // press token, stale silence, retry tryId reuse, zero try count/timer/prune), auto voices,
@@ -285,7 +285,7 @@ function createFakeAudioEnv() {
 
 const flushMicrotasks = () => new Promise((resolve) => setTimeout(resolve, 0));
 
-test('KIT_ROLE_FILES matches every theme.json manifest across all 20 theme kits', () => {
+test('KIT_ROLE_FILES matches every theme.json manifest across all 21 theme kits', () => {
   const themesDir = path.join(ROOT, 'assets', 'themes');
   let kits = 0;
   for (const themeId of readdirSync(themesDir).sort()) {
@@ -301,7 +301,7 @@ test('KIT_ROLE_FILES matches every theme.json manifest across all 20 theme kits'
       assert.deepEqual(Object.keys(manifest.assets).sort(), Object.keys(ambient.KIT_ROLE_FILES).sort());
     }
   }
-  assert.equal(kits, 20);
+  assert.equal(kits, 21);
   // Exact camelCase roles stay distinct from lowercase player-safe ids.
   assert.equal(ambient.kitAssetId('guideIdle'), 'guide-idle');
   assert.equal(ambient.kitAssetId('counterToken'), 'counter-token');
