@@ -371,13 +371,13 @@ const lacksPairs = (text, pairs) => {
  * Whether `text` gives every pair at all: each label followed by its own value, in any order, any
  * number of times, with or without other data beside them. This is the test for data given a second
  * time. It is looser than `lacksPairs` on purpose: a line that fails VP13 because it says the pairs
- * twice, or out of order, still says them. A complete description holds whole values without a sign
- * (VP13 takes no other), so a signed number is never one of its values.
+ * twice, or out of order, still says them. A value is read as VP13 reads one: a whole number with
+ * no sign, and nothing joined to it ("40", "3.5", "3/4", "3%" and "4½" are not 4 or 3).
  */
 function statesEvery(text, pairs) {
   const escaped = (label) => label.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   return pairs.every(([label, value]) => {
-    const said = new RegExp(`(?<![\\p{L}\\p{N}])${escaped(label)}[\\s,:=()]+(?:(?:has|had|is|was|with|only|about|almost|nearly|just|roughly|around)[\\s,:=()]+)*(\\d+(?:\\.\\d+)?)(?![\\p{L}\\p{N}])`, 'giu');
+    const said = new RegExp(`(?<![\\p{L}\\p{N}])${escaped(label)}[\\s,:=()]+(?:(?:has|had|is|was|with|only|about|almost|nearly|just|roughly|around)[\\s,:=()]+)*(\\d+(?:\\.\\d+)?)(?!\\.\\d)(?=[\\s,.;:!?)]|$)`, 'giu');
     return [...text.matchAll(said)].some((hit) => Number(hit[1]) === value);
   });
 }
@@ -576,48 +576,78 @@ function onePlace(clip, scene, texts, q, fail) {
 /**
  * V8: a sheet's printed words are read by the child, in silence. The clips of a scene are its own
  * line, its hint, and in a scene with a question the calm line, which is said at the third miss.
+ * A card is read as it is printed, so its lines are also taken together, in order: a clip that says
+ * "Forest Trail." reads a cover that prints Forest on one line and Trail on the next. The lines of
+ * two cards are never joined.
  */
-function silentSheets(clip, story, scene, texts, passages, fail) {
+function silentSheets(clip, story, scene, passages, fail) {
   const lines = [scene.narration, scene.miss?.narration, scene.miss ? story.calmLine : null].filter(Boolean);
   const clips = lines.flatMap((n) => [n.text, spoken(n)]);
   const said = new Set(clips.flatMap(sentencesOf));
-  // A passage sentence may be broken over the lines of one card: the card is read as it is printed.
-  const holders = [];
+  // A sentence of the text is a sentence a clip says, or a spoken sentence of two words or more stands whole in the text.
+  const saysSentence = (text) => sentencesOf(text).some((sentence) => said.has(sentence)) || [...said].some((sentence) => count(sentence) >= 2 && contains(text, sentence));
+  // Two words or more of the text, a whole line or a sentence of one, stand inside a longer spoken sentence.
+  const saysPart = (text) => partsOf(text).some((part) => clips.some((clipText) => contains(clipText, part)));
   for (const [art, named] of [[scene.art, 'sheet'], [scene.miss?.art, 'help sheet']]) {
     for (const sheet of art?.sheets ?? []) {
-      if ('lines' in sheet) holders.push([`${named} "${sheet.id}"`, sheet.lines.join(' ')]);
-      if ('caption' in sheet) holders.push([`the caption of ${named} "${sheet.id}"`, sheet.caption]);
+      const card = `${named} "${sheet.id}"`;
+      const caption = 'caption' in sheet ? [[`the caption of ${card}`, sheet.caption]] : [];
+      const units = [...(sheet.lines ?? []).map((line, n) => [`${card} line ${n + 1}`, line]), ...caption];
+      const whole = 'lines' in sheet ? [[card, sheet.lines.join(' ')]] : [];
+      // A passage sentence may be broken over the lines of one card.
+      for (const [where, text] of [...whole, ...caption]) {
+        for (const [sentence, id] of passages) {
+          if (contains(text, sentence)) { fail('V8', `${clip}: ${where} holds independent reading from ${id}`); break; }
+        }
+      }
+      const read = units.filter(([, text]) => saysPart(text) || saysSentence(text));
+      for (const [where] of read) fail('V8', `${clip}: the narration reads ${where} aloud`);
+      if (read.length === 0 && whole.some(([, text]) => saysSentence(text))) fail('V8', `${clip}: the narration reads ${card} aloud, over its lines`);
     }
-  }
-  for (const [where, text] of holders) {
-    for (const [sentence, id] of passages) {
-      if (contains(text, sentence)) { fail('V8', `${clip}: ${where} holds independent reading from ${id}`); break; }
-    }
-  }
-  for (const entry of texts.filter(isSource)) {
-    // Words inside a longer spoken sentence are a reading when they are two or more; one word is a
-    // reading only when the sheet prints it as a sentence and a clip says it as one ("Stop!").
-    const read = partsOf(entry.text).some((part) => clips.some((clipText) => contains(clipText, part))) ||
-      sentencesOf(entry.text).some((sentence) => said.has(sentence));
-    if (read) fail('V8', `${clip}: the narration reads ${entry.where} aloud`);
   }
 }
 
-/** V10 on a story sheet: a sheet has no link, so its graph must state its own data, and nothing beside it states them again. */
-function graphsOnce(clip, scene, texts, pack, fail) {
-  for (const art of [scene.art, scene.miss?.art].filter(Boolean)) {
-    for (const sheet of art.sheets ?? []) {
+/**
+ * V10 on a story sheet: a sheet has no link, so its graph must state its own data, and nothing a
+ * child sees beside it states them again. What is seen together is one of two views: the scene
+ * before any help, and the scene with its help, where help's own sheets take the place of the
+ * scene's (site/js/story-sheets.js, sheetsOnScreen) and both descriptions are printed. A text
+ * card is taken whole, its lines in order.
+ */
+function graphsOnce(clip, scene, q, pack, fail) {
+  const question = q ? [['the question', q.prompt]] : [];
+  const views = [{ named: 'sheet', sheets: scene.art.sheets ?? [], texts: [['the picture description', scene.art.description], ...question] }];
+  if (scene.miss) {
+    const own = scene.miss.art.sheets ?? [];
+    views.push({
+      named: own.length > 0 ? 'help sheet' : 'sheet',
+      sheets: own.length > 0 ? own : scene.art.sheets ?? [],
+      texts: [['the picture description', scene.art.description], ['the help picture description', scene.miss.art.description],
+        ...(scene.miss.art.icons ?? []).map((icon) => [`the icon words on sheet "${icon.sheet}"`, icon.equivalent]),
+        ...helpCues.map((cue) => [`miss.${cue}`, scene.miss[cue]]), ...question],
+    });
+  }
+  const told = new Set();
+  const once = (message) => { if (!told.has(message)) { told.add(message); fail('V10', message); } };
+  for (const view of views) {
+    const beside = [...view.texts];
+    for (const sheet of view.sheets) {
+      const card = `${view.named} "${sheet.id}"`;
+      if ('lines' in sheet) beside.push([card, sheet.lines.join(' ')]);
+      if ('caption' in sheet) beside.push([`the caption of ${card}`, sheet.caption]);
+      if ('equivalent' in sheet) beside.push([`the picture words of ${card}`, sheet.equivalent, sheet]);
+    }
+    for (const sheet of view.sheets) {
       const known = 'picture' in sheet ? pack.pictures.get(sheet.picture.key) : null;
       if (known?.kind !== 'graph') continue;
       const graph = graphOf(known);
       if (graph?.mode !== 'complete') {
-        fail('V10', `${clip}: the description of "${sheet.picture.key}" does not state every value, and a story sheet cannot link to a line that does`);
+        once(`${clip}: the description of "${sheet.picture.key}" does not state every value, and a story sheet cannot link to a line that does`);
         continue;
       }
-      for (const entry of texts) {
-        // The picture's own words are the one place its data is given, also where help shows the same picture again.
-        const own = entry.kind === 'equivalent' && entry.text === sheet.equivalent;
-        if (!own && statesEvery(entry.text, graph.pairs)) fail('V10', `${clip}: ${entry.where} states every value of "${sheet.picture.key}" again; give the data once`);
+      // The picture's own words are the one place its data is given.
+      for (const [where, text, from] of beside) {
+        if (from !== sheet && statesEvery(text, graph.pairs)) once(`${clip}: ${where} states every value of "${sheet.picture.key}" again; give the data once`);
       }
     }
   }
@@ -664,10 +694,10 @@ export function checkSheetCopy(ctx, pack, passages, fail) {
       const texts = printed(scene, q);
       childWords(clip, scene, fail);
       onePlace(clip, scene, texts, q, fail);
-      silentSheets(clip, story, scene, texts, passages, fail);
+      silentSheets(clip, story, scene, passages, fail);
       for (const sheet of [...base, ...help]) everySheet.push({ clip, sheet });
       if (!pack) continue;
-      graphsOnce(clip, scene, texts, pack, fail);
+      graphsOnce(clip, scene, q, pack, fail);
       const all = shownOrSpoken(story, scene, q);
       for (const sheet of base) {
         const family = 'picture' in sheet ? pack.familyOf(sheet.picture.key) : null;

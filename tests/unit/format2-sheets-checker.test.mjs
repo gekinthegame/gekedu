@@ -679,3 +679,73 @@ test('the linked line is still read strictly: the values twice, or out of order,
     only(fixture(t, ({ graphStep }) => { graphStep.text = text; }).check(), 'V10');
   }
 });
+
+// ---------------------------------------------------------------------------------------------
+// The second return (chad #5372): a card is read as it is printed, its lines taken together.
+
+const COUNTS = ['Grass, 4.', 'Moss, 2.', 'Bark, 3.'];
+const counts = (...lines) => ({ id: 'counts', heading: 'Trip Counts', lines });
+/** The trips graph and a card beside it, on the scene's own sheets or on help's. */
+const beside = (help, ...lines) => ({ helper }) => {
+  bare(helper);
+  helper.art.sheets = help ? [card('Try again with a picture.')] : [GRAPH(), counts(...lines)];
+  if (help) helper.miss.art.sheets = [GRAPH(), counts(...lines)];
+};
+const says = (lines, text, form = 'text') => ({ helper }) => { helper.art.sheets[1].lines = lines; helper.narration[form] = text; };
+const hinted = (lines, text) => ({ helper }) => { bare(helper); helper.miss.art.sheets = [card(...lines)]; helper.miss.narration.text = text; };
+
+const wholeCards = [
+  ['V8', 'a title over two lines of a card, and the narration says it', says(['Head', 'home.'], 'Head home! Read again.'), null, /over its lines/],
+  ['V8', 'a title over two lines of a card, and only the spoken form says it', says(['Head', 'home.'], 'Head home.', 'spoken'), null, /over its lines/],
+  ['V8', 'a title over two lines of a help card, and the hint says it', hinted(['Head', 'home.'], 'Head home! Read again.'), null, /over its lines/],
+  ['V8', 'a sentence one word to a line, and the narration says it', says(['Go', 'to', 'school.'], 'Go to school.'), null, /over its lines/],
+  ['V8', 'the first sentence of the calm line, one word to a line', ({ helper }) => { helper.art.sheets[1].lines = 'Take all the time you need.'.split(' '); }, null, /over its lines/],
+  ['V8', 'the first sentence of the calm line, one word to a line of a help card', ({ helper }) => { bare(helper); helper.miss.art.sheets = [card(...'Take all the time you need.'.split(' '))]; }, null, /over its lines/],
+  ['V8', 'a last sentence over two lines after another sentence, and the narration says it', says(['This is the first sentence.', 'Stand', 'still.'], 'Stand still.'), null, /over its lines/],
+  ['V8', 'two titles a word to a line with no full stop, and the narration says the first', says(['Forest', 'Trail', 'Harbor', 'Lights'], 'Forest Trail.'), null, /over its lines/],
+  ['V8', 'a spoken sentence that stands whole inside one longer line', says(['Now head home to the old arch.'], 'Head home.'), null, /line 1 aloud/],
+  ['V10', 'the values a pair to a line on a card beside the graph', beside(false, ...COUNTS), null, /sheet "counts" states every value/],
+  ['V10', 'the values a pair to a line on a help card beside the graph', beside(true, ...COUNTS), null, /help sheet "counts" states every value/],
+  ['V10', 'the values over two lines of a card beside the graph', beside(false, 'Grass, 4. Moss, 2.', 'Bark, 3.')],
+  ['V10', 'the values a pair to a line in another order', beside(false, ...COUNTS.toReversed())],
+  ['V10', 'the values a pair to a line in another order on a help card', beside(true, ...COUNTS.toReversed())],
+  ['V10', 'a label on one line and its value on the next', beside(false, 'Grass', '4', 'Moss, 2. Bark, 3.')],
+  ['V10', 'the values in the question beside the graph', ({ q }) => { q['story-rows'].prompt = 'Grass has 4, moss has 2 and bark has 3. Which has the most?'; }],
+  ['V10', 'the values in the picture description beside the graph', ({ rows }) => { rows.art.description = 'A graph on the desk. Grass, 4. Moss, 2. Bark, 3.'; }],
+  ['V10', 'the values in the picture description of a scene with no question', ({ story }) => { story.scenes[0].art.sheets = [GRAPH()]; story.scenes[0].art.description = 'A graph on the desk. Grass, 4. Moss, 2. Bark, 3.'; }],
+  ['V10', 'the values in the help picture description, with the graph still on screen', ({ rows }) => { rows.miss.art.description = 'The graph again. Grass, 4. Moss, 2. Bark, 3.'; }],
+  ['V10', 'the values in an icon\'s words beside the graph', ({ helper }) => { for (const icon of helper.miss.art.icons) if (icon.picture.key === 'icon-graph') icon.equivalent += ' Grass, 4. Moss, 2. Bark, 3.'; }, (m) => { m.pictures['icon-graph'].alt += ' Grass, 4. Moss, 2. Bark, 3.'; }],
+];
+for (const [rule, planted, change, pack = null, message = null] of wholeCards) {
+  test(`${rule} refuses: ${planted}`, (t) => {
+    const read = fixture(t, change, { pack }).check();
+    only(read, rule);
+    if (message) refused(read, rule, message);
+  });
+}
+
+test('a card read whole refuses no more than it should', (t) => {
+  const ok = (change, options) => pass(fixture(t, change, options).check());
+  // V8: other words, other order, shared words; the lines of two cards are never joined.
+  ok(says(['Head', 'home.'], 'Start at school.'));
+  ok(says(['Head', 'home.'], 'Use your head. Walk home.'));
+  ok(says(['Head', 'home.'], 'Home is the place to head.'));
+  ok(says(['Head', 'north.'], 'Head home.'));
+  ok(says(['Look at the old paths.'], 'Look! Think carefully now.'));
+  ok(({ helper }) => { helper.art.sheets[1].lines = 'Keep all the time you need.'.split(' '); });
+  ok(({ helper }) => { helper.art.sheets[1].lines = 'Take all you need the time.'.split(' '); });
+  ok(({ helper }) => { bare(helper); helper.art.sheets = [{ id: 'first', lines: ['Take', 'all', 'the'] }, { id: 'second', lines: ['time', 'you', 'need.'] }]; });
+  ok(({ story }) => { story.scenes[0].art.sheets = [card(...'Take all the time you need.'.split(' '))]; });
+  // V10: part of the data; the data over two cards; and a graph and a card that are never on screen together.
+  ok(beside(false, ...COUNTS.slice(0, 2)));
+  ok(beside(true, ...COUNTS.slice(0, 2)));
+  ok(beside(false, 'Grass, 4.', 'Moss, 2.', 'Bark, 5.'));
+  ok(({ helper }) => { bare(helper); helper.art.sheets = [GRAPH(), { id: 'first', lines: COUNTS.slice(0, 2) }, { id: 'second', lines: COUNTS.slice(2) }]; });
+  ok(({ helper }) => { bare(helper); helper.art.sheets = [GRAPH()]; helper.miss.art.sheets = [counts(...COUNTS)]; });
+  ok(({ helper }) => { bare(helper); helper.art.sheets = [counts(...COUNTS)]; helper.miss.art.sheets = [GRAPH()]; });
+  ok(({ helper }) => { bare(helper); helper.art.sheets = [GRAPH()]; helper.miss.art.sheets = [card('Try again with a card.')]; helper.miss.pictureThatStays = 'Grass, 4. Moss, 2. Bark, 3.'; });
+  // V10: a value is a whole number with nothing joined to it.
+  ok(tripsBeside('Grass, 4. Moss, 2. Bark, 3/4.'));
+  ok(tripsBeside('Grass, 4. Moss, 2. Bark, 3%.'));
+  ok(tripsBeside('Grass, 4. Moss, 2. Bark, 3.5x.'));
+});
