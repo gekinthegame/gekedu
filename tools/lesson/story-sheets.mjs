@@ -613,7 +613,17 @@ function silentSheets(clip, story, scene, passages, fail) {
 // How the page reads a description when it puts two together (site/js/story-props.js: normDesc, splitSentences, containsCue).
 const bareOf = (text) => String(text ?? '').trim().toLowerCase().replace(/\s+/g, ' ').replace(/[.!?]+$/, '');
 const cutOf = (text) => String(text ?? '').split(/(?<=[.!?])\s+/).map((part) => part.trim()).filter(Boolean);
-const within = (all, part) => Boolean(bareOf(all) && bareOf(part) && bareOf(all).includes(bareOf(part)));
+const within = (all, part) => {
+  const h = bareOf(all);
+  const c = bareOf(part);
+  if (!h || !c) return false;
+  const chars = [...c];
+  const first = chars[0];
+  const last = chars.at(-1);
+  const before = /\p{N}/u.test(first) ? '(?<![\\p{L}\\p{M}\\p{N}_$¢]|\\p{N}[.,/:])' : /[\p{L}\p{M}\p{N}_]/u.test(first) ? '(?<![\\p{L}\\p{M}\\p{N}_])' : '';
+  const after = /\p{N}/u.test(last) ? '(?![\\p{L}\\p{M}\\p{N}_%¢]|[.,/:]\\p{N})' : /[\p{L}\p{M}\p{N}_]/u.test(last) ? '(?![\\p{L}\\p{M}\\p{N}_])' : '';
+  return new RegExp(`${before}${c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}${after}`, 'u').test(h);
+};
 const trimmed = (value) => (typeof value === 'string' ? value.trim() : '');
 const given = (value) => (typeof value === 'string' && value ? value : null);
 

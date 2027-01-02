@@ -54,10 +54,29 @@ export function splitSentences(s) {
   return String(s ?? '').split(/(?<=[.!?])\s+/).map((p) => p.trim()).filter(Boolean);
 }
 
+const WORD_CHAR = /[\p{L}\p{M}\p{N}_]/u;
+const NUMBER_CHAR = /\p{N}/u;
+const escapeRegex = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
 export function containsCue(haystack, cue) {
   const h = normDesc(haystack);
   const c = normDesc(cue);
-  return Boolean(h && c && h.includes(c));
+  if (!h || !c) return false;
+  const chars = [...c];
+  const first = chars[0];
+  const last = chars.at(-1);
+  // Require word/number boundaries (and reject decimal, grouped, fraction, clock/ratio, and unit continuations).
+  const before = NUMBER_CHAR.test(first)
+    ? '(?<![\\p{L}\\p{M}\\p{N}_$¢]|\\p{N}[.,/:])'
+    : WORD_CHAR.test(first)
+      ? '(?<![\\p{L}\\p{M}\\p{N}_])'
+      : '';
+  const after = NUMBER_CHAR.test(last)
+    ? '(?![\\p{L}\\p{M}\\p{N}_%¢]|[.,/:]\\p{N})'
+    : WORD_CHAR.test(last)
+      ? '(?![\\p{L}\\p{M}\\p{N}_])'
+      : '';
+  return new RegExp(`${before}${escapeRegex(c)}${after}`, 'u').test(h);
 }
 
 export function sentenceSet(s) {
