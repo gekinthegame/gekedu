@@ -1,10 +1,11 @@
 // Format 2 only. Run after the common shape checks, before grading or printing.
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { fields, isList, isText, ID, distinct } from './shapes.mjs';
+import { fields, isList, isObject, isText, ID, distinct } from './shapes.mjs';
 import { childCopy, checkScript, checkSilence, protectedText, contains, saysOption, pictureNotes, spoken, words, phrase } from './story-text.mjs';
 import { checkTeaching, separateQuestions } from './story-teaching.mjs';
 import { checkPacks, signedOff, validDate } from './voice-packs.mjs';
+import { MISS_OPTIONAL, checkDirectMissForbidden, checkMissPropsShape, checkPropsCopy } from './story-props.mjs';
 
 export const CALM = 'Take all the time you need. Now you can move things in the picture.';
 // Approved Beeper caption and spoken pairs in playback order, including both hints.
@@ -101,11 +102,16 @@ function storyShape(lesson, story, assets, fail) {
     fields(rule(fail, 'S4'), clip, action, ['kind', 'questionId']);
     if (!idOk(action.questionId)) fail('S8', `${clip}: expected a direct question id`);
     const miss = scene.miss;
-    if (!fields(rule(fail, 'S8'), clip + ' miss', miss, ['art', 'narration', 'labels', ...helpCues])) continue;
+    const directForbidden = checkDirectMissForbidden(miss, clip, fail);
+    const missView = directForbidden.size && isObject(miss)
+      ? Object.fromEntries(Object.entries(miss).filter(([k]) => !directForbidden.has(k)))
+      : miss;
+    if (!fields(rule(fail, 'S8'), clip + ' miss', missView, ['art', 'narration', 'labels', ...helpCues], MISS_OPTIONAL)) continue;
     const labels = miss.labels === null || (isList(miss.labels, 1, 40) && miss.labels.every(label => isText(label, 120)));
     if (!labels || !helpCues.every(key => isText(miss[key], 800))) fail('Q3', `${clip}: describe both pictures, persistent labels and movable pieces`);
     artShape(miss.art, clip + '-hint', assets, fail);
     narrationShape(miss.narration, clip + '-hint', fail);
+    checkMissPropsShape(lesson, miss, clip, fail);
   }
   if (!questions) fail('S5', `${story.id}: add at least one practice question`);
 }
@@ -170,6 +176,7 @@ function checkCopy(ctx, story, assets, passages, questions, fail, note) {
     const combined = main + words(miss.narration.text);
     if (combined > 40) note(`S2 ${narration.clip}: ${combined} words including the hint.`);
     for (const cue of helpCues) childCopy(miss[cue], `${narration.clip} miss.${cue}`, fail);
+    checkPropsCopy(ctx, scene, narration.clip, fail);
     if (miss.labels) labels.push(...miss.labels);
     const q = questionFor(ctx, scene, assets, fail, note);
     if (q) {
