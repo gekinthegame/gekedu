@@ -135,6 +135,7 @@ const {
   containsCue,
 } = await import('../../site/js/story-props.js');
 const { createStoryPlayer } = await import('../../site/js/story-player.js');
+const { stageWords } = await import('../../tools/lesson/story-sheets.mjs');
 
 const buildHelp = (e, sc) => ({
   level: 3,
@@ -1121,4 +1122,136 @@ test('#5120 PP2: a row longer than the scale goes on in a line below, at the sam
   assert.deepEqual(odd.querySelectorAll('.story-compare-row').map((row) => [row.getAttribute('data-compare-spot'), row.querySelector('.story-unit-row').classes.has('is-grid')]),
     [['bench-blue', true], ['bench-red', false]], 'only the row that holds the odd size leaves the grid');
   assert.equal(odd.querySelectorAll('.story-unit-seg').find((seg) => seg.getAttribute('data-seg-piece') === 'rg-1').style.width, `${((2.5 / 60) * 100).toFixed(4)}%`);
+});
+
+test('#5381: containsCue, composeStageDescription, renderedHelpPicture, and stageWords honor word and number boundaries', () => {
+  // Non-matches: numeric prefixes/continuations, words inside longer words, Unicode, currency/units, clocks/ratios/fractions.
+  const noMatch = [
+    ['The other sign says Bark, 30 trips.', 'Bark, 3.'],
+    ['The other sign says Bark, 40 trips.', 'Bark, 3.'],
+    ['Bark, 3.0.', 'Bark, 3.'],
+    ['Bark, 3.5.', 'Bark, 3.'],
+    ['Bark, 3,000.', 'Bark, 3.'],
+    ['Bark, 3,000,000.', 'Bark, 3,000.'],
+    ['Bark, 3/4.', 'Bark, 3.'],
+    ['Bark, 3:30.', 'Bark, 3.'],
+    ['Bark, 3%.', 'Bark, 3.'],
+    ['Bark, 3¢.', 'Bark, 3.'],
+    ['Bark, 3a.', 'Bark, 3.'],
+    ['Row 13.', '3.'],
+    ['Row 1.3.', '3.'],
+    ['Row 1,3.', '3.'],
+    ['Ratio 1/3.', '3.'],
+    ['Ratio 1:3.', '3.'],
+    ['Cost is $3.', '3.'],
+    ['Price is $30.', '$3.'],
+    ['Price is $3.50.', '$3.'],
+    ['Value is 10.5.', '0.5.'],
+    ['Value is 0.5.', '5.'],
+    ['Count is 150%.', '50%.'],
+    ['A caterpillar crawls.', 'cat'],
+    ['A bobcat sleeps.', 'cat'],
+    ['Leaves scatter fast.', 'cat'],
+    ['Try cat_nip now.', 'cat'],
+    ['Two cafés open.', 'café'],
+    ['', 'Bark, 3.'],
+    ['Bark, 3.', ''],
+    ['   ', 'Bark, 3.'],
+    [null, 'Bark, 3.'],
+    ['Bark, 3.', undefined],
+  ];
+  for (const [haystack, cue] of noMatch) {
+    assert.equal(containsCue(haystack, cue), false, `expected false for ${JSON.stringify([haystack, cue])}`);
+  }
+
+  // Matches: genuine duplicates/clauses across punctuation, whitespace, case, quotes, parens, and later occurrences.
+  const yesMatch = [
+    ['Bark, 3.', 'Bark, 3.'],
+    ['The chart shows Bark, 3.', 'Bark, 3.'],
+    ['The chart shows (Bark, 3) today.', 'Bark, 3.'],
+    ['The chart shows “Bark, 3.”', 'Bark, 3.'],
+    ['Bark, 3. 20 left.', 'Bark, 3.'],
+    ['Bark, 3, and Moss, 2.', 'Bark, 3.'],
+    ['Look at Bark, 3! Next line.', 'Bark, 3.'],
+    ['Bark, 30. Next, Bark, 3.', 'Bark, 3.'],
+    ['  BARK,   3!  ', 'bark, 3'],
+    ['Step 3. 4 more.', '3.'],
+    ['Row 3: blue.', 'Row 3'],
+    ['Total $3.00 paid.', '$3.00'],
+    ['Bark, 3,000 trips.', 'Bark, 3,000.'],
+    ['Bark, 3.0.', 'Bark, 3.0'],
+    ['A café, open now.', 'café'],
+    ['Try a + b (c)? Now.', 'a + b (c)?'],
+    ['50% off today.', '50%'],
+  ];
+  for (const [haystack, cue] of yesMatch) {
+    assert.equal(containsCue(haystack, cue), true, `expected true for ${JSON.stringify([haystack, cue])}`);
+  }
+
+  // renderedHelpPicture keeps "Bark, 3." against 30 and 40, and still strips genuine repeats.
+  const cue = 'Look at this row. Bark, 3.';
+  for (const stage of [
+    'The other sign says Bark, 30 trips.',
+    'The other sign says Bark, 40 trips.',
+    'The other sign says Bark, 3.5 trips.',
+    'The other sign says Bark, 3,000 trips.',
+  ]) {
+    assert.equal(renderedHelpPicture({ help: { picture: cue } }, stage), cue);
+  }
+  assert.equal(renderedHelpPicture({ help: { picture: cue } }, 'The chart shows Bark, 3.'), 'Look at this row.');
+  assert.equal(renderedHelpPicture({ help: { picture: cue } }, 'Look at this row. Bark, 3!'), '');
+  assert.equal(renderedHelpPicture({ help: { picture: 'A cat.' } }, 'A caterpillar crawls.'), 'A cat.');
+  assert.equal(renderedHelpPicture({ help: { picture: 'A cat.' } }, 'A cat, sitting.'), '');
+
+  // composeStageDescription keeps non-matching sentences and still deduplicates real repeats.
+  assert.equal(
+    composeStageDescription({
+      art: { description: 'The other sign says Bark, 30 trips.' },
+      help: { stageMode: 'preserve-givens', art: { description: 'Bark, 3. Grass, 4.' }, picture: '' },
+    }),
+    'The other sign says Bark, 30 trips. Bark, 3. Grass, 4.',
+  );
+  assert.equal(
+    composeStageDescription({
+      art: { description: 'The other sign says Bark, 3.0 trips.' },
+      help: { stageMode: 'preserve-givens', art: { description: 'Bark, 3. Grass, 4.' }, picture: 'Bark, 30 trips.' },
+    }),
+    'The other sign says Bark, 3.0 trips. Bark, 3. Grass, 4.',
+  );
+  assert.equal(
+    composeStageDescription({
+      art: { description: 'The chart shows Bark, 3.' },
+      help: { stageMode: 'preserve-givens', art: { description: 'Bark, 3. Grass, 4.' }, picture: '' },
+    }),
+    'The chart shows Bark, 3. Grass, 4.',
+  );
+  assert.equal(
+    composeStageDescription({
+      art: { description: 'A caterpillar crawls.' },
+      help: { stageMode: 'preserve-givens', art: { description: 'Look at the cat.' }, picture: 'caterpillar' },
+    }),
+    'A caterpillar crawls. Look at the cat.',
+  );
+
+  // stageWords (checker) and composeStageDescription (player) stay identical on every boundary case.
+  const bases = ['The other sign says Bark, 30 trips.', 'The other sign says Bark, 3.5 trips.', 'The other sign says Bark, 3,000 trips.', 'The chart shows Bark, 3.', 'A caterpillar crawls.'];
+  const helps = ['Bark, 3. Grass, 4.', 'Bark, 3.0. Grass, 4.', 'cat', 'The cat rests.'];
+  const cues = [undefined, 'Bark, 3.', 'Bark, 30 trips.', 'caterpillar', 'A cat.'];
+  for (const stageMode of [undefined, 'preserve-givens', 'replace-after-trade']) {
+    for (const base of bases) {
+      for (const helpDesc of helps) {
+        for (const pictureAfterMiss of cues) {
+          for (const pictureThatStays of cues) {
+            const scene = { art: { description: base }, miss: { art: { description: helpDesc }, pictureAfterMiss, pictureThatStays, ...(stageMode ? { stageMode } : {}) } };
+            for (const misses of [1, 2, 3, 4]) {
+              const sent = (v) => (typeof v === 'string' && v ? v : null);
+              const picture = (Math.min(misses, 3) >= 2 && sent(pictureThatStays)) || sent(pictureAfterMiss);
+              const child = { art: { description: base }, help: { art: { description: helpDesc }, picture, stageMode: stageMode ?? 'preserve-givens' } };
+              assert.equal(stageWords(scene, misses), composeStageDescription(child), JSON.stringify({ stageMode, base, helpDesc, pictureAfterMiss, pictureThatStays, misses }));
+            }
+          }
+        }
+      }
+    }
+  }
 });
