@@ -749,3 +749,100 @@ test('a card read whole refuses no more than it should', (t) => {
   ok(tripsBeside('Grass, 4. Moss, 2. Bark, 3%.'));
   ok(tripsBeside('Grass, 4. Moss, 2. Bark, 3.5x.'));
 });
+
+// ---------------------------------------------------------------------------------------------
+// The third return (chad #5377): a card over several lines is held to what one line is held to,
+// and the words beside a graph are the paragraph the page prints at each miss.
+
+import { stageWords } from '../../tools/lesson/story-sheets.mjs';
+import { composeStageDescription } from '../../site/js/story-props.js';
+
+const HOME = 'Then we head home together.';
+const DUSK = ['Buses', 'at', 'Dusk'];
+/** The helper scene with the trips graph on its own sheets, or arriving on help's, and these two descriptions. */
+const staged = (arrives, base, help, more = () => {}) => ({ helper }) => {
+  bare(helper);
+  helper.art.sheets = arrives ? [card('Trip notes.')] : [GRAPH()];
+  if (arrives) helper.miss.art.sheets = [GRAPH()];
+  helper.art.description = base;
+  helper.miss.art.description = help;
+  more(helper.miss);
+};
+const RECORDS = 'The visitor checks the trip records.';
+const GUIDE = 'The guide stands by the desk.';
+const ALL = COUNTS.join(' ');
+const replaced = (miss) => { miss.stageMode = 'replace-after-trade'; };
+const JOINED = /the picture description with the help picture description after it states every value/;
+
+const thirdReturn = [
+  ['V8', 'a title over two lines, inside a longer sentence of the narration', says(['Head', 'home.'], HOME), /over its lines/],
+  ['V8', 'a title over two lines, inside a longer sentence of the spoken form', says(['Head', 'home.'], HOME, 'spoken'), /over its lines/],
+  ['V8', 'a title over two lines of a help card, inside a longer sentence of the hint', hinted(['Head', 'home.'], HOME), /over its lines/],
+  ['V8', 'a title a word to a line, and the narration says which cover holds it', says(DUSK, 'The first cover says Buses at Dusk in large letters.'), /over its lines/],
+  ['V8', 'a title a word to a line, and the narration offers to read it', says(DUSK, 'I will read this title for you, Buses at Dusk.'), /over its lines/],
+  ['V8', 'a last sentence over two lines, inside a longer sentence of the narration', says(['This is the first sentence.', 'Stand', 'still.'], 'Now stand still for a moment.'), /over its lines/],
+  ['V8', 'one line that holds part of the calm line', oneCard('Take all the time'), /line 1 aloud/],
+  ['V8', 'a caption whose words stand inside a longer sentence of the narration', ({ helper }) => { helper.art.sheets[0].caption = 'The old stone arch'; helper.narration.text = 'A visitor looks for the old stone arch today.'; }, /the caption of sheet/],
+  ['V10', 'the values begun in the picture description and ended in help\'s, beside the graph', staged(false, `${RECORDS} Grass, 4.`, `Moss, 2. Bark, 3. ${GUIDE}`), JOINED],
+  ['V10', 'the values begun in the picture description and ended in help\'s, beside a graph that comes with help', staged(true, `${RECORDS} Grass, 4.`, `Moss, 2. Bark, 3. ${GUIDE}`), JOINED],
+  ['V10', 'two values in the picture description and the last in help\'s', staged(false, `${RECORDS} Grass, 4. Moss, 2.`, `Bark, 3. ${GUIDE}`), JOINED],
+  ['V10', 'the values in the picture description, which stays beside a graph that comes with help', staged(true, `${RECORDS} ${ALL}`, GUIDE), /: the picture description states every value/],
+  ['V10', 'the values in help\'s description, which takes the place of the scene\'s', staged(true, RECORDS, `${ALL} ${GUIDE}`, replaced), /the help picture description states every value/],
+  ['V10', 'a value the first cue holds and the second does not, so the paragraph has them all from the second miss', staged(false, `${RECORDS} Grass, 4.`, `Moss, 2. Bark, 3. ${GUIDE}`, (miss) => { miss.pictureAfterMiss = 'The graph stays on the desk with Moss, 2 on it.'; }), JOINED],
+  ['V10', 'a value the second cue holds and the first does not, so the paragraph has them all after the first miss', staged(false, `${RECORDS} Grass, 4.`, `Moss, 2. Bark, 3. ${GUIDE}`, (miss) => { miss.pictureThatStays = 'The graph stays, as it was, with Moss, 2 on it.'; }), JOINED],
+  ['V10', 'the values in the cue for the second miss, beside the graph', staged(false, RECORDS, GUIDE, (miss) => { miss.pictureThatStays = `The graph stays. ${ALL}`; }), /miss\.pictureThatStays states every value/],
+  ['V10', 'the values in the words about moving, beside the graph', staged(false, RECORDS, GUIDE, (miss) => { miss.childCanMove = `The pointer. ${ALL}`; }), /miss\.childCanMove states every value/],
+];
+for (const [rule, planted, change, message] of thirdReturn) {
+  test(`${rule} refuses: ${planted}`, (t) => {
+    const read = fixture(t, change).check();
+    only(read, rule);
+    refused(read, rule, message);
+  });
+}
+
+test('the third return refuses no more than it should', (t) => {
+  const ok = (change) => pass(fixture(t, change).check());
+  // V8: the words apart, or in another scene; a card of two titles is held to what its one line is held to.
+  ok(says(['Head', 'home.'], 'We head to our home together.'));
+  ok(says(['Head', 'home.'], 'Home is where we should head.'));
+  ok(({ helper, story }) => { helper.art.sheets[1].lines = ['Head', 'home.']; story.scenes[0].narration.text = HOME; });
+  ok(says(['Forest', 'Trail', 'Harbor', 'Lights'], 'The first one says Forest Trail in big letters.'));
+  ok(says(['Forest Trail Harbor Lights'], 'The first one says Forest Trail in big letters.'));
+  // V8: the calm line is every scene's, so only a whole sentence of it is a reading of a card's lines.
+  ok(oneCard('Take', 'all', 'the'));
+  ok(oneCard('the', 'time', 'you', 'need.'));
+  // V10: the two descriptions are never one paragraph when help's takes the place of the scene's.
+  ok(staged(false, `${RECORDS} Grass, 4.`, `Moss, 2. Bark, 3. ${GUIDE}`, replaced));
+  ok(staged(true, `${RECORDS} Grass, 4.`, `Moss, 2. Bark, 3. ${GUIDE}`, replaced));
+  ok(staged(true, `${RECORDS} ${ALL}`, GUIDE, replaced));
+  // V10: part of the data in the paragraph; and a sentence of help's that both cues hold is not printed in it.
+  ok(staged(false, `${RECORDS} Grass, 4.`, `Moss, 2. ${GUIDE}`));
+  ok(staged(true, RECORDS, `Moss, 2. Bark, 3. ${GUIDE}`));
+  ok(staged(false, `${RECORDS} Grass, 4.`, `Moss, 2. Bark, 3. ${GUIDE}`, (miss) => { miss.pictureAfterMiss = 'The graph stays on the desk with Moss, 2 on it.'; miss.pictureThatStays = 'The graph stays, as it was, with Moss, 2 on it.'; }));
+  // V10: a cue is beside help's sheets, not the scene's.
+  ok(({ helper }) => { bare(helper); helper.art.sheets = [GRAPH()]; helper.miss.art.sheets = [card('Try again with a card.')]; helper.miss.childCanMove = `The pointer. ${ALL}`; });
+  // V10: a value is a whole number with nothing joined to it.
+  ok(tripsBeside('Grass, 4. Moss, 2. Bark, 3.0.'));
+  ok(tripsBeside('Grass, 4. Moss, 2. Bark, 3,000.'));
+});
+
+test('V10 reads the paragraph on the stage as the page writes it', () => {
+  const texts = ['', RECORDS, `${RECORDS} Grass, 4.`, `Moss, 2. Bark, 3. ${GUIDE}`, `${RECORDS} ${GUIDE}`, 'the visitor checks the trip records', `Moss, 2!  Bark, 3? ${GUIDE}`, GUIDE, '  '];
+  const cues = [undefined, '', 'Moss, 2.', `The graph stays. ${GUIDE}`, 'Bark, 3', 'the guide stands', '   '];
+  let seen = 0;
+  for (const stageMode of [undefined, 'preserve-givens', 'replace-after-trade']) {
+    for (const base of texts) for (const help of texts) for (const pictureAfterMiss of cues) for (const pictureThatStays of cues) {
+      const scene = { art: { description: base }, miss: { art: { description: help }, pictureAfterMiss, pictureThatStays, ...(stageMode ? { stageMode } : {}) } };
+      for (const misses of [1, 2, 3, 4]) {
+        // What the server sends (api/src/stories.js, helpOf): the cue by the number of misses, and the stage mode with "preserve-givens" when none is written.
+        const sent = (value) => (typeof value === 'string' && value ? value : null);
+        const picture = (Math.min(misses, 3) >= 2 && sent(pictureThatStays)) || sent(pictureAfterMiss);
+        const child = { art: { description: base }, help: { art: { description: help }, picture, stageMode: stageMode ?? 'preserve-givens' } };
+        assert.equal(stageWords(scene, misses), composeStageDescription(child), JSON.stringify({ stageMode, base, help, pictureAfterMiss, pictureThatStays, misses }));
+        seen += 1;
+      }
+    }
+  }
+  assert.equal(seen, 3 * 9 * 9 * 7 * 7 * 4);
+});

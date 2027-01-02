@@ -372,12 +372,12 @@ const lacksPairs = (text, pairs) => {
  * number of times, with or without other data beside them. This is the test for data given a second
  * time. It is looser than `lacksPairs` on purpose: a line that fails VP13 because it says the pairs
  * twice, or out of order, still says them. A value is read as VP13 reads one: a whole number with
- * no sign, and nothing joined to it ("40", "3.5", "3/4", "3%" and "4½" are not 4 or 3).
+ * no sign, and nothing joined to it ("40", "3.5", "3.0", "3,000", "3/4", "3%" and "4½" are not 4 or 3).
  */
 function statesEvery(text, pairs) {
   const escaped = (label) => label.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   return pairs.every(([label, value]) => {
-    const said = new RegExp(`(?<![\\p{L}\\p{N}])${escaped(label)}[\\s,:=()]+(?:(?:has|had|is|was|with|only|about|almost|nearly|just|roughly|around)[\\s,:=()]+)*(\\d+(?:\\.\\d+)?)(?!\\.\\d)(?=[\\s,.;:!?)]|$)`, 'giu');
+    const said = new RegExp(`(?<![\\p{L}\\p{N}])${escaped(label)}[\\s,:=()]+(?:(?:has|had|is|was|with|only|about|almost|nearly|just|roughly|around)[\\s,:=()]+)*(\\d+)(?![.,]\\d)(?=[\\s,.;:!?)]|$)`, 'giu');
     return [...text.matchAll(said)].some((hit) => Number(hit[1]) === value);
   });
 }
@@ -576,18 +576,21 @@ function onePlace(clip, scene, texts, q, fail) {
 /**
  * V8: a sheet's printed words are read by the child, in silence. The clips of a scene are its own
  * line, its hint, and in a scene with a question the calm line, which is said at the third miss.
- * A card is read as it is printed, so its lines are also taken together, in order: a clip that says
- * "Forest Trail." reads a cover that prints Forest on one line and Trail on the next. The lines of
- * two cards are never joined.
+ * A card is read as it is printed, so its lines are also taken together, in order, and held to what
+ * one line is held to: a clip that says "Forest Trail.", or "The first cover says Forest Trail.",
+ * reads a cover that prints Forest on one line and Trail on the next. The calm line is the same in
+ * every scene of a story, so across the lines of a card only a whole sentence of it is a reading.
+ * The lines of two cards are never joined.
  */
 function silentSheets(clip, story, scene, passages, fail) {
-  const lines = [scene.narration, scene.miss?.narration, scene.miss ? story.calmLine : null].filter(Boolean);
-  const clips = lines.flatMap((n) => [n.text, spoken(n)]);
+  const formsOf = (lines) => lines.filter(Boolean).flatMap((n) => [n.text, spoken(n)]);
+  const authored = formsOf([scene.narration, scene.miss?.narration]);
+  const clips = [...authored, ...formsOf([scene.miss ? story.calmLine : null])];
   const said = new Set(clips.flatMap(sentencesOf));
   // A sentence of the text is a sentence a clip says, or a spoken sentence of two words or more stands whole in the text.
   const saysSentence = (text) => sentencesOf(text).some((sentence) => said.has(sentence)) || [...said].some((sentence) => count(sentence) >= 2 && contains(text, sentence));
-  // Two words or more of the text, a whole line or a sentence of one, stand inside a longer spoken sentence.
-  const saysPart = (text) => partsOf(text).some((part) => clips.some((clipText) => contains(clipText, part)));
+  // Two words or more of the text, all of it or a sentence of it, stand inside a longer sentence of one of these clips.
+  const saysPart = (text, among) => partsOf(text).some((part) => among.some((clipText) => contains(clipText, part)));
   for (const [art, named] of [[scene.art, 'sheet'], [scene.miss?.art, 'help sheet']]) {
     for (const sheet of art?.sheets ?? []) {
       const card = `${named} "${sheet.id}"`;
@@ -600,19 +603,61 @@ function silentSheets(clip, story, scene, passages, fail) {
           if (contains(text, sentence)) { fail('V8', `${clip}: ${where} holds independent reading from ${id}`); break; }
         }
       }
-      const read = units.filter(([, text]) => saysPart(text) || saysSentence(text));
+      const read = units.filter(([, text]) => saysPart(text, clips) || saysSentence(text));
       for (const [where] of read) fail('V8', `${clip}: the narration reads ${where} aloud`);
-      if (read.length === 0 && whole.some(([, text]) => saysSentence(text))) fail('V8', `${clip}: the narration reads ${card} aloud, over its lines`);
+      if (read.length === 0 && whole.some(([, text]) => saysPart(text, authored) || saysSentence(text))) fail('V8', `${clip}: the narration reads ${card} aloud, over its lines`);
     }
   }
+}
+
+// How the page reads a description when it puts two together (site/js/story-props.js: normDesc, splitSentences, containsCue).
+const bareOf = (text) => String(text ?? '').trim().toLowerCase().replace(/\s+/g, ' ').replace(/[.!?]+$/, '');
+const cutOf = (text) => String(text ?? '').split(/(?<=[.!?])\s+/).map((part) => part.trim()).filter(Boolean);
+const within = (all, part) => Boolean(bareOf(all) && bareOf(part) && bareOf(all).includes(bareOf(part)));
+const trimmed = (value) => (typeof value === 'string' ? value.trim() : '');
+const given = (value) => (typeof value === 'string' && value ? value : null);
+
+/** The cue for the picture after `misses` wrong answers: the one after a miss, then from the second miss the one that stays (api/src/stories.js, helpOf). */
+const cueAt = (miss, misses) => (misses >= 2 && given(miss.pictureThatStays) ? 'pictureThatStays' : 'pictureAfterMiss');
+
+/**
+ * The one paragraph the page prints on the stage once help shows, after `misses` wrong answers
+ * (site/js/story-props.js, composeStageDescription): help's description alone when the stage is
+ * replaced, otherwise the scene's description and after it the sentences of help's that neither
+ * the scene's description nor the cue for that miss already holds. tests/unit holds this to the
+ * page's own function.
+ */
+export function stageWords(scene, misses) {
+  const miss = scene.miss;
+  const base = trimmed(scene.art?.description);
+  const own = trimmed(miss.art?.description);
+  if (miss.stageMode === 'replace-after-trade' && own) return own;
+  const cue = (given(miss[cueAt(miss, misses)]) ?? '').trim();
+  const added = cutOf(own).filter((sentence) => bareOf(sentence) && !within(base, sentence) && !(cue && (within(cue, sentence) || within(sentence, cue))));
+  return [base, added.join(' ')].filter(Boolean).join(' ');
+}
+
+/**
+ * The name of the paragraph on the stage in help, for a message about these pairs: the scene's
+ * description when it is all of the paragraph or gives the pairs by itself, help's when it is all
+ * of the paragraph, and otherwise the two as the page joins them.
+ */
+function stageNamed(scene, stage, pairs) {
+  const base = trimmed(scene.art.description);
+  const own = trimmed(scene.miss.art.description);
+  if (stage === base || (stage !== own && statesEvery(base, pairs))) return 'the picture description';
+  if (stage === own) return 'the help picture description';
+  return 'the picture description with the help picture description after it';
 }
 
 /**
  * V10 on a story sheet: a sheet has no link, so its graph must state its own data, and nothing a
  * child sees beside it states them again. What is seen together is one of two views: the scene
  * before any help, and the scene with its help, where help's own sheets take the place of the
- * scene's (site/js/story-sheets.js, sheetsOnScreen) and both descriptions are printed. A text
- * card is taken whole, its lines in order.
+ * scene's (site/js/story-sheets.js, sheetsOnScreen). What help prints changes with the misses, but
+ * its sheets do not, so each thing help prints at any miss is beside the same sheets: the
+ * paragraph on the stage, as it reads after the first miss and from the second (stageWords), the
+ * three cues and the icon words. A text card is taken whole, its lines in order.
  */
 function graphsOnce(clip, scene, q, pack, fail) {
   const question = q ? [['the question', q.prompt]] : [];
@@ -622,7 +667,7 @@ function graphsOnce(clip, scene, q, pack, fail) {
     views.push({
       named: own.length > 0 ? 'help sheet' : 'sheet',
       sheets: own.length > 0 ? own : scene.art.sheets ?? [],
-      texts: [['the picture description', scene.art.description], ['the help picture description', scene.miss.art.description],
+      texts: [...[1, 2].map((misses) => stageWords(scene, misses)).map((stage) => [(pairs) => stageNamed(scene, stage, pairs), stage]),
         ...(scene.miss.art.icons ?? []).map((icon) => [`the icon words on sheet "${icon.sheet}"`, icon.equivalent]),
         ...helpCues.map((cue) => [`miss.${cue}`, scene.miss[cue]]), ...question],
     });
@@ -647,7 +692,7 @@ function graphsOnce(clip, scene, q, pack, fail) {
       }
       // The picture's own words are the one place its data is given.
       for (const [where, text, from] of beside) {
-        if (from !== sheet && statesEvery(text, graph.pairs)) once(`${clip}: ${where} states every value of "${sheet.picture.key}" again; give the data once`);
+        if (from !== sheet && statesEvery(text, graph.pairs)) once(`${clip}: ${typeof where === 'function' ? where(graph.pairs) : where} states every value of "${sheet.picture.key}" again; give the data once`);
       }
     }
   }
