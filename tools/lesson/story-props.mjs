@@ -1,5 +1,6 @@
 // Format 2 interactive props validation (FORMAT2-PILOT-INTERACTIVE-PROPS-SPEC §2.1, §2.4, §6.1).
-// Implements rules P-M1 to P-M5. Intentionally excludes `marks` (separate A3/S2 slice).
+// Implements rules P-M1 to P-M5. `marks` may sit beside these fields on a miss (A3); what a mark
+// must hold is rule V7, in story-sheets.mjs.
 import { isList, isObject, isText, distinct } from './shapes.mjs';
 import { childCopy } from './story-text.mjs';
 import { numberRuleAccepts } from './marking.mjs';
@@ -12,6 +13,7 @@ export const MISS_OPTIONAL = Object.freeze([
   'initialPlacements',
   'operations',
   'accessibleView',
+  'marks',
 ]);
 
 const STAGE_MODES = new Set(['preserve-givens', 'replace-after-trade']);

@@ -13,7 +13,7 @@ import { checkStories } from './stories.mjs';
 import { PRINT_RULES } from './print.mjs';
 
 /** Names this set of rules. It changes whenever a rule changes what is accepted, so a draft accepted earlier is checked again. */
-export const CHECKER = 'gek-lesson-check/5';
+export const CHECKER = 'gek-lesson-check/6';
 /**
  * The fingerprint (SHA-256) of site/js/print-rules.js as CHECKER knows it. That file is what a
  * print page may hold, shared with the print screen; it is part of this set of rules. A test fails

@@ -6,6 +6,7 @@ import { childCopy, checkScript, checkSilence, protectedText, contains, saysOpti
 import { checkTeaching, separateQuestions } from './story-teaching.mjs';
 import { checkPacks, signedOff, validDate } from './voice-packs.mjs';
 import { MISS_OPTIONAL, checkDirectMissForbidden, checkMissPropsShape, checkPropsCopy } from './story-props.mjs';
+import { scenePack, artView, without, checkSheetShapes, checkSheetCopy } from './story-sheets.mjs';
 
 export const CALM = 'Take all the time you need. Now you can move things in the picture.';
 // Approved Beeper caption and spoken pairs in playback order, including both hints.
@@ -43,7 +44,8 @@ function themeOf({ lesson, options }, fail, note) {
 }
 
 function artShape(art, where, assets, fail) {
-  if (!fields(rule(fail, 'S12'), where, art, ['backdrop', 'layers'], ['description', 'motion'])) return;
+  // The sheets of an art, its stage and its icons are rules V1 to V10 (story-sheets.mjs).
+  if (!fields(rule(fail, 'S12'), where, artView(art), ['backdrop', 'layers'], ['description', 'motion'])) return;
   if (!isText(art.description, 1200) || art.description.trim().length < 20) fail('S11', `${where}: describe the picture in at least 20 characters`);
   if (!assets.has(art.backdrop) || !isList(art.layers, 0, 40) || !art.layers.every(key => assets.has(key))) {
     fail('S12', `${where}: unknown picture or layer in this theme`);
@@ -60,7 +62,8 @@ function narrationShape(n, clip, fail) {
 }
 
 function storyShape(lesson, story, assets, fail) {
-  if (!fields(rule(fail, 'S1'), 'story', story, ['id', 'title', 'skill', 'namedIdea', 'scenes', 'calmLine', 'grownupTip'])) return;
+  // `marks` anywhere but on a miss is rule V7; it is named there, not here.
+  if (!fields(rule(fail, 'S1'), 'story', without(story, ['marks']), ['id', 'title', 'skill', 'namedIdea', 'scenes', 'calmLine', 'grownupTip'])) return;
   if (!isText(story.grownupTip, 800)) fail('Q3', 'grownupTip must be plain text');
   if (!idOk(story.id) || !isText(story.title, 120) || !isText(story.skill, 400) ||
       !isText(story.namedIdea, 120) || !phrase(story.namedIdea) || !isList(story.scenes, 2, 8)) {
@@ -82,7 +85,7 @@ function storyShape(lesson, story, assets, fail) {
   for (const [i, scene] of story.scenes.entries()) {
     const id = `scene-${i + 1}`;
     const clip = prefix + id;
-    if (!fields(rule(fail, 'S4'), clip, scene, ['id', 'art', 'narration', 'action'], ['miss'])) continue;
+    if (!fields(rule(fail, 'S4'), clip, without(scene, ['marks']), ['id', 'art', 'narration', 'action'], ['miss'])) continue;
     if (scene.id !== id) fail('S1', `expected ${id} in order`);
     artShape(scene.art, clip, assets, fail);
     narrationShape(scene.narration, clip, fail);
@@ -200,13 +203,16 @@ export function checkStories(ctx, report) {
     return fail('S1', 'expected 1 to 3 stories with distinct ids');
   }
   const assets = themeOf(ctx, fail, note);
+  const pack = scenePack(ctx, fail);
   for (const story of lesson.stories) storyShape(lesson, story, assets, fail);
+  checkSheetShapes(lesson, pack, fail);
   if (invalid) return;
   const blocks = Object.values(lesson.teaching).flat();
   const passages = protectedText(blocks);
   const passageIds = new Set(blocks.filter(b => b.kind === 'passage').map(b => b.id));
   const questions = new Set();
   for (const story of lesson.stories) checkCopy(ctx, story, assets, passages, questions, fail, note);
+  checkSheetCopy(ctx, pack, passages, fail);
   for (const item of ctx.items.values()) {
     if ('passageId' in item && !passageIds.has(item.passageId)) fail('S18', `${item.identity}: missing reading passage`);
     if ('optionPictures' in item && !questions.has(item)) fail('S19', `${item.identity}: optionPictures is for story questions only`);

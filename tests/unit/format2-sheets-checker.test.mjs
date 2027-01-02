@@ -1,0 +1,552 @@
+// The lesson checker's rules for picture sheets, help icons, marks and placed pictures: V1 to V10
+// and the forbidden-field scan (tools/lesson/story-sheets.mjs; FORMAT2-SPEC-ELA-VISUALS-WIRING v3,
+// sections 3.7, 4.1, 4.5, 5.3, 5.6 and 6.3).
+//
+// One invented TEST lesson that uses every new field cleanly, then one planted mistake at a time.
+// The pictures, their descriptions, anchors and the withheld caption are read from the reviewed
+// pack's own manifest, assets/scene-pictures/2-ela-fern-bend-guide/v1. A planted pack is a changed
+// copy of that manifest in a temporary folder. No browser, no server, no recording.
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { createHash } from 'node:crypto';
+import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { baseLesson, renderPages } from '../helpers/lesson-fixture.mjs';
+import { checkLesson, loadStandards, CHECKER } from '../../tools/lesson/check.mjs';
+import { CALM } from '../../tools/lesson/stories.mjs';
+import { sheetsOf, marksOf, projectMovableProps } from '../../api/src/stories.js';
+import { planMarks, sheetsOnScreen, readIcons } from '../../site/js/story-sheets.js';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const sha = (bytes) => createHash('sha256').update(bytes).digest('hex');
+const standards = loadStandards();
+const draft = { draftUnheard: true, standards };
+
+const PACK_ID = '2-ela-fern-bend-guide';
+const MANIFEST_BYTES = readFileSync(path.join(ROOT, 'assets/scene-pictures', PACK_ID, 'v1/manifest.json'));
+const MANIFEST = JSON.parse(MANIFEST_BYTES);
+const known = (key) => MANIFEST.pictures[key];
+const pic = (key) => ({ key, type: known(key).type, width: known(key).width, height: known(key).height });
+const alt = (key) => known(key).alt;
+const anchor = (key, name) => {
+  const { x, y, slots, stepX } = known(key).anchors[name];
+  return slots > 1 ? { on: 'anchor', name, x, y, slots, stepX } : { on: 'anchor', name, x, y, slots };
+};
+const CAPTION = known('bird-perch').withheld.text;
+
+const pass = (read) => { assert.deepEqual(read.problems, []); return read; };
+const refused = (read, rule, message) => {
+  assert.equal(read.identity, null, 'an invalid lesson folder was accepted');
+  const hit = read.problems.find((p) => p.rule === rule && (!message || message.test(p.message)));
+  assert.ok(hit, `expected ${rule}${message ? ` matching ${message}` : ''}, got ${JSON.stringify(read.problems)}`);
+};
+/** Only this rule speaks: a planted mistake is not also reported under another name. */
+const only = (read, rule) => {
+  refused(read, rule);
+  assert.deepEqual([...new Set(read.problems.map((p) => p.rule))], [rule], JSON.stringify(read.problems));
+};
+
+const narr = (clip, text) => ({ clip, text, speaker: 'guide' });
+const stage = (description) => ({ backdrop: 'backdrop', layers: ['guideIdle'], description });
+const plain = (description) => ({ backdrop: 'backdrop', layers: [], stage: 'plain', description });
+const MAP = () => ({ id: 'map', heading: 'Map', picture: pic('paths'), equivalent: alt('paths') });
+const GLOSSARY = () => ({ id: 'glossary', heading: 'Glossary', lines: ['Arch. A frame with a rounded top over a path.', 'Bark. The outside layer of a tree.', 'Path. A way to walk from place to place.'] });
+const GRAPH = () => ({ id: 'graph', heading: 'Graph', picture: pic('trips'), equivalent: alt('trips') });
+const desk = () => ({ ...stage('Three sheets lie on the desk, the same size, in this order: Map, Glossary, Graph.'), sheets: [MAP(), GLOSSARY(), GRAPH()] });
+const icons = () => ['map', 'glossary', 'graph'].map((sheet) => ({ sheet, picture: pic(`icon-${sheet}`), equivalent: alt(`icon-${sheet}`) }));
+const props = (movableItems, spots, marks) => ({
+  interactionMode: 'inventory-transfer', operations: ['move'], movableItems, spots, marks,
+  accessibleView: { announceMode: 'neutral-action-only', neverAnnounceTotals: true },
+});
+const POINTER = () => [{ id: 'pointer', label: 'Pointer', kind: 'piece' }];
+const spot = (id, label, capacity = 1) => ({ id, label, capacity });
+
+function scenes() {
+  const ask = (i, text, questionId, art, miss) => ({ id: `scene-${i}`, art, narration: narr(`scene-${i}`, text), action: { kind: 'question', questionId }, miss: { narration: narr(`scene-${i}-hint`, 'Take another look at the desk.'), labels: null, ...miss } });
+  return [
+    { id: 'scene-1', art: stage('A guide stands beside a tidy wooden desk.'), narration: narr('scene-1', 'Come over to the desk.'), action: { kind: 'tap', label: 'Walk over' } },
+    ask(2, 'A visitor has a question for the desk.', 'story-helper', desk(), {
+      art: { ...stage('All three helpers wait on the desk for this question.'), icons: icons() },
+      pictureAfterMiss: 'All three helpers stay on the desk, the same size.',
+      pictureThatStays: 'All three helpers stay, each with a small picture of its job.',
+      childCanMove: 'The question, next to a helper.',
+      ...props([{ id: 'question', label: 'Visitor question', kind: 'note' }],
+        [spot('map', 'Map spot'), spot('glossary', 'Glossary spot'), spot('graph', 'Graph spot')],
+        ['map', 'glossary', 'graph'].map((id) => ({ spot: id, sheet: id, target: { on: 'heading' } }))),
+    }),
+    ask(3, 'The visitor points at one word.', 'story-meaning', desk(), {
+      art: stage('The glossary waits on the desk with the map and the graph.'),
+      pictureAfterMiss: 'The glossary stays on the desk, and the choices wait below.',
+      pictureThatStays: 'The glossary stays, with its three entries.',
+      childCanMove: 'The pointer, onto a glossary entry.',
+      ...props(POINTER(), [spot('arch', 'Arch entry'), spot('bark', 'Bark entry'), spot('path', 'Path entry')],
+        ['arch', 'bark', 'path'].map((id, index) => ({ spot: id, sheet: 'glossary', target: { on: 'line', index } }))),
+    }),
+    ask(4, 'A new picture is on the desk.', 'story-covered',
+      { ...plain('One picture lies on the desk with a strip over its words.'), sheets: [{ id: 'bird', picture: pic('bird-perch'), equivalent: alt('bird-perch'), covered: true }] }, {
+        art: { backdrop: 'backdrop', layers: [], description: 'The picture waits on the desk with its strip in place.' },
+        pictureAfterMiss: 'The picture stays, and the choices wait below.',
+        pictureThatStays: 'The picture stays, just as it was.',
+        childCanMove: 'The pointer, on the picture.',
+        ...props(POINTER(), [spot('head', 'Head spot'), spot('tail', 'Tail spot'), spot('arch', 'Arch spot')],
+          ['head', 'tail', 'arch'].map((name) => ({ spot: name, sheet: 'bird', target: anchor('bird-perch', name) }))),
+      }),
+    ask(5, 'Now the strip is gone.', 'story-reveal',
+      { ...plain('The same picture lies on the desk, and now its words show.'), sheets: [{ id: 'bird', picture: pic('bird-perch'), equivalent: alt('bird-perch'), caption: CAPTION }] }, {
+        art: { backdrop: 'backdrop', layers: [], description: 'The picture and its words wait on the desk.' },
+        pictureAfterMiss: 'The picture and the words under it stay, and the choices wait below.',
+        pictureThatStays: 'The picture stays, with its words under it.',
+        childCanMove: 'The pointer, on the picture or on the words.',
+        ...props(POINTER(), [spot('picture', 'Picture spot'), spot('words', 'Words spot')],
+          [{ spot: 'picture', sheet: 'bird', target: { on: 'picture' } }, { spot: 'words', sheet: 'bird', target: { on: 'caption' } }]),
+      }),
+    ask(6, 'One more sheet is left.', 'story-rows',
+      { ...stage('One graph lies on the desk by itself.'), sheets: [{ id: 'graph', picture: pic('trips'), equivalent: alt('trips') }] }, {
+        art: stage('The graph waits on the desk with all of its rows.'),
+        pictureAfterMiss: 'The graph stays, with its moss row and its bark row.',
+        pictureThatStays: 'The graph stays, with its rows and its scale.',
+        childCanMove: 'Counters, onto the rows.',
+        ...props([1, 2, 3, 4, 5, 6, 7, 8].map((n) => ({ id: `counter-${n}`, label: `Counter ${n}`, kind: 'piece' })),
+          [spot('moss', 'Moss row', 4), spot('bark', 'Bark row', 4)],
+          [{ spot: 'moss', sheet: 'graph', target: anchor('trips', 'moss-row') }, { spot: 'bark', sheet: 'graph', target: anchor('trips', 'bark-row') }]),
+      }),
+    { id: 'scene-7', art: stage('The guide waves beside the tidy desk.'), narration: narr('scene-7', 'You used a text feature!'), action: { kind: 'continue', label: 'Go to practice' } },
+  ];
+}
+const choose = (id, prompt, labels) => ({ id, type: 'choose-one', prompt, data: { options: labels.map((label, i) => ({ id: 'abc'[i], label })) } });
+const QUESTIONS = () => [
+  [choose('story-helper', 'A visitor asks how to get from the gate to the arch. Which helper fits?', ['Map', 'Glossary', 'Graph']), 'a'],
+  [choose('story-meaning', 'What does arch mean here?', ['A frame with a rounded top over a path', 'The outside layer of a tree', 'A way to walk from place to place']), 'a'],
+  [choose('story-covered', 'Look at the bird panel. What does the picture show?', ['The bird holds one short twig in its beak.', 'The bird holds two long stems in its beak.', 'The bird holds a round seed in its beak.']), 'b'],
+  [choose('story-reveal', 'Read the words under the bird picture. What new time detail do they add?', ['At dawn', 'At noon', 'At sunset']), 'a'],
+  [{ id: 'story-rows', type: 'number-entry', prompt: 'How many more trips did bark come on than moss?', data: { maxDigits: 2 } }, { is: 1 }],
+];
+const PASSAGE = 'Title: River Otters\nMap: A star marks the otter den.\nGraph: Otters Seen Each Day. Monday, 2. Tuesday, 4. Wednesday, 1.';
+
+/**
+ * The clean TEST lesson in a temporary folder, after `change`. `pack`, when given, changes a copy of
+ * the real manifest, which the check then reads in place of the real one; the lesson's pin follows
+ * the copy's hash unless `repin` is false.
+ */
+function fixture(t, change = () => {}, { pack = null, repin = true } = {}) {
+  const root = mkdtempSync(path.join(tmpdir(), 'gek-sheets-checker-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const dir = path.join(root, 'v3');
+  const f = baseLesson();
+  const { lesson: l, key: k } = f;
+  const original = structuredClone(l);
+  original.teaching.goal[0].text = 'before '.repeat(300);
+  delete l.themeExempt;
+  delete l.video;
+  l.theme = { themeId: 'robots-and-inventors', version: 1, manifestSha256: sha(readFileSync(path.join(ROOT, 'assets/themes/robots-and-inventors/v1/theme.json'))) };
+  l.format = k.format = 2;
+  l.version = k.version = 3;
+  l.cartoon = null;
+  let options = draft;
+  let manifestBytes = MANIFEST_BYTES;
+  if (pack) {
+    const copy = structuredClone(MANIFEST);
+    pack(copy);
+    manifestBytes = Buffer.from(JSON.stringify(copy, null, 2));
+    mkdirSync(path.join(root, 'packs', PACK_ID, 'v1'), { recursive: true });
+    writeFileSync(path.join(root, 'packs', PACK_ID, 'v1/manifest.json'), manifestBytes);
+    options = { ...draft, scenePictures: path.join(root, 'packs') };
+  }
+  l.scenePictures = { packId: PACK_ID, version: 1, manifestSha256: sha(repin ? manifestBytes : MANIFEST_BYTES), protected: ['bird-perch'] };
+  const covers = [...Object.values(l.worksheet).flat(), 'check-pool', 'c-m1', 'c-w1', 'c-f1'];
+  l.teaching = {
+    goal: [{ id: 'goal', kind: 'text', text: 'Use the parts of a page.' }],
+    teach: [{ id: 'idea', kind: 'text', text: 'A page has helpers.', covers },
+      { id: 'w-page', kind: 'passage', text: PASSAGE, pictures: [{ picture: pic('otter-graph'), equivalent: alt('otter-graph'), dataIn: { block: 'w-page', line: 2 } }] }],
+    worked: [{ id: 'w-graph', kind: 'step', text: 'Bats in the Cave: May, 6. June, 4. July, 9. July had the most.', pictures: [{ picture: pic('bat-graph'), equivalent: alt('bat-graph'), dataIn: { block: 'w-graph' } }] }],
+  };
+  const story = { id: 'desk', title: 'The field guide desk', skill: 'TEST skill', namedIdea: 'text feature', scenes: scenes(), grownupTip: 'Ask which helper your child used.', calmLine: narr('calm', CALM) };
+  l.stories = [story];
+  const q = {};
+  for (const [question, answer] of QUESTIONS()) {
+    q[question.id] = question;
+    l.questions.push(question);
+    k.entries[question.id] = { answer, explanation: 'TEST explanation for the grown-up.' };
+  }
+  const [, helper, meaning, covered, reveal, rows] = story.scenes;
+  change({ l, k, story, q, original, helper, meaning, covered, reveal, rows, page: l.teaching.teach[1], graphStep: l.teaching.worked[0] });
+  Object.assign(original, { lessonId: l.lessonId, grade: l.grade, subject: l.subject, version: 2 });
+  mkdirSync(path.join(root, 'v2'));
+  writeFileSync(path.join(root, 'v2/lesson.json'), JSON.stringify(original));
+  mkdirSync(path.join(dir, 'print'), { recursive: true });
+  for (const [name, value] of Object.entries({ 'lesson.json': JSON.stringify(l), 'key.json': JSON.stringify(k), ...renderPages(f) })) writeFileSync(path.join(dir, name), value);
+  return { dir, l, check: (more = {}) => checkLesson(dir, { ...options, ...more }) };
+}
+
+test('the checker is gek-lesson-check/6: one raise for the props rules and the sheet rules together', () => {
+  assert.equal(CHECKER, 'gek-lesson-check/6');
+});
+
+test('a lesson that uses every new field cleanly passes, and a second check gives the same identity', (t) => {
+  const { check } = fixture(t);
+  const read = pass(check());
+  assert.equal(pass(check()).identity, read.identity);
+});
+
+test('what the checker passes, the server sends whole and the page draws', (t) => {
+  const { l, check } = fixture(t);
+  pass(check());
+  let marked = 0;
+  for (const scene of l.stories[0].scenes) {
+    const { sheets = [], stage: plainStage } = scene.art;
+    assert.deepEqual(sheetsOf(scene.art), { ...(plainStage ? { stage: 'plain' } : {}), ...(sheets.length ? { sheets } : {}) }, `${scene.id}: the server drops nothing of the scene's sheets`);
+    if (!scene.miss) continue;
+    const help = sheetsOf(scene.miss.art, { help: true, misses: 2 });
+    assert.deepEqual(help, scene.miss.art.icons ? { icons: scene.miss.art.icons } : {}, `${scene.id}: the server drops nothing of the help icons`);
+    assert.deepEqual(marksOf(scene.miss), scene.miss.marks, `${scene.id}: the server drops no mark`);
+    const onScreen = sheetsOnScreen(scene.art, scene.miss.art, l.scenePictures);
+    if (help.icons) assert.equal(readIcons(help, onScreen, l.scenePictures).length, help.icons.length, `${scene.id}: the page keeps every icon`);
+    const plan = planMarks(onScreen, marksOf(scene.miss), projectMovableProps(scene.miss));
+    assert.ok(plan, `${scene.id}: the page has a place for every mark`);
+    assert.equal(plan.length, scene.miss.spots.length);
+    marked += plan.length;
+  }
+  assert.equal(marked, 13);
+});
+
+test('backward compatibility: the 6 committed Format 2 v3 lessons still pass --draft-unheard', () => {
+  for (const rel of ['grade-2/ela/m3-l01', 'grade-2/math/m1-l01', 'grade-2/math/m2-l01', 'grade-2/math/m2-l04', 'grade-2/math/m3-l05', 'grade-2/math/m4-l03']) {
+    const read = checkLesson(path.join(ROOT, 'content/lessons', rel, 'v3'), { ...draft, baseline: path.join(ROOT, 'content/lessons', rel, 'v2') });
+    assert.deepEqual(read.problems, [], rel);
+  }
+});
+
+test('a lesson with text cards and no pack needs no pin; a picture without a pin is refused (V2)', (t) => {
+  const cards = ({ l, helper, meaning, covered, reveal, rows, page, graphStep }) => {
+    delete l.scenePictures;
+    delete page.pictures;
+    delete graphStep.pictures;
+    for (const scene of [helper, meaning, covered, reveal, rows]) {
+      scene.art = { ...stage(scene.art.description), sheets: [GLOSSARY()] };
+      scene.miss.art = stage(scene.miss.art.description);
+      for (const name of ['movableItems', 'spots', 'marks', 'interactionMode', 'operations', 'accessibleView']) delete scene.miss[name];
+    }
+  };
+  pass(fixture(t, cards).check());
+  only(fixture(t, (f) => { cards(f); f.helper.art.sheets = [MAP()]; }).check(), 'V2');
+});
+
+// One planted mistake in each row: [rule, what was planted, the change, the pack change if any].
+const cases = [
+  // V1: the pin and the pack.
+  ['V1', 'no manifestSha256 in the pin', ({ l }) => { delete l.scenePictures.manifestSha256; }, null, /is missing/],
+  ['V1', 'no packId in the pin', ({ l }) => { delete l.scenePictures.packId; }, null, /is missing/],
+  ['V1', 'no version in the pin', ({ l }) => { delete l.scenePictures.version; }, null, /is missing/],
+  ['V1', 'a fifth field in the pin', ({ l }) => { l.scenePictures.latest = true; }],
+  ['V1', 'the pin is a text', ({ l }) => { l.scenePictures = 'latest'; }],
+  ['V1', 'a version that is not a whole number', ({ l }) => { l.scenePictures.version = 'latest'; }, null, /exact packId/],
+  ['V1', 'a hash that is not the manifest\'s', ({ l }) => { l.scenePictures.manifestSha256 = '0'.repeat(64); }],
+  ['V1', 'a pack version that is not on this computer', ({ l }) => { l.scenePictures.version = 2; }, null, /cannot read/],
+  ['V1', 'a pack id that climbs out of the folder', ({ l }) => { l.scenePictures.packId = '../themes'; }, null, /exact packId/],
+  ['V1', 'protected names a key the pack does not hold', ({ l }) => { l.scenePictures.protected = ['bird-nest']; }],
+  ['V1', 'protected is an empty list', ({ l }) => { l.scenePictures.protected = []; }],
+  ['V1', 'protected lists five keys', ({ l }) => { l.scenePictures.protected = ['bird-perch', 'perch-line', 'paths', 'trips', 'basket']; }],
+  ['V1', 'protected names one key twice', ({ l }) => { l.scenePictures.protected = ['bird-perch', 'bird-perch']; }],
+  // V2: a picture against the pack.
+  ['V2', 'a sheet picture the pack does not hold', ({ helper }) => { helper.art.sheets[0].picture.key = 'paths-two'; }],
+  ['V2', 'a width that is not the pack\'s', ({ helper }) => { helper.art.sheets[0].picture.width = 321; }],
+  ['V2', 'a height that is not the pack\'s', ({ helper }) => { helper.art.sheets[0].picture.height = 300; }],
+  ['V2', 'a type that is not the pack\'s', ({ helper }) => { helper.art.sheets[0].picture.type = 'webp'; }],
+  ['V2', 'a type the page never draws', ({ helper }) => { helper.art.sheets[0].picture.type = 'png'; }, null, /exactly key, type/],
+  ['V2', 'a picture with a fifth field', ({ helper }) => { helper.art.sheets[0].picture.src = 'paths.svg'; }],
+  ['V2', 'a picture given as its key alone', ({ helper }) => { helper.art.sheets[0].picture = 'paths'; }],
+  ['V2', 'an icon shown as a sheet', ({ rows }) => { rows.art.sheets[0] = { id: 'graph', picture: pic('icon-graph'), equivalent: alt('icon-graph') }; rows.miss.marks = [{ spot: 'moss', sheet: 'graph', target: { on: 'picture' } }]; rows.miss.spots = [spot('moss', 'Moss row', 1)]; }],
+  ['V2', 'a help icon that is a map, not an icon', ({ helper }) => { helper.miss.art.icons[0] = { sheet: 'map', picture: pic('otter-map'), equivalent: alt('otter-map') }; }],
+  ['V2', 'a help icon the pack does not hold', ({ helper }) => { helper.miss.art.icons[0].picture.key = 'icon-compass'; }],
+  ['V2', 'a placed picture the pack does not hold', ({ graphStep }) => { graphStep.pictures[0].picture.key = 'bat-chart'; }],
+  // V3: the words of a picture.
+  ['V3', 'one character changed in a sheet\'s equivalent', ({ helper }) => { helper.art.sheets[0].equivalent = alt('paths').replace('north', 'North'); }],
+  ['V3', 'a full stop dropped from a sheet\'s equivalent', ({ helper }) => { helper.art.sheets[0].equivalent = alt('paths').slice(0, -1); }],
+  ['V3', 'a picture sheet with no equivalent', ({ helper }) => { delete helper.art.sheets[0].equivalent; }, null, /needs its words/],
+  ['V3', 'another picture\'s words on a sheet', ({ helper }) => { helper.art.sheets[0].equivalent = alt('otter-map'); }],
+  ['V3', 'an icon described in the lesson\'s own words', ({ helper }) => { helper.miss.art.icons[0].equivalent = 'A small picture of a map.'; }],
+  ['V3', 'an equivalent that is a number', ({ helper }) => { helper.miss.art.icons[0].equivalent = 7; }, null, /5 to 600/],
+  ['V3', 'a placed picture with changed words', ({ graphStep }) => { graphStep.pictures[0].equivalent += ' May has 6.'; }],
+  // V4: the sheets of one scene.
+  ['V4', 'four sheets', ({ helper }) => { helper.art.sheets.push({ id: 'extra', heading: 'Extra', lines: ['One more card.'] }); }],
+  ['V4', 'an empty list of sheets', ({ meaning }) => { meaning.art.sheets = []; meaning.miss.marks = undefined; delete meaning.miss.marks; }],
+  ['V4', 'sheets that is not a list', ({ helper }) => { helper.art.sheets = { map: MAP() }; }],
+  ['V4', 'two sheets with one id', ({ helper }) => { helper.art.sheets[1].id = 'map'; }],
+  ['V4', 'an id with a capital letter', ({ helper }) => { helper.art.sheets[1].id = 'Glossary'; }],
+  ['V4', 'a sheet with neither a picture nor lines', ({ helper }) => { delete helper.art.sheets[1].lines; }],
+  ['V4', 'a sheet with a picture and lines', ({ helper }) => { helper.art.sheets[0].lines = ['A line under the map.']; }],
+  ['V4', 'two picture sheets, one with no heading', ({ helper }) => { delete helper.art.sheets[2].heading; }],
+  ['V4', 'a heading of 25 characters', ({ helper }) => { helper.art.sheets[1].heading = 'G'.repeat(25); }],
+  ['V4', 'seven lines on a card', ({ helper }) => { helper.art.sheets[1].lines = [1, 2, 3, 4, 5, 6, 7].map((n) => `Card line number ${n}.`); }],
+  ['V4', 'a line of 121 characters', ({ helper }) => { helper.art.sheets[1].lines[0] = 'a'.repeat(121); }],
+  ['V4', 'a line that is an object', ({ helper }) => { helper.art.sheets[1].lines[0] = { text: 'Arch.' }; }],
+  ['V4', 'a caption of 121 characters', ({ helper }) => { helper.art.sheets[0].caption = 'c'.repeat(121); }],
+  ['V4', 'a caption on a text card', ({ helper }) => { helper.art.sheets[1].caption = 'Words from the desk.'; }],
+  ['V4', 'covered on a text card', ({ helper }) => { helper.art.sheets[1].covered = true; }],
+  ['V4', 'covered: false', ({ covered }) => { covered.art.sheets[0].covered = false; }],
+  ['V4', 'covered: "yes"', ({ covered }) => { covered.art.sheets[0].covered = 'yes'; }],
+  ['V4', 'a field the format does not have', ({ helper }) => { helper.art.sheets[0].longDesc = 'A longer description for adults.'; }],
+  ['V4', 'more than three sheets in help art', ({ helper }) => { helper.miss.art.sheets = [1, 2, 3, 4].map((n) => ({ id: `card-${n}`, lines: [`Help card number ${n}.`] })); helper.miss.art.icons = undefined; delete helper.miss.art.icons; }],
+  ['V4', 'a placed picture on a block with no text', ({ l, graphStep }) => { l.teaching.goal.push({ id: 'points', kind: 'list', items: ['One point.'], pictures: graphStep.pictures }); delete graphStep.pictures; }],
+  ['V4', 'four pictures on one block', ({ graphStep }) => { graphStep.pictures = ['bat-graph', 'bat-map', 'bat-roost-photo', 'bat-ears-illustration'].map((key) => ({ picture: pic(key), equivalent: alt(key) })); }],
+  // V5: one printed source, one place.
+  ['V5', 'the description repeats a glossary line', ({ meaning }) => { meaning.art.description += ' Bark. The outside layer of a tree.'; }],
+  ['V5', 'the description repeats one sentence of a glossary line inside a sentence', ({ meaning }) => { meaning.art.description = 'The card says a way to walk from place to place, and two more things.'; }],
+  ['V5', 'the help description repeats the scene\'s description', ({ meaning }) => { meaning.miss.art.description = meaning.art.description; }],
+  ['V5', 'a help cue repeats the help description', ({ meaning }) => { meaning.miss.pictureAfterMiss = meaning.miss.art.description; }],
+  ['V5', 'two help cues say the same sentence', ({ meaning }) => { meaning.miss.pictureThatStays = meaning.miss.pictureAfterMiss; }],
+  ['V5', 'the description repeats the picture\'s words', ({ helper }) => { helper.art.description += ` ${alt('paths')}`; }],
+  ['V5', 'the question repeats a caption', ({ rows, q }) => { rows.art.sheets[0].caption = 'Trips on one spring day.'; q['story-rows'].prompt = 'Trips on one spring day. How many more trips did bark come on than moss?'; }],
+  ['V5', 'help art repeats the scene\'s own card', ({ meaning }) => { meaning.miss.art.sheets = [GLOSSARY()]; }],
+  ['V5', 'a card repeats a line of another card', ({ helper }) => { helper.art.sheets[0] = { id: 'map', heading: 'Map', lines: ['Path. A way to walk from place to place.'] }; helper.miss.art.icons.shift(); }],
+  ['V5', 'the same picture on two sheets', ({ helper }) => { helper.art.sheets[2] = { ...MAP(), id: 'graph', heading: 'Graph' }; }],
+  ['V5', 'one choice repeats a glossary line and the others do not', ({ q }) => { q['story-meaning'].data.options[1].label = 'The skin of a tree'; }],
+  ['V5', 'the choices repeat the glossary lines out of order', ({ q }) => { q['story-meaning'].data.options.reverse(); }],
+  ['V5', 'a choice repeats a caption', ({ rows, q, k }) => { rows.art.sheets[0].caption = 'Trips on one spring day.'; q['story-rows'] = Object.assign(q['story-rows'], choose('story-rows', 'Which row is longer, moss or bark?', ['Moss', 'Bark', 'Trips on one spring day.'])); k.entries['story-rows'].answer = 'b'; }],
+  ['V5', 'a choice repeats the picture\'s words', ({ q }) => { q['story-covered'].data.options[1].label = 'Two long yellow stems cross between the tips of its beak.'; }],
+  ['V5', 'a picture placed twice on one block', ({ graphStep }) => { graphStep.pictures.push(structuredClone(graphStep.pictures[0])); }],
+  // V6: the covered picture and its caption.
+  ['V6', 'covered with a caption', ({ covered }) => { covered.art.sheets[0].caption = CAPTION; }, null, /never both/],
+  ['V6', 'a caption on the covered scene', ({ covered }) => { delete covered.art.sheets[0].covered; covered.art.sheets[0].caption = CAPTION; }],
+  ['V6', 'a different caption', ({ reveal }) => { reveal.art.sheets[0].caption = 'A wren brings dry grass to the arch at noon.'; }],
+  ['V6', 'the caption with its full stop gone', ({ reveal }) => { reveal.art.sheets[0].caption = CAPTION.slice(0, -1); }],
+  ['V6', 'the caption on perch-line in a second scene (the family count)', ({ rows }) => { rows.art = { ...plain(rows.art.description), sheets: [{ id: 'graph', picture: pic('perch-line'), equivalent: alt('perch-line'), caption: CAPTION }] }; rows.miss.art.layers = []; rows.miss.marks = [{ spot: 'moss', sheet: 'graph', target: { on: 'picture' } }]; rows.miss.spots = [spot('moss', 'Moss row', 1)]; }, null, /2 scenes show/],
+  ['V6', 'no scene reveals the caption', ({ reveal }) => { delete reveal.art.sheets[0].caption; reveal.art.sheets[0].covered = true; reveal.miss.marks[1] = { spot: 'words', sheet: 'bird', target: anchor('bird-perch', 'head') }; reveal.miss.marks[0].target = anchor('bird-perch', 'tail'); }, null, /no scene shows/],
+  ['V6', 'a different valid pack picture, paths, swapped into the covered scene with no cover', ({ covered }) => { covered.art.sheets[0] = { id: 'bird', picture: pic('paths'), equivalent: alt('paths') }; covered.miss.marks = covered.miss.marks.map((m) => ({ ...m, target: { on: 'picture' } })).slice(0, 1); covered.miss.spots = covered.miss.spots.slice(0, 1); }, null, /directly before the reveal/],
+  ['V6', 'the covered scene\'s sheet removed', ({ covered }) => { delete covered.art.sheets; delete covered.miss.marks; }, null, /directly before the reveal/],
+  ['V6', 'the cover removed from the covered scene', ({ covered }) => { delete covered.art.sheets[0].covered; }, null, /show it covered/],
+  ['V6', 'perch-line, covered, before a bird-perch reveal', ({ covered }) => { covered.art.sheets[0] = { id: 'bird', picture: pic('perch-line'), equivalent: alt('perch-line'), covered: true }; covered.miss.marks = covered.miss.marks.map((m) => ({ ...m, target: anchor('perch-line', m.target.name) })); }, null, /directly before the reveal/],
+  ['V6', 'a second sheet beside the covered picture', ({ covered }) => { covered.art.sheets.push({ id: 'note', lines: ['A card beside the picture.'] }); }, null, /directly before the reveal/],
+  ['V6', 'a second sheet beside the reveal', ({ reveal }) => { reveal.art.sheets[0].heading = 'Bird'; reveal.art.sheets.push({ id: 'note', heading: 'Note', lines: ['A card beside the picture.'] }); }, null, /directly before the reveal/],
+  ['V6', 'the reveal with nothing covered before it', ({ story, covered, reveal }) => { story.scenes[3] = reveal; story.scenes[4] = covered; for (const [i, scene] of [[3, reveal], [4, covered]]) { scene.id = `scene-${i + 1}`; scene.narration.clip = `scene-${i + 1}`; scene.miss.narration.clip = `scene-${i + 1}-hint`; } }, null, /directly before the reveal/],
+  ['V6', 'withheld removed from perch-line only', () => {}, (m) => { delete m.pictures['perch-line'].withheld; }],
+  ['V6', 'withheld removed from both drawings, with the manifest hash and the pin updated to match', () => {}, (m) => { delete m.pictures['bird-perch'].withheld; delete m.pictures['perch-line'].withheld; }],
+  ['V6', 'perch-line given different withheld words', () => {}, (m) => { m.pictures['perch-line'].withheld.words = ['wren']; }],
+  ['V6', 'withheld removed from perch-line, and the lesson no longer lists the family', ({ l }) => { delete l.scenePictures.protected; }, (m) => { delete m.pictures['perch-line'].withheld; }],
+  ['V6', 'covered on a picture that is not protected', ({ rows }) => { rows.art.sheets[0].covered = true; }],
+  ['V6', 'help art with its own sheets in the covered scene', ({ covered }) => { covered.miss.art.sheets = [{ id: 'card', lines: ['A card for help.'] }]; covered.miss.marks = [{ spot: 'head', sheet: 'card', target: { on: 'line', index: 0 } }]; covered.miss.spots = covered.miss.spots.slice(0, 1); }, null, /no sheets of its own/],
+  ['V6', 'the protected picture shown by help', ({ rows }) => { rows.miss.art.sheets = [{ id: 'graph', picture: pic('bird-perch'), equivalent: alt('bird-perch'), covered: true }]; rows.miss.marks = [{ spot: 'moss', sheet: 'graph', target: { on: 'picture' } }]; rows.miss.spots = [spot('moss', 'Moss row', 1)]; }, null, /never shown by help/],
+  ['V6', '"at dawn" added to the covered scene\'s hint', ({ covered }) => { covered.miss.narration.text = 'Think about what happens at dawn.'; }],
+  ['V6', '"at dawn" in the covered question\'s own hint', ({ q }) => { q['story-covered'].hint = 'Think about what happens at dawn.'; }],
+  ['V6', '"wren" added to a spot label', ({ covered }) => { covered.miss.spots[0].label = 'Wren head spot'; }],
+  ['V6', '"grass" in a choice of the covered question', ({ q }) => { q['story-covered'].data.options[1].label = 'The bird holds two long grass stems in its beak.'; }],
+  ['V6', '"Dawn" with a capital and a comma in the covered scene\'s narration', ({ covered }) => { covered.narration.text = 'Dawn, and a new picture is on the desk.'; }],
+  ['V6', 'a withheld word only in the spoken form', ({ covered }) => { covered.narration.spoken = 'A new picture from the morning is on the desk.'; }],
+  ['V6', 'a withheld word in a piece label', ({ covered }) => { covered.miss.movableItems[0].label = 'Sunrise pointer'; }],
+  ['V6', 'a withheld word in the story\'s grown-up tip', ({ story }) => { story.grownupTip = 'Ask what the wren carries.'; }],
+  ['V6', 'a withheld word in a help cue of the covered scene', ({ covered }) => { covered.miss.childCanMove = 'The pointer, on the grass.'; }],
+  ['V6', 'the caption sentence also in the grown-up tip', ({ story }) => { story.grownupTip = `The words say: ${CAPTION}`; }],
+  ['V6', 'the caption sentence also in the reveal\'s hint', ({ q }) => { q['story-reveal'].hint = `The words say: ${CAPTION}`; }, null, /2 times/],
+  ['V6', 'the withheld caption as a glossary line', ({ helper }) => { helper.art.sheets[1].lines[2] = CAPTION; }, null, /holds the withheld caption/],
+  ['V6', 'the withheld caption under another picture', ({ rows }) => { rows.art.sheets[0].caption = CAPTION; }, null, /holds the withheld caption/],
+  ['V6', 'the protected picture on a teaching block', ({ graphStep }) => { graphStep.pictures = [{ picture: pic('bird-perch'), equivalent: alt('bird-perch') }]; }],
+  // V7: what only help may hold, and where a mark may sit.
+  ['V7', 'icons in a scene\'s own art', ({ helper }) => { helper.art.icons = icons(); }],
+  ['V7', 'an icon on a sheet that is not on screen', ({ helper }) => { helper.miss.art.icons[0].sheet = 'cover'; }],
+  ['V7', 'two icons on one sheet', ({ helper }) => { helper.miss.art.icons[1].sheet = 'map'; }],
+  ['V7', 'four icons', ({ helper }) => { helper.miss.art.icons.push({ sheet: 'map', picture: pic('icon-title'), equivalent: alt('icon-title') }); }, null, /1 to 3 icons/],
+  ['V7', 'an icon with a fourth field', ({ helper }) => { helper.miss.art.icons[0].size = 40; }],
+  ['V7', 'icons with no sheet on screen', ({ helper }) => { delete helper.art.sheets; delete helper.miss.marks; }],
+  ['V7', 'marks on the scene', ({ helper }) => { helper.marks = helper.miss.marks; }],
+  ['V7', 'marks on the scene\'s art', ({ helper }) => { helper.art.marks = helper.miss.marks; }],
+  ['V7', 'marks on the help art', ({ helper }) => { helper.miss.art.marks = helper.miss.marks; }],
+  ['V7', 'marks on the story', ({ story, helper }) => { story.marks = helper.miss.marks; }],
+  ['V7', 'marks with no pieces and no spots', ({ helper }) => { for (const name of ['movableItems', 'spots', 'interactionMode', 'operations', 'accessibleView']) delete helper.miss[name]; }, null, /need movableItems and spots/],
+  ['V7', 'nine marks', ({ helper }) => { helper.miss.marks = Array.from({ length: 9 }, () => structuredClone(helper.miss.marks[0])); }, null, /1 to 8 marks/],
+  ['V7', 'an empty list of marks', ({ helper }) => { helper.miss.marks = []; }, null, /1 to 8 marks/],
+  ['V7', 'a mark with a fourth field', ({ helper }) => { helper.miss.marks[0].first = true; }],
+  ['V7', 'a mark that names no such spot', ({ helper }) => { helper.miss.marks[0].spot = 'desk'; }],
+  ['V7', 'a mark that names no such sheet', ({ helper }) => { helper.miss.marks[0].sheet = 'cover'; }],
+  ['V7', 'a target of an unknown kind', ({ helper }) => { helper.miss.marks[0].target = { on: 'corner' }; }],
+  ['V7', 'a heading target with a field it does not take', ({ helper }) => { helper.miss.marks[0].target.index = 0; }],
+  ['V7', 'a heading target on a sheet with no heading', ({ rows }) => { rows.miss.marks[0].target = { on: 'heading' }; rows.miss.spots[0].capacity = 1; }],
+  ['V7', 'a line target past the last line', ({ meaning }) => { meaning.miss.marks[2].target.index = 3; }],
+  ['V7', 'a line target with no index', ({ meaning }) => { delete meaning.miss.marks[2].target.index; }, null, /needs index/],
+  ['V7', 'a line target on a picture sheet', ({ meaning }) => { meaning.miss.marks[2].sheet = 'map'; }],
+  ['V7', 'a picture target on a text card', ({ meaning }) => { meaning.miss.marks[2].target = { on: 'picture' }; }],
+  ['V7', 'a caption mark in the covered scene', ({ covered }) => { covered.miss.marks[0].target = { on: 'caption' }; }],
+  ['V7', 'a caption target on a picture with no caption', ({ rows }) => { rows.miss.marks[0].target = { on: 'caption' }; rows.miss.spots[0].capacity = 1; }],
+  ['V7', 'an anchor the picture does not have', ({ covered }) => { covered.miss.marks[0].target.name = 'beak'; }],
+  ['V7', 'an anchor\'s x moved', ({ covered }) => { covered.miss.marks[0].target.x = 0.5; }],
+  ['V7', 'an anchor\'s y moved', ({ rows }) => { rows.miss.marks[0].target.y = 0.5; }],
+  ['V7', 'an anchor\'s step changed', ({ rows }) => { rows.miss.marks[0].target.stepX = 0.2; }],
+  ['V7', 'an anchor given fewer places than the pack gives it', ({ rows }) => { rows.miss.marks[0].target.slots = 2; rows.miss.spots[0].capacity = 2; }],
+  ['V7', 'a step on an anchor that holds one piece', ({ covered }) => { covered.miss.marks[0].target.stepX = 0.144; }],
+  ['V7', 'an anchor whose x is a text', ({ covered }) => { covered.miss.marks[0].target.x = '0.87'; }, null, /an anchor target is name/],
+  ['V7', 'an anchor target on a text card', ({ meaning }) => { meaning.miss.marks[2].target = anchor('trips', 'scale'); }, null, /no picture to hold an anchor/],
+  ['V7', 'the numbers of another picture\'s anchor', ({ covered }) => { covered.miss.marks[0].target = anchor('perch-line', 'head'); }],
+  ['V7', 'a spot that takes more pieces than its target holds', ({ helper }) => { helper.miss.movableItems.push({ id: 'second', label: 'Second question', kind: 'note' }); helper.miss.spots[0].capacity = 2; }],
+  ['V7', 'capacities of 5 on a row of four', ({ rows }) => { rows.miss.spots[0].capacity = 5; }],
+  ['V7', 'two marks on one target', ({ helper }) => { helper.miss.marks[1].sheet = 'map'; }],
+  ['V7', 'a spot with no mark', ({ helper }) => { helper.miss.marks.pop(); }],
+  ['V7', 'a spot with two marks', ({ helper }) => { helper.miss.marks[1].spot = 'map'; }],
+  ['V7', 'a spot with two marks, and no spot without one', ({ helper }) => { helper.miss.marks.push({ spot: 'map', sheet: 'glossary', target: { on: 'line', index: 0 } }); }, null, /more than one mark/],
+  ['V7', 'one sheet marked as a whole picture and at a point on it', ({ covered }) => { covered.miss.marks[0].target = { on: 'picture' }; }],
+  ['V7', 'a pointer the page would draw as a counter', ({ meaning }) => { meaning.miss.movableItems[0].id = 'arrow'; }],
+  // V8: a sheet's words are read in silence.
+  ['V8', 'a card line holds a passage sentence', ({ helper }) => { helper.art.sheets[1].lines[2] = 'Graph: Otters Seen Each Day.'; }],
+  ['V8', 'a caption holds a passage sentence', ({ rows }) => { rows.art.sheets[0].caption = 'Otters came on Monday, 2.'; }],
+  ['V8', 'the narration reads a glossary line', ({ meaning }) => { meaning.narration.text = 'Bark. The outside layer of a tree.'; }],
+  ['V8', 'the narration reads one sentence of a glossary line', ({ meaning }) => { meaning.narration.text = 'Is it a way to walk from place to place?'; }],
+  ['V8', 'only the spoken form reads a glossary line', ({ meaning }) => { meaning.narration.spoken = 'An arch is a frame with a rounded top over a path.'; }],
+  ['V8', 'the hint reads a glossary line', ({ meaning }) => { meaning.miss.narration.text = 'One card says the outside layer of a tree.'; }],
+  // V9: the plain stage.
+  ['V9', 'a stage that is not "plain"', ({ helper }) => { helper.art.stage = 'dim'; }],
+  ['V9', 'stage: true', ({ helper }) => { helper.art.stage = true; }],
+  ['V9', 'stage moved to the help art', ({ covered }) => { delete covered.art.stage; covered.miss.art.stage = 'plain'; }],
+  ['V9', 'stage also on the help art', ({ covered }) => { covered.miss.art.stage = 'plain'; }],
+  ['V9', 'stage left off the covered scene', ({ covered }) => { delete covered.art.stage; }],
+  ['V9', 'stage left off the reveal', ({ reveal }) => { delete reveal.art.stage; }],
+  ['V9', 'a layer on a plain stage', ({ covered }) => { covered.art.layers = ['guideIdle']; }],
+  ['V9', 'a backdrop layer added to the covered scene\'s help art', ({ covered }) => { covered.miss.art.layers = ['guideIdle']; }],
+  ['V9', 'an icon in the help of a plain-stage scene', ({ covered }) => { covered.miss.art.icons = [{ sheet: 'bird', picture: pic('icon-illustration'), equivalent: alt('icon-illustration') }]; }],
+  // V10: a graph's data, once.
+  ['V10', 'a graph whose description gives no value, on a story sheet', ({ rows }) => { rows.art.sheets[0] = { id: 'graph', picture: pic('bat-graph'), equivalent: alt('bat-graph') }; delete rows.miss.marks; }],
+  ['V10', 'the description states the graph\'s values again', ({ rows }) => { rows.art.description = 'The graph says Grass 4, Moss 2, and Bark 3.'; }],
+  ['V10', 'a help cue states the graph\'s values again', ({ rows }) => { rows.miss.pictureThatStays = 'Grass has 4, Moss has 2, and Bark has 3.'; }],
+  ['V10', 'the link removed from the bat graph', ({ graphStep }) => { delete graphStep.pictures[0].dataIn; }],
+  ['V10', 'the link removed from the otter graph', ({ page }) => { delete page.pictures[0].dataIn; }],
+  ['V10', 'the link pointed at the passage\'s map line', ({ page }) => { page.pictures[0].dataIn.line = 1; }],
+  ['V10', '"Tuesday, 4" changed to "Tuesday, 1"', ({ page }) => { page.text = page.text.replace('Tuesday, 4', 'Tuesday, 1'); }],
+  ['V10', 'one value left out of the linked line', ({ graphStep }) => { graphStep.text = 'Bats in the Cave: May, 6. July, 9. July had the most.'; }],
+  ['V10', 'two values swapped in the linked line', ({ graphStep }) => { graphStep.text = 'Bats in the Cave: May, 6. June, 9. July, 4. June had the most.'; }],
+  ['V10', 'the link pointed past the last line', ({ page }) => { page.pictures[0].dataIn.line = 3; }, null, /must be a line of the passage/],
+  ['V10', 'a passage link with no line', ({ page }) => { delete page.pictures[0].dataIn.line; }, null, /dataIn is \{/],
+  ['V10', 'a line on a link that is not in a passage', ({ graphStep }) => { graphStep.pictures[0].dataIn.line = 0; }],
+  ['V10', 'the link names another block', ({ graphStep }) => { graphStep.pictures[0].dataIn.block = 'w-page'; }],
+  ['V10', 'a link with a third field', ({ graphStep }) => { graphStep.pictures[0].dataIn.sentence = 2; }],
+  ['V10', 'a link on a picture that is not a graph', ({ graphStep }) => { graphStep.pictures = [{ picture: pic('bat-map'), equivalent: alt('bat-map'), dataIn: { block: 'w-graph' } }]; }],
+  ['V10', 'a link on a graph that states its own values', ({ graphStep }) => { graphStep.pictures = [{ picture: pic('trips'), equivalent: alt('trips'), dataIn: { block: 'w-graph' } }]; }],
+  ['V10', 'a graph that states its own values beside a line that states them too', ({ graphStep }) => { graphStep.text = 'Trips to the arch: Grass, 4. Moss, 2. Bark, 3.'; graphStep.pictures = [{ picture: pic('trips'), equivalent: alt('trips') }]; }],
+  ['V10', 'a graph whose pack description holds only some of its values', ({ graphStep }) => { graphStep.pictures[0].equivalent = 'Bar graph titled Bats in the Cave. May has 6.'; }, (m) => { m.pictures['bat-graph'].alt = 'Bar graph titled Bats in the Cave. May has 6.'; }],
+  // P-M3: no answer or marking field in a sheet, an icon, a mark or a placed picture (spec 5.6).
+  ['P-M3', 'key at sheets[0].key', ({ helper }) => { helper.art.sheets[0].key = 'paths'; }],
+  ['P-M3', 'key at icons[0].key', ({ helper }) => { helper.miss.art.icons[0].key = 'icon-map'; }],
+  ['P-M3', 'key at marks[0].key', ({ helper }) => { helper.miss.marks[0].key = 'map'; }],
+  ['P-M3', 'key at marks[0].target.key', ({ helper }) => { helper.miss.marks[0].target.key = 'map'; }],
+  ['P-M3', 'key at spots[0].key', ({ helper }) => { helper.miss.spots[0].key = 'map'; }],
+  ['P-M3', 'answer on a sheet', ({ helper }) => { helper.art.sheets[0].answer = true; }],
+  ['P-M3', 'answer inside a sheet\'s picture', ({ helper }) => { helper.art.sheets[0].picture.answer = true; }],
+  ['P-M3', 'correctSpot on a mark', ({ helper }) => { helper.miss.marks[0].correctSpot = 'map'; }],
+  ['P-M3', 'hint on an icon', ({ helper }) => { helper.miss.art.icons[0].hint = 'This one.'; }],
+  ['P-M3', 'solution on a help sheet', ({ rows }) => { rows.miss.art.sheets = [{ id: 'graph', lines: ['A help card.'], solution: 1 }]; rows.miss.marks = [{ spot: 'moss', sheet: 'graph', target: { on: 'line', index: 0 } }]; rows.miss.spots = [spot('moss', 'Moss row', 1)]; }],
+  ['P-M3', 'score on a placed picture', ({ graphStep }) => { graphStep.pictures[0].score = 1; }],
+];
+for (const [rule, planted, change, pack = null, message = null] of cases) {
+  test(`${rule} refuses: ${planted}`, (t) => {
+    const read = fixture(t, change, { pack }).check();
+    only(read, rule);
+    if (message) refused(read, rule, message);
+  });
+}
+
+test('V1: a changed pack under an unchanged pin is refused, and the same pack with its pin updated is read', (t) => {
+  const more = (m) => { m.title = 'TEST: a changed copy'; };
+  only(fixture(t, () => {}, { pack: more, repin: false }).check(), 'V1');
+  pass(fixture(t, () => {}, { pack: more }).check());
+});
+
+test('V6: the lesson\'s own list decides only what it relies on; every rule for a protected picture holds without it', (t) => {
+  // Removing `protected` from the pin is the lesson's own check to catch (spec 4.5, rule 12): the
+  // checker reads protection from the pack, so the clean lesson still passes and is still guarded.
+  const unlisted = ({ l }) => { delete l.scenePictures.protected; };
+  pass(fixture(t, unlisted).check());
+  only(fixture(t, (f) => { unlisted(f); delete f.covered.art.sheets[0].covered; }).check(), 'V6');
+  only(fixture(t, (f) => { unlisted(f); f.covered.miss.spots[0].label = 'Wren head spot'; }).check(), 'V6');
+  only(fixture(t, (f) => { unlisted(f); delete f.covered.art.stage; }).check(), 'V9');
+  // With both blocks gone and the pin updated, an unlisted lesson has nothing left to go by. The list is what catches it.
+  const stripped = (m) => { delete m.pictures['bird-perch'].withheld; delete m.pictures['perch-line'].withheld; };
+  refused(fixture(t, () => {}, { pack: stripped }).check(), 'V6', /relies on/);
+});
+
+test('the caption read aloud at the reveal breaks the count (V6) and the silence (V8)', (t) => {
+  const read = fixture(t, ({ reveal }) => { reveal.narration.text = `Now the strip is gone. ${CAPTION}`; }).check();
+  refused(read, 'V6', /2 times/);
+  refused(read, 'V8', /reads the caption/);
+});
+
+test('V6: the word ban covers the covered scene only', (t) => {
+  // "At dawn" is a proper choice at the reveal, "Grass" is a row of the graph, and a later card may say "wren".
+  pass(fixture(t, ({ rows, reveal }) => {
+    rows.miss.pictureThatStays = 'The graph stays, with its grass row too.';
+    reveal.miss.narration.text = 'Read to the end, where it says dawn.';
+  }).check());
+});
+
+test('V5: the choices may give every sheet line back once, in order: the glossary meanings and the two covers', (t) => {
+  const covers = ({ helper, q }) => {
+    helper.art = { ...stage('Two spare books lie on the desk, the same size.'), sheets: [{ id: 'cover-1', lines: ['Buses at Dusk'] }, { id: 'cover-2', lines: ['A Day with Trains'] }] };
+    delete helper.miss.art.icons;
+    helper.miss.spots = [spot('first', 'First cover spot'), spot('second', 'Second cover spot')];
+    helper.miss.marks = [{ spot: 'first', sheet: 'cover-1', target: { on: 'line', index: 0 } }, { spot: 'second', sheet: 'cover-2', target: { on: 'line', index: 0 } }];
+    q['story-helper'].prompt = 'Which book has bus facts?';
+    q['story-helper'].data.options = [{ id: 'a', label: 'Buses at Dusk' }, { id: 'b', label: 'A Day with Trains' }];
+  };
+  pass(fixture(t, covers).check());
+  only(fixture(t, (f) => { covers(f); f.q['story-helper'].data.options.reverse(); }).check(), 'V5');
+  only(fixture(t, (f) => { covers(f); f.q['story-helper'].prompt = 'Which book is Buses at Dusk?'; }).check(), 'V5');
+  only(fixture(t, (f) => { covers(f); f.helper.art.description = 'Buses at Dusk and one more book lie on the desk.'; }).check(), 'V5');
+  only(fixture(t, (f) => { covers(f); f.helper.miss.pictureThatStays = 'Buses at Dusk stays on the desk.'; }).check(), 'V5');
+  only(fixture(t, (f) => { covers(f); f.helper.narration.text = 'Is it Buses at Dusk, or the other one?'; }).check(), 'V8');
+});
+
+test('V5 runs only where a scene has sheets or icons: a scene without them may still repeat its own description', (t) => {
+  pass(fixture(t, ({ l, story }) => {
+    const first = story.scenes[0];
+    first.art.description = 'A guide stands beside a tidy wooden desk.';
+    story.scenes.at(-1).art.description = first.art.description;
+    l.stories = [story];
+  }).check());
+});
+
+test('V7: a mark may sit on each kind of place, a row may take fewer pieces than it holds, and help art\'s own card is what is on screen', (t) => {
+  pass(fixture(t, ({ rows }) => { rows.miss.spots[0].capacity = 3; rows.miss.spots[1].capacity = 1; }).check());
+  pass(fixture(t, ({ rows }) => {
+    rows.art.sheets[0].caption = 'Trips on one spring day.';
+    rows.miss.spots = [spot('whole', 'Graph spot'), spot('words', 'Words spot')];
+    rows.miss.marks = [{ spot: 'whole', sheet: 'graph', target: { on: 'picture' } }, { spot: 'words', sheet: 'graph', target: { on: 'caption' } }];
+  }).check());
+  pass(fixture(t, ({ rows }) => {
+    rows.miss.art.sheets = [{ id: 'card', heading: 'Card', lines: ['Look along each row.', 'Then look at the scale.'] }];
+    rows.miss.spots = [spot('top', 'Card top'), spot('one', 'First line'), spot('two', 'Second line')];
+    rows.miss.marks = [{ spot: 'top', sheet: 'card', target: { on: 'heading' } }, { spot: 'one', sheet: 'card', target: { on: 'line', index: 0 } }, { spot: 'two', sheet: 'card', target: { on: 'line', index: 1 } }];
+  }).check());
+  // The scene's own sheet is not on screen while help shows a card of its own.
+  only(fixture(t, ({ rows }) => { rows.miss.art.sheets = [{ id: 'card', heading: 'Card', lines: ['Look along each row.'] }]; }).check(), 'V7');
+});
+
+test('whatever a lesson writes in a new field, the checker refuses it and does not stop', (t) => {
+  const junk = [null, 0, 7, '', 'plain', true, false, [], [null], [[]], ['x'], {}, { id: null }, [{}], [{ id: 'a', picture: null }], [{ id: 'a', lines: null }], [{ sheet: 1, picture: [], equivalent: {} }], [{ spot: null, sheet: null, target: null }], [{ spot: 'map', sheet: 'map', target: { on: 'anchor', name: null } }], [{ spot: 'map', sheet: 'map', target: { on: 'line', index: '0' } }], [{ picture: { key: 1 }, equivalent: 2, dataIn: 3 }], [{ picture: pic('bat-graph'), equivalent: alt('bat-graph'), dataIn: [] }]];
+  const places = [
+    ['scenePictures', ({ l }, v) => { l.scenePictures = v; }],
+    ['scenePictures.protected', ({ l }, v) => { l.scenePictures.protected = v; }],
+    ['art.sheets', ({ helper }, v) => { helper.art.sheets = v; }],
+    ['art.sheets[0].picture', ({ helper }, v) => { helper.art.sheets[0].picture = v; }],
+    ['art.sheets[1].lines', ({ helper }, v) => { helper.art.sheets[1].lines = v; }],
+    ['art.sheets[0].caption', ({ helper }, v) => { helper.art.sheets[0].caption = v; }],
+    ['art.stage', ({ helper }, v) => { helper.art.stage = v; }],
+    ['miss.art.sheets', ({ helper }, v) => { helper.miss.art.sheets = v; }],
+    ['miss.art.icons', ({ helper }, v) => { helper.miss.art.icons = v; }],
+    ['miss.art.icons[0].picture', ({ helper }, v) => { helper.miss.art.icons[0].picture = v; }],
+    ['miss.marks', ({ helper }, v) => { helper.miss.marks = v; }],
+    ['miss.marks[0].target', ({ helper }, v) => { helper.miss.marks[0].target = v; }],
+    ['miss.spots', ({ helper }, v) => { helper.miss.spots = v; }],
+    ['miss.movableItems', ({ meaning }, v) => { meaning.miss.movableItems = v; }],
+    ['teaching block pictures', ({ graphStep }, v) => { graphStep.pictures = v; }],
+    ['teaching block pictures[0].dataIn', ({ page }, v) => { page.pictures[0].dataIn = v; }],
+    ['teaching block pictures[0].picture', ({ page }, v) => { page.pictures[0].picture = v; }],
+  ];
+  // The few of these that are a proper value where they stand: a one-word card line, a one-word caption.
+  const proper = ['art.sheets[1].lines = ["x"]', 'art.sheets[0].caption = "plain"'];
+  const accepted = [];
+  for (const [name, put] of places) {
+    for (const value of junk) {
+      const read = fixture(t, (f) => put(f, structuredClone(value))).check();
+      if (read.identity !== null) accepted.push(`${name} = ${JSON.stringify(value)}`);
+      else assert.ok(read.problems.length > 0, `${name} = ${JSON.stringify(value)}`);
+    }
+  }
+  assert.deepEqual(accepted, proper);
+});
