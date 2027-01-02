@@ -21,7 +21,7 @@ const idOk = (v) => typeof v === 'string' && ID.test(v);
 
 function lessonFields({ lesson }, bad) {
   if (lesson.format === 2 && 'stories' in lesson) {
-    fields(bad, 'lesson.json', lesson, [...LESSON_FIELDS, 'theme', 'stories'], ['habits', 'cartoon', 'accuracyReview', 'interactivePropsRequired']);
+    fields(bad, 'lesson.json', lesson, [...LESSON_FIELDS, 'theme', 'stories'], ['habits', 'cartoon', 'accuracyReview', 'interactivePropsRequired', 'scenePictures']);
     if ('cartoon' in lesson && lesson.cartoon !== null) bad('lesson.json: cartoon must be empty until Phase 3');
     if ('interactivePropsRequired' in lesson && typeof lesson.interactivePropsRequired !== 'boolean') bad('lesson.json: interactivePropsRequired must be true or false');
   } else {
@@ -88,7 +88,7 @@ function teachingBlocks({ lesson }, bad) {
       const own = lesson.format === 2 && block?.kind === 'passage' ? ['text']
         : typeof block?.kind === 'string' && Object.hasOwn(BLOCK_FIELDS, block.kind) && BLOCK_FIELDS[block.kind];
       if (!own) { bad(`${where}: kind must be text, list, step or vocabulary${lesson.format === 2 ? ' or passage' : ''}`); continue; }
-      fields(bad, where, block, ['id', 'kind', ...own], lesson.format === 2 ? ['figure', 'covers', 'examples'] : ['figure']);
+      fields(bad, where, block, ['id', 'kind', ...own], lesson.format === 2 ? ['figure', 'covers', 'examples', 'pictures'] : ['figure']);
       if (!idOk(block.id)) bad(`${where}: id must be lower-case letters, digits and dashes`);
       for (const name of own.filter((n) => n !== 'items')) if (!isText(block[name], 800)) bad(`${where}: ${name} is missing`);
       if (block.kind === 'list' && !(isList(block.items, 1, 12) && block.items.every((t) => isText(t, 400)))) bad(`${where}: items must list 1 to 12 texts`);
