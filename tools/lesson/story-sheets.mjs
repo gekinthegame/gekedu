@@ -9,14 +9,14 @@
 //   checkSheetShapes  what each field holds, and whether it fits the pinned pack and the sheets on
 //                     screen. Run with the story shape rules.
 //   checkSheetCopy    what the words say: one printed source in one place, the covered picture's
-//                     caption kept away, silence, and a graph's data given once. Run only when
-//                     every shape is sound.
+//                     caption kept away, silence, a graph's data given once, and no adult term in
+//                     what a child reads on a sheet (S14). Run only when every shape is sound.
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { isObject, isList, whole, distinct, canon, textsIn, HEX64 } from './shapes.mjs';
-import { phrase, contains, spoken } from './story-text.mjs';
+import { phrase, contains, spoken, childCopy } from './story-text.mjs';
 import { FORBIDDEN_KEYS } from './story-props.mjs';
 import { classifyPairsInText } from '../lib/verify-scene-pictures.mjs';
 
@@ -367,6 +367,21 @@ const lacksPairs = (text, pairs) => {
   }
 };
 
+/**
+ * Whether `text` gives every pair at all: each label followed by its own value, in any order, any
+ * number of times, with or without other data beside them. This is the test for data given a second
+ * time. It is looser than `lacksPairs` on purpose: a line that fails VP13 because it says the pairs
+ * twice, or out of order, still says them. A complete description holds whole values without a sign
+ * (VP13 takes no other), so a signed number is never one of its values.
+ */
+function statesEvery(text, pairs) {
+  const escaped = (label) => label.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return pairs.every(([label, value]) => {
+    const said = new RegExp(`(?<![\\p{L}\\p{N}])${escaped(label)}[\\s,:=()]+(?:(?:has|had|is|was|with|only|about|almost|nearly|just|roughly|around)[\\s,:=()]+)*(\\d+(?:\\.\\d+)?)(?![\\p{L}\\p{N}])`, 'giu');
+    return [...text.matchAll(said)].some((hit) => Number(hit[1]) === value);
+  });
+}
+
 function blockPictures(block, pack, fail) {
   const at = `teaching block ${String(block.id)}`;
   if (typeof block.text !== 'string') { fail('V4', `${at}: only a block with text places pictures`); return; }
@@ -401,7 +416,7 @@ function blockPictures(block, pack, fail) {
     if (!graph.mode) { fail('V10', `${where}: the pack's description of "${placed.picture.key}" holds some of its data but not all, in order`); continue; }
     if (graph.mode === 'complete') {
       if ('dataIn' in placed) fail('V10', `${where}: the description of "${placed.picture.key}" states every value; it takes no dataIn link`);
-      if (lines.some((line) => !lacksPairs(line, graph.pairs))) fail('V10', `${where}: the description of "${placed.picture.key}" states every value, and so does a line of this block; give the data once`);
+      if (statesEvery(block.text, graph.pairs)) fail('V10', `${where}: the description of "${placed.picture.key}" states every value, and so does the text of this block; give the data once`);
     } else if (!('dataIn' in placed)) {
       fail('V10', `${where}: the description of "${placed.picture.key}" gives no value; link it to the line that does with dataIn`);
     } else if (linked !== null) {
@@ -506,8 +521,11 @@ function printed(scene, q) {
   return out;
 }
 
+/** Words a child reads on a sheet by themselves: a line or a caption. */
+const isSource = (entry) => entry.kind === 'line' || entry.kind === 'caption';
+
 /** V5: one printed source, one place. */
-function onePlace(clip, texts, q, fail) {
+function onePlace(clip, scene, texts, q, fail) {
   const told = new Set();
   const twice = (a, b) => {
     const pair = [a, b].sort().join(' | ');
@@ -515,44 +533,73 @@ function onePlace(clip, texts, q, fail) {
     told.add(pair);
     fail('V5', a === b ? `${clip}: ${a} says the same sentence twice` : `${clip}: the same words are in ${a} and in ${b}; a printed source is in one place`);
   };
-  const first = new Map();
+  // The same sentence twice. A sentence of one word counts when a sheet prints it as a sentence of
+  // its own ("Stop!" twice on a card); a word that two longer sentences share is not a repeat.
+  const places = new Map();
   for (const entry of texts) {
-    for (const sentence of sentencesOf(entry.text)) {
-      if (count(sentence) < 2) continue;
-      if (first.has(sentence)) twice(first.get(sentence), entry.where);
-      else first.set(sentence, entry.where);
-    }
+    for (const sentence of sentencesOf(entry.text)) places.set(sentence, [...(places.get(sentence) ?? []), entry]);
+  }
+  for (const [sentence, entries] of places) {
+    if (entries.length < 2 || (count(sentence) < 2 && !entries.some(isSource))) continue;
+    for (const other of entries.slice(1)) twice(entries[0].where, other.where);
   }
   // A whole line or caption of a sheet, or a sentence of one, inside another text is the same source again.
-  for (const source of texts.filter((entry) => entry.kind === 'line' || entry.kind === 'caption')) {
+  for (const source of texts.filter(isSource)) {
     for (const other of texts) {
       if (other !== source && partsOf(source.text).some((part) => contains(other.text, part))) twice(source.where, other.where);
     }
   }
   if (q?.type !== 'choose-one') return;
-  // The choices are compared apart. A choice may give a sheet line back as a response (the glossary
-  // meanings, the two covers) only when every choice does, each once, in the order of the lines.
+  // The choices are compared apart, and against what is on screen at one time: the scene's own
+  // sheets, and the sheets help puts in their place. A choice may give a sheet line back as a
+  // response (the glossary meanings, the two covers) only when every choice is there, each exactly
+  // once, in the order of the lines. A one-word choice counts like any other.
   const labels = q.data.options.map((option) => phrase(option.label));
-  const lines = texts.filter((entry) => entry.kind === 'line').map((entry) => new Set([phrase(entry.text), ...sentencesOf(entry.text)]));
-  const found = labels.map((label) => lines.flatMap((parts, n) => (parts.has(label) ? [n] : [])));
-  if (found.some((at) => at.length > 0)) {
-    let last = -1;
-    const inOrder = found.every((at) => { const next = at.find((n) => n > last); if (next === undefined) return false; last = next; return true; });
-    if (!inOrder) fail('V5', `${clip}: the choices may repeat sheet lines only when every choice does, each once and in the order of the lines`);
+  for (const [named, sheets] of [['the sheets', scene.art.sheets ?? []], ['the help sheets', scene.miss?.art.sheets ?? []]]) {
+    const units = sheets.flatMap((sheet) => sheet.lines ?? []).flatMap((line) => {
+      const sentences = sentencesOf(line);
+      return sentences.length > 1 ? [phrase(line), ...sentences] : [phrase(line)];
+    });
+    const found = labels.map((label) => units.flatMap((unit, n) => (label && unit === label ? [n] : [])));
+    if (found.every((at) => at.length === 0)) continue;
+    const once = found.every((at) => at.length === 1);
+    const inOrder = once && found.every((at, i) => i === 0 || found[i - 1][0] < at[0]);
+    if (!inOrder) fail('V5', `${clip}: the choices may repeat lines of ${named} only when every choice is there, each exactly once and in the order of the lines`);
   }
   for (const entry of texts.filter((one) => one.kind === 'caption' || one.kind === 'equivalent')) {
-    if (q.data.options.some((option) => partsOf(entry.text).some((part) => contains(option.label, part)))) fail('V5', `${clip}: a choice repeats ${entry.where}`);
+    const sentences = sentencesOf(entry.text);
+    const repeats = (label) => partsOf(entry.text).some((part) => contains(label, part)) || (entry.kind === 'caption' && sentences.includes(phrase(label)));
+    if (q.data.options.some((option) => repeats(option.label))) fail('V5', `${clip}: a choice repeats ${entry.where}`);
   }
 }
 
-/** V8: a sheet's printed words are read by the child, in silence. */
-function silentSheets(clip, scene, texts, passages, fail) {
-  const clips = [scene.narration, scene.miss?.narration].filter(Boolean).flatMap((n) => [n.text, spoken(n)]);
-  for (const entry of texts.filter((one) => one.kind === 'line' || one.kind === 'caption')) {
-    for (const [sentence, id] of passages) {
-      if (contains(entry.text, sentence)) { fail('V8', `${clip}: ${entry.where} holds independent reading from ${id}`); break; }
+/**
+ * V8: a sheet's printed words are read by the child, in silence. The clips of a scene are its own
+ * line, its hint, and in a scene with a question the calm line, which is said at the third miss.
+ */
+function silentSheets(clip, story, scene, texts, passages, fail) {
+  const lines = [scene.narration, scene.miss?.narration, scene.miss ? story.calmLine : null].filter(Boolean);
+  const clips = lines.flatMap((n) => [n.text, spoken(n)]);
+  const said = new Set(clips.flatMap(sentencesOf));
+  // A passage sentence may be broken over the lines of one card: the card is read as it is printed.
+  const holders = [];
+  for (const [art, named] of [[scene.art, 'sheet'], [scene.miss?.art, 'help sheet']]) {
+    for (const sheet of art?.sheets ?? []) {
+      if ('lines' in sheet) holders.push([`${named} "${sheet.id}"`, sheet.lines.join(' ')]);
+      if ('caption' in sheet) holders.push([`the caption of ${named} "${sheet.id}"`, sheet.caption]);
     }
-    if (partsOf(entry.text).some((part) => clips.some((said) => contains(said, part)))) fail('V8', `${clip}: the narration reads ${entry.where} aloud`);
+  }
+  for (const [where, text] of holders) {
+    for (const [sentence, id] of passages) {
+      if (contains(text, sentence)) { fail('V8', `${clip}: ${where} holds independent reading from ${id}`); break; }
+    }
+  }
+  for (const entry of texts.filter(isSource)) {
+    // Words inside a longer spoken sentence are a reading when they are two or more; one word is a
+    // reading only when the sheet prints it as a sentence and a clip says it as one ("Stop!").
+    const read = partsOf(entry.text).some((part) => clips.some((clipText) => contains(clipText, part))) ||
+      sentencesOf(entry.text).some((sentence) => said.has(sentence));
+    if (read) fail('V8', `${clip}: the narration reads ${entry.where} aloud`);
   }
 }
 
@@ -568,16 +615,33 @@ function graphsOnce(clip, scene, texts, pack, fail) {
         continue;
       }
       for (const entry of texts) {
-        if (entry.text !== sheet.equivalent && !lacksPairs(entry.text, graph.pairs)) fail('V10', `${clip}: ${entry.where} states every value of "${sheet.picture.key}" again; give the data once`);
+        // The picture's own words are the one place its data is given, also where help shows the same picture again.
+        const own = entry.kind === 'equivalent' && entry.text === sheet.equivalent;
+        if (!own && statesEvery(entry.text, graph.pairs)) fail('V10', `${clip}: ${entry.where} states every value of "${sheet.picture.key}" again; give the data once`);
       }
     }
+  }
+}
+
+/** S14: no adult term or code in what a child reads on a sheet: a heading, a line, a caption, or the words of a picture or an icon. */
+function childWords(clip, scene, fail) {
+  for (const [art, named] of [[scene.art, 'sheet'], [scene.miss?.art, 'help sheet']]) {
+    for (const sheet of art?.sheets ?? []) {
+      const at = `${clip} ${named} "${sheet.id}"`;
+      if ('heading' in sheet) childCopy(sheet.heading, `${at} heading`, fail);
+      (sheet.lines ?? []).forEach((line, n) => childCopy(line, `${at} line ${n + 1}`, fail));
+      if ('caption' in sheet) childCopy(sheet.caption, `${at} caption`, fail);
+      if ('equivalent' in sheet) childCopy(sheet.equivalent, `${at} picture words (the pack's description)`, fail);
+    }
+    for (const icon of art?.icons ?? []) childCopy(icon.equivalent, `${clip} icon on "${icon.sheet}" (the pack's description)`, fail);
   }
 }
 
 /** Everything one scene can show or speak (spec 4.5, rule 9). Ids and names are among them. */
 function shownOrSpoken(story, scene, q) {
   const out = [...textsIn(scene), story.title, story.grownupTip, ...textsIn(story.calmLine ?? [])];
-  if (q) out.push(q.prompt, ...(q.data.options ?? []).map((option) => option.label), ...('hint' in q ? [q.hint] : []));
+  // The question as a child is sent it (api/src/stories.js, questionOf): its prompt, its choices and its figure, with the figure's description.
+  if (q) out.push(q.prompt, ...textsIn(q.data ?? []), ...textsIn(q.figure ?? []), ...('hint' in q ? [q.hint] : []));
   return out.filter((text) => typeof text === 'string');
 }
 
@@ -598,8 +662,9 @@ export function checkSheetCopy(ctx, pack, passages, fail) {
       if (base.length + help.length + (scene.miss?.art.icons ?? []).length === 0) continue;
       const q = scene.action.kind === 'question' ? ctx.items.get(scene.action.questionId) ?? null : null;
       const texts = printed(scene, q);
-      onePlace(clip, texts, q, fail);
-      silentSheets(clip, scene, texts, passages, fail);
+      childWords(clip, scene, fail);
+      onePlace(clip, scene, texts, q, fail);
+      silentSheets(clip, story, scene, texts, passages, fail);
       for (const sheet of [...base, ...help]) everySheet.push({ clip, sheet });
       if (!pack) continue;
       graphsOnce(clip, scene, texts, pack, fail);
@@ -626,7 +691,8 @@ export function checkSheetCopy(ctx, pack, passages, fail) {
     // Only the approved caption, only on the family.
     for (const { clip, sheet } of everySheet) {
       const own = 'picture' in sheet && family.keys.includes(sheet.picture.key);
-      const texts = [...(sheet.lines ?? []), ...('caption' in sheet && !own ? [sheet.caption] : [])];
+      // A card is read as it is printed: the sentence broken over two of its lines is still there.
+      const texts = [...('lines' in sheet ? [sheet.lines.join(' ')] : []), ...('caption' in sheet && !own ? [sheet.caption] : [])];
       if (texts.some((one) => contains(one, family.withheld.text))) fail('V6', `${clip}: sheet "${sheet.id}" holds the withheld caption of ${family.keys.join(' and ')}`);
     }
   }

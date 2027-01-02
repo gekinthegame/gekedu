@@ -16,6 +16,7 @@ import { fileURLToPath } from 'node:url';
 import { baseLesson, renderPages } from '../helpers/lesson-fixture.mjs';
 import { checkLesson, loadStandards, CHECKER } from '../../tools/lesson/check.mjs';
 import { CALM } from '../../tools/lesson/stories.mjs';
+import { childCopy } from '../../tools/lesson/story-text.mjs';
 import { sheetsOf, marksOf, projectMovableProps } from '../../api/src/stories.js';
 import { planMarks, sheetsOnScreen, readIcons } from '../../site/js/story-sheets.js';
 
@@ -549,4 +550,132 @@ test('whatever a lesson writes in a new field, the checker refuses it and does n
     }
   }
   assert.deepEqual(accepted, proper);
+});
+
+// ---------------------------------------------------------------------------------------------
+// The repairs after chad's review (#5365, C-S2-1 to C-S2-5). Each row is one planted mistake.
+
+const card = (...lines) => ({ id: 'list', lines });
+/** A question's own figure, with the words a child is shown under it. */
+const numberLine = (text) => ({ kind: 'number-line', min: 0, max: 10, step: 1, labels: [0, 10], description: `A line from 0 to 10. ${text}` });
+/** A scene's help without icons, pieces or marks, so that its sheets can be changed freely. */
+function bare(scene) {
+  delete scene.miss.art.icons;
+  for (const name of ['marks', 'movableItems', 'spots', 'interactionMode', 'operations', 'accessibleView']) delete scene.miss[name];
+}
+const TITLES = ['Buses at Dusk', 'A Day with Trains'];
+/** The two cover titles as the choices, with these lines on the scene's own cards and these on help's. */
+function twoCovers({ helper, q }, base, help = null) {
+  bare(helper);
+  helper.art = { ...stage('Spare books lie on the desk, the same size.'), sheets: base.map((text, i) => ({ id: `cover-${i + 1}`, lines: [text] })) };
+  if (help) helper.miss.art.sheets = help.map((text, i) => ({ id: `other-${i + 1}`, lines: [text] }));
+  q['story-helper'].prompt = 'Which book has bus facts?';
+  q['story-helper'].data.options = TITLES.map((label, i) => ({ id: 'ab'[i], label }));
+}
+const tripsBeside = (text) => ({ graphStep }) => { graphStep.text = text; graphStep.pictures = [{ picture: pic('trips'), equivalent: alt('trips') }]; };
+const oneCard = (...lines) => ({ helper }) => { bare(helper); helper.art.sheets = [card(...lines)]; };
+
+const repairs = [
+  // C-S2-1, V6: the question's figure is shown too, and a card is read as it is printed.
+  ['V6', 'a withheld word under the figure of the covered question', ({ q }) => { q['story-covered'].figure = numberLine('At dawn.'); }, null, /withheld from the covered picture/],
+  ['V6', 'the withheld sentence under the figure of the covered question', ({ q }) => { q['story-covered'].figure = numberLine(CAPTION); }, null, /withheld from the covered picture/],
+  ['V6', 'the caption sentence again under the figure of the reveal question', ({ q }) => { q['story-reveal'].figure = numberLine(CAPTION); }, null, /2 times/],
+  ['V6', 'the withheld sentence broken over two lines of an earlier card', ({ story }) => { story.scenes[0].art.sheets = [card('A wren brings dry grass', 'to the arch at dawn.')]; }, null, /holds the withheld caption/],
+  ['V6', 'the withheld sentence broken over two lines of a help card', ({ helper }) => { bare(helper); helper.miss.art.sheets = [card('A wren brings dry grass', 'to the arch at dawn.')]; }, null, /holds the withheld caption/],
+  // C-S2-2, V5: the choices against what is on screen at one time, each exactly once.
+  ['V5', 'one title on the scene\'s card and the other only on help\'s', (f) => twoCovers(f, [TITLES[0]], [TITLES[1]])],
+  ['V5', 'the titles the other way round between the two views', (f) => twoCovers(f, [TITLES[1]], [TITLES[0]])],
+  ['V5', 'one title on the scene\'s cards and nothing of the other', (f) => twoCovers(f, [TITLES[0], 'Three Trees'])],
+  ['V5', 'each view with one title and one other book', (f) => twoCovers(f, [TITLES[0], 'Three Trees'], [TITLES[1], 'A Day at School'])],
+  ['V5', 'both titles on help\'s cards, out of order', (f) => twoCovers(f, ['Another book'], [TITLES[1], TITLES[0]])],
+  ['V5', 'one glossary meaning on the scene\'s card and two on help\'s', ({ meaning }) => { bare(meaning); const all = GLOSSARY().lines; meaning.art.sheets = [card(all[0])]; meaning.miss.art.sheets = [card(all[1], all[2])]; }],
+  ['V5', 'a one-word choice printed on two lines', oneCard('Map', 'Map', 'Glossary', 'Graph')],
+  ['V5', 'a one-word choice printed on two cards', ({ helper }) => { bare(helper); helper.art.sheets = [card('Map', 'Glossary', 'Graph'), { id: 'second', lines: ['Map'] }]; }],
+  ['V5', 'a one-word choice twice in one line', oneCard('Map. Map.', 'Glossary.', 'Graph.'), null, /each exactly once/],
+  ['V5', 'a one-word choice as one sentence of a longer line', oneCard('Map. It shows places.', 'Two more helpers wait.'), null, /each exactly once/],
+  ['V5', 'a one-word choice missing from the card', oneCard('Map', 'Graph'), null, /each exactly once/],
+  ['V5', 'a one-word sentence twice on one card', ({ helper }) => { helper.art.sheets[1].lines = ['Stop!', 'Stop!']; }],
+  ['V5', 'a one-word sentence on a card and again in the description', ({ helper }) => { helper.art.sheets[1].lines = ['Stop!']; helper.art.description = 'Stop! Three sheets lie on the desk.'; }],
+  ['V5', 'a choice that is a one-word caption', ({ helper }) => { helper.art.sheets[0].caption = 'Graph.'; }, null, /a choice repeats/],
+  // C-S2-3, V8: the calm line is a clip of a scene with a question; a one-word sentence; a card read as printed.
+  ['V8', 'the calm line printed on a card of a scene with a question', ({ helper }) => { helper.art.sheets[1].lines = [CALM]; }, null, /narration reads/],
+  ['V8', 'the first sentence of the calm line as a caption', ({ helper }) => { helper.art.sheets[0].caption = 'Take all the time you need.'; }, null, /narration reads/],
+  ['V8', 'the calm line printed on a help card', ({ helper }) => { bare(helper); helper.miss.art.sheets = [card(CALM)]; }, null, /narration reads/],
+  ['V8', 'a one-word sentence on a card that the narration says as a sentence', ({ helper }) => { helper.art.sheets[1].lines = ['Stop!']; helper.narration.text = 'Stop! Think carefully now.'; }, null, /narration reads/],
+  ['V8', 'a one-word caption that the hint says as a sentence', ({ helper }) => { helper.art.sheets[0].caption = 'Look!'; helper.miss.narration.text = 'Look! Take another look at the desk.'; }, null, /narration reads/],
+  ['V8', 'a passage sentence broken over two lines of a card', ({ helper }) => { helper.art.sheets[1].lines = ['Graph: Otters Seen', 'Each Day.']; }, null, /independent reading/],
+  ['V8', 'a passage sentence broken over two lines of a help card', ({ helper }) => { bare(helper); helper.miss.art.sheets = [card('Graph: Otters Seen', 'Each Day.')]; }, null, /independent reading/],
+  // C-S2-4, V10: data given again is data given again, however it is said.
+  ['V10', 'a graph that states its values beside the values given twice', tripsBeside('Grass, 4. Moss, 2. Bark, 3. Grass, 4. Moss, 2. Bark, 3.')],
+  ['V10', 'a graph that states its values beside the values and one of them again', tripsBeside('Grass, 4. Moss, 2. Bark, 3. Grass, 4.')],
+  ['V10', 'a graph that states its values beside the values in another order', tripsBeside('Moss, 2. Bark, 3. Grass, 4.')],
+  ['V10', 'a graph that states its values beside the values and one more', tripsBeside('Grass, 4. Moss, 2. Bark, 3. Fern, 5.')],
+  ['V10', 'a graph that states its values beside the values in a sentence', tripsBeside('Grass has 4, bark has 3, and moss has only 2.')],
+  ['V10', 'a graph that states its values beside the values over two lines of a passage', ({ page }) => { page.text = 'Title: Trips to the Arch.\nGrass, 4. Moss, 2.\nBark, 3.'; page.pictures = [{ picture: pic('trips'), equivalent: alt('trips') }]; }],
+  ['V10', 'a story graph with its values in another order in the caption', ({ rows }) => { rows.art.sheets[0].caption = 'Moss, 2. Bark, 3. Grass, 4.'; }],
+  ['V10', 'a story graph with its values in another order in a help cue', ({ rows }) => { rows.miss.pictureThatStays = 'Bark, 3. Grass, 4. Moss, 2. The graph stays.'; }],
+  // C-S2-5, S14: a sheet is child copy.
+  ['S14', 'an adult term in a sheet heading', ({ helper }) => { helper.art.sheets[0].heading = 'Rubric'; }],
+  ['S14', 'an adult term in a card line', ({ helper }) => { helper.art.sheets[1].lines = ['Read the rubric.']; }],
+  ['S14', 'an adult term in a caption', ({ helper }) => { helper.art.sheets[0].caption = 'Read the rubric.'; }],
+  ['S14', 'a standard code in a sheet heading', ({ helper }) => { helper.art.sheets[0].heading = 'ELA.2.R.1.1'; }],
+  ['S14', 'a standard code on a help card', ({ helper }) => { bare(helper); helper.miss.art.sheets = [card('ELA.2.R.1.1')]; }],
+  ['S14', 'an adult term in a help card\'s heading', ({ helper }) => { bare(helper); helper.miss.art.sheets = [{ ...card('A card for help.'), heading: 'Benchmark' }]; }],
+  ['S14', 'an adult term in the pack\'s own words for a picture', ({ helper, meaning }) => { for (const scene of [helper, meaning]) scene.art.sheets[0].equivalent += ' Read the rubric.'; }, (m) => { m.pictures.paths.alt += ' Read the rubric.'; }, /the pack's description/],
+  ['S14', 'an adult term in the pack\'s own words for an icon', ({ helper }) => { helper.miss.art.icons[0].equivalent += ' See the rubric.'; }, (m) => { m.pictures['icon-map'].alt += ' See the rubric.'; }, /the pack's description/],
+];
+for (const [rule, planted, change, pack = null, message = null] of repairs) {
+  test(`${rule} refuses: ${planted}`, (t) => {
+    const read = fixture(t, change, { pack }).check();
+    only(read, rule);
+    if (message) refused(read, rule, message);
+  });
+}
+
+test('the repairs refuse no more than they should', (t) => {
+  const ok = (change, options) => pass(fixture(t, change, options).check());
+  // V6: a figure that gives nothing away; the withheld words under a later question's figure.
+  ok(({ q }) => { q['story-covered'].figure = numberLine('Count the marks.'); });
+  ok(({ q }) => { q['story-rows'].figure = numberLine('Grass grows at dawn.'); });
+  ok(({ story }) => { story.scenes[0].art.sheets = [card('A wren brings dry grass', 'to the arch at noon.')]; });
+  // V5: every choice once and in order on one view, with the other view saying something else.
+  ok((f) => twoCovers(f, TITLES));
+  ok((f) => twoCovers(f, TITLES, ['Read quietly.']));
+  ok((f) => twoCovers(f, ['Two books'], TITLES));
+  ok((f) => twoCovers(f, ['One Dot'], ['More Books']));
+  ok(oneCard('Map', 'Glossary', 'Graph'));
+  // A one-word sentence that two texts off the sheets share is not a printed source.
+  ok(({ helper }) => { helper.art.description = 'Look! Three sheets lie on the desk.'; helper.miss.pictureAfterMiss = 'Look! The desk has more to show.'; });
+  ok(({ helper }) => { helper.art.sheets[0].heading = 'Map'; helper.miss.pictureThatStays = 'All three helpers stay, and the map is first.'; });
+  // V8: the calm line is not said in a scene without a question; a word inside a longer sentence is not a reading.
+  ok(({ story }) => { story.scenes[0].art.sheets = [card(CALM)]; });
+  ok(({ helper }) => { helper.art.sheets[1].lines = ['Paths']; helper.narration.text = 'Think about these paths carefully.'; });
+  ok(({ helper }) => { helper.art.sheets[1].lines = ['Stop!']; helper.narration.text = 'Do not stop looking yet.'; });
+  ok(({ helper }) => { helper.art.sheets[1].lines = ['Graph: Otters Seen', 'Each Week.']; });
+  // V10: words that are not the graph's data, or not all of it.
+  ok(tripsBeside('The field guide is open.'));
+  ok(tripsBeside('Grass, 4. Moss, 2.'));
+  ok(tripsBeside('Grass, 4. Moss, 2. Bark, 5.'));
+  ok(tripsBeside('Grass, 40. Moss, 2. Bark, 3.'));
+  ok(tripsBeside('Grassy, 4. Moss, 2. Bark, 3.'));
+  ok(tripsBeside('Seagrass, 4. Moss, 2. Bark, 3.'));
+  ok(tripsBeside('Grass, 4 and a half. Moss, 2. Bark, 3.5.'));
+  ok(tripsBeside('Grass, 4. Moss, 2. Bark, -3.'));
+  ok(tripsBeside('Grass, 4\u00bd. Moss, 2. Bark, 3.'));
+  ok(({ rows }) => { rows.art.sheets[0].caption = 'Trips on one spring day.'; });
+  // S14: an ordinary word; and what a child never reads on a sheet keeps its own rules.
+  ok(({ helper }) => { helper.art.sheets[0].caption = 'Read the reference.'; });
+  ok(({ story }) => { story.skill = 'Look at the rubric.'; story.grownupTip = 'The teacher fills out the rubric.'; });
+});
+
+test('S14: every description in the reviewed pack is fit for a child to read', () => {
+  const problems = [];
+  for (const [key, picture] of Object.entries(MANIFEST.pictures)) childCopy(picture.alt, key, (rule, message) => problems.push(message));
+  assert.deepEqual(problems, []);
+});
+
+test('the linked line is still read strictly: the values twice, or out of order, are not a line of data', (t) => {
+  for (const text of ['Bats in the Cave: May, 6. June, 4. July, 9. May, 6. June, 4. July, 9.', 'Bats in the Cave: June, 4. May, 6. July, 9.', 'Bats in the Cave: May, 6. June, 4. July, 9. August, 2.']) {
+    only(fixture(t, ({ graphStep }) => { graphStep.text = text; }).check(), 'V10');
+  }
 });
